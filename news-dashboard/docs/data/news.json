@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:22:02.523717+00:00",
+  "generated_at": "2026-12-18T17:36:55.915075+00:00",
   "sections": [
     "Finance",
     "Work",
@@ -8,14 +8,322 @@
     "Projects",
     "Personal Interests"
   ],
-  "daily_brief": "Top stories right now: Why Micron’s stock is dropping after earnings — and weighing down the broader AI trade (Finance) | Fed Chair Kevin Warsh Just Changed the Game for Wall Street With 5 Subtle Words - The Motley Fool (Finance) | Apple: A Safe Haven At An Unsafe Valuation (Rating Downgrade) - Seeking Alpha (Finance) | US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap - Bloomberg (Finance) | AI Today: Google’s Gemini Titanium cyber model is for vetted defenders only - TechBullion (Technology)",
-  "count": 79,
+  "daily_brief": "Top stories right now: ‘Avengers: Doomsday’ is getting rough reviews. Here’s why it's not hurting opening weekend (Finance) | Wall St rises as megacaps, financials offset Micron warning impact - Reuters (Finance) | US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap - Bloomberg (Finance) | ‘My wife thinks I’d be foolish to give him money’: My brother needs $2,000 to buy his kids Christmas gifts. Do I say yes? (Finance) | Wall Street stocks rally rolls on - Yahoo Finance (Finance)",
+  "count": 85,
   "items": [
     {
-      "title": "Why Micron’s stock is dropping after earnings — and weighing down the broader AI trade",
+      "title": "‘Avengers: Doomsday’ is getting rough reviews. Here’s why it's not hurting opening weekend",
+      "link": "https://www.cnbc.com/2026/12/18/avengers-doomsday-reviews-opening-weekend-box-office.html",
+      "source": "Business News",
+      "published": "2026-12-18T17:34:21+00:00",
+      "summary": "Disney's and Marvel's \"Avengers: Doomsday\" has been panned by critics, but that won't impact a record-breaking opening weekend, box office analysts say.",
+      "key_points": [
+        "Disney's and Marvel's \"Avengers: Doomsday\" has been panned by critics, but that won't impact a record-breaking opening weekend, box office analysts say."
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Wall St rises as megacaps, financials offset Micron warning impact - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5",
+      "source": "Reuters",
+      "published": "2026-12-18T17:25:09+00:00",
+      "summary": "Wall St rises as megacaps, financials offset Micron warning impact&nbsp;&nbsp;Reuters",
+      "key_points": [
+        "Wall St rises as megacaps, financials offset Micron warning impact&nbsp;&nbsp;Reuters"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap - Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
+      "source": "Bloomberg",
+      "published": "2026-12-18T17:19:17+00:00",
+      "summary": "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap&nbsp;&nbsp;Bloomberg",
+      "key_points": [
+        "US Stock Rally Fades as Micron Tempers AI Optimism: Markets Wrap&nbsp;&nbsp;Bloomberg"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "‘My wife thinks I’d be foolish to give him money’: My brother needs $2,000 to buy his kids Christmas gifts. Do I say yes?",
+      "link": "https://www.marketwatch.com/story/i-can-afford-it-my-brother-asked-me-for-2-000-to-buy-his-children-christmas-gifts-do-i-say-yes-1b8d78e5?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T17:15:00+00:00",
+      "summary": "“He’s promised to pay me back in full by the end of March.”",
+      "key_points": [
+        "“He’s promised to pay me back in full by the end of March.”"
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Wall Street stocks rally rolls on - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPeUs2NVc5djR2ZnVKRHdBTmFMQkdQMDlGeHZMcXBjNXExV1JnX0pWV2ttNC03ZndUSGliME9TR0JnTm96SVF1alVZQ3FZVU9YR2hTZVVnNkFGMjJhN05UTmRPSnNuRjUtXzdHWkhyNlE1YWoya0tmWmktUy0yc2dLbXVvTUp3TmRiQ050YjFxREU4WVhaSHFTSnN6ZFBzU2NuVHZyN0VVTQ?oc=5",
+      "source": "Yahoo Finance",
+      "published": "2026-12-18T17:08:32+00:00",
+      "summary": "Wall Street stocks rally rolls on&nbsp;&nbsp;Yahoo Finance",
+      "key_points": [
+        "Wall Street stocks rally rolls on&nbsp;&nbsp;Yahoo Finance"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Stock Market Today: S&P 500 SPX 7,196 Eyes 7,300, Nasdaq IXIC 24,420, Dow DJI 48,973 as Micron MU Drops 5% - TradingNEWS",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbTF6dlk4clJnMWZ1NlpudFNaazhEdXlPb2Nzbk5KRWwyanFLaGlqa3RJZHd2cWNISzc1ZUpYaVhkenVLN25lWHF0dmp0YWhkSnJxWFNuTjViR1E2bzlHdEdkSTBRNk8zeUI3aUNYWFN2YlBaME9PdU1pa0o2cloyVFRoTFNzZ0gyTG1QNi1XX3BsYU52b201UTFHQ2pFQTlzZDZvZUZCWUNLVXBGNnNYSzUwSkRtRTd4S2FzS0J6S1RKVkdmaWtobXZn?oc=5",
+      "source": "TradingNEWS",
+      "published": "2026-12-18T17:06:13+00:00",
+      "summary": "Stock Market Today: S&P 500 SPX 7,196 Eyes 7,300, Nasdaq IXIC 24,420, Dow DJI 48,973 as Micron MU Drops 5%&nbsp;&nbsp;TradingNEWS",
+      "key_points": [
+        "Stock Market Today: S&P 500 SPX 7,196 Eyes 7,300, Nasdaq IXIC 24,420, Dow DJI 48,973 as Micron MU Drops 5%&nbsp;&nbsp;TradingNEWS"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+      "link": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T16:56:00+00:00",
+      "summary": "“I’m referring to banks and other institutions being cyber attacked, not me being scammed personally.”",
+      "key_points": [
+        "“I’m referring to banks and other institutions being cyber attacked, not me being scammed personally.”"
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "SpaceX is taking another shot at an elusive move that could unlock rocketry’s biggest prize",
+      "link": "https://www.marketwatch.com/story/spacex-is-taking-another-shot-at-an-elusive-move-that-could-unlock-rocketrys-biggest-prize-8b077c8e?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T16:52:00+00:00",
+      "summary": "The mission’s success is key to a multitrillion-dollar valuation of the company, analyst says.",
+      "key_points": [
+        "The mission’s success is key to a multitrillion-dollar valuation of the company, analyst says."
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "This app gives strangers a veto over your impulse buys. More than 1 million users have signed up.",
+      "link": "https://www.marketwatch.com/story/this-app-gives-strangers-a-veto-over-your-impulse-buys-more-than-1-million-users-have-signed-up-ae254ebe?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T16:38:00+00:00",
+      "summary": "A new breed of apps in China is helping consumers resist the temptation to spend money, whether on a pair of pants or a takeout coffee. Now they’re working out how to make money doing it.",
+      "key_points": [
+        "A new breed of apps in China is helping consumers resist the temptation to spend money, whether on a pair of pants or a takeout coffee.",
+        "Now they’re working out how to make money doing it."
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Bill Ackman Says Stocks Are “Stupid Cheap.” Wall Street’s AI Panic Has Created the Best Buying Opportunity in 6 Years. - The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPV1ZneDd0eWI4RmVEdkEySmp3RF9FVWJ1QTRpb0VNa0tTYmF3LUhoamh1N1FQNVE1MXIyMnRGLTBkZV83ZDZBaDFXM24wa3ltT3F0NXFpVzQ4RUxaVlNNWUlOekpWZVljQ2gyQUFmUzVxWDJ0YWRwUWd1ZVFNcDBxby1yNkNOYk1UTkxROTcyR1J4a0JMc244TktKNkhwcGxtdXdZR09HMU1ZNGhUY0hWNWNvNFJZUDB6ZXNTa0s3cTFrMXA5VUdqRXBqd0Rra1pOeU1kdHBiU1llZkRtNW5vYV9rdm9PQ1lXbUhubWVrN09pV05sVUNaaWpUYVZ0WDh1c0RoYkpQWnNsTXRnYkF3UEtEY1JSMEhTU3lrdXcxV092VTZw?oc=5",
+      "source": "The Globe and Mail",
+      "published": "2026-12-18T16:24:41+00:00",
+      "summary": "Bill Ackman Says Stocks Are “Stupid Cheap.” Wall Street’s AI Panic Has Created the Best Buying Opportunity in 6 Years.&nbsp;&nbsp;The Globe and Mail",
+      "key_points": [
+        "Bill Ackman Says Stocks Are “Stupid Cheap.” Wall Street’s AI Panic Has Created the Best Buying Opportunity in 6 Years.&nbsp;&nbsp;The Globe and Mail"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "US stocks are drifting in mixed trading after Wall Street’s euphoria fades - WCCB Charlotte",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOYkRBbTByd29kVXA1RmFHb25qc3RudUdYSlRkcldzNnlfVkdWRkxBU0ctTlFVTHZTazctaV9EcmNXa184YjY3ZW1yQlZRQ1B0VWFnaGZoX0M2MmhoX0xIQzRZUW5XM01TQlZMQUJVMDNNTTFHb2kxQU5uRVEtYWRIZ2NNMmhDakZJWXhKVnRUcEhobzB3YTF4N0JDaDlXdXFoQ0hYWGdNbkpYTy1odEE0aVFmdDJQZw?oc=5",
+      "source": "WCCB Charlotte",
+      "published": "2026-12-18T16:21:17+00:00",
+      "summary": "US stocks are drifting in mixed trading after Wall Street’s euphoria fades&nbsp;&nbsp;WCCB Charlotte",
+      "key_points": [
+        "US stocks are drifting in mixed trading after Wall Street’s euphoria fades&nbsp;&nbsp;WCCB Charlotte"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "US stocks are drifting higher a day after Wall Street's euphoric rally - The Korea Times",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdmkybVpyRThDdV93WjZtMnJ2WHNRWDBqNjdwZi1sWjlHWUR3YU5NWGVqR2l1ZUtSMkZKTklIR3RhVno4b29vMXZwQjlSdXpPSXp0aGN0bEREcTJyWWRxUXVIM1d4OTlza2d3cFNIUFRJcmdXZk5uRG1CQ2s4ZU5fVzdZUnBnMW9FaXV2dTRuZVM2SHBxWWlacXR1NnlkSnpWWmFiWFljeFB3UUxBeWU2dU0wb9IBuAFBVV95cUxNNDdKd3FydGw4ZGRCeG92eExPdU04LTBzUDAxcTFHY3pRMVo2SWM2cXZJQ3ZXclFzblZZdGR6c1RETUZ3ZzMwdWdFM1V3YmtnbEN3U2pyZ3V2YzllUFRRazNOZjVKeGNCN1FrbmMxN2NRMjctNDdVRHVyRThrUldsNUJyTkZWUVFYSkctUi0wVU41OFFoeVViUkZkRFpQNGxWX2Via3dTRUQ5TlNDTDNxQWwxOGM3TVB3?oc=5",
+      "source": "The Korea Times",
+      "published": "2026-12-18T16:20:00+00:00",
+      "summary": "US stocks are drifting higher a day after Wall Street's euphoric rally&nbsp;&nbsp;The Korea Times",
+      "key_points": [
+        "US stocks are drifting higher a day after Wall Street's euphoric rally&nbsp;&nbsp;The Korea Times"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "What's Going On With Apple Stock Friday? - Benzinga",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZHVQcXJ3M3NDNjNyZDJmYlk3alU5cjdQZGZLTWx4aGJ5dHAtN1Y3SFEzYTlNcVpEMFlHd1BGMFJFX1V6SW1JbndNVG9vb2xEMXRJcTZQeWNTbkRPaUtrelhtVVR1RjJPU1ZreEFvUHYtT1haenJGVmhTUnlPUHdOcVRweDZqLTFyVWVIRzhaTTNjN05Ga3ZKTA?oc=5",
+      "source": "Benzinga",
+      "published": "2026-12-18T16:10:54+00:00",
+      "summary": "What's Going On With Apple Stock Friday?&nbsp;&nbsp;Benzinga",
+      "key_points": [
+        "What's Going On With Apple Stock Friday?&nbsp;&nbsp;Benzinga"
+      ],
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Apple / AAPL"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Bill Ackman Says Stocks Are “Stupid Cheap.” Wall Street’s AI Panic Has Created the Best Buying Opportunity in 6 Years. - 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPS0I1Q1VCWXlNYVVwdTJPUGFUckhCNE1qekVyYjV2UHNJeDk0Qnd3VS1NcHBraDc5WXJzeGR2RWRVX3gxb0Vpc0xVekU0Uk5jVmJvNGc0aXZzMTBLWmRiaGdmREZaT2x5Y2lCN3R2dV9WZUprWGlRc25Wa20ybHloVEVTVWJaUklVb1dXXy1rdklKT0RFOWstNVVzeHBXSk9fa0lzUXZPZ1ZhRW1zWXZZSnpORGdOdGJHUkE2U0dVWTd2eGM0dHZRN01jWkp0OVF0enhoYUNMNHoySmF3anhFLUVZVGw3bmtYZUMtQjdn?oc=5",
+      "source": "24/7 Wall St.",
+      "published": "2026-12-18T16:06:00+00:00",
+      "summary": "Bill Ackman Says Stocks Are “Stupid Cheap.” Wall Street’s AI Panic Has Created the Best Buying Opportunity in 6 Years.&nbsp;&nbsp;24/7 Wall St.",
+      "key_points": [
+        "Bill Ackman Says Stocks Are “Stupid Cheap.” Wall Street’s AI Panic Has Created the Best Buying Opportunity in 6 Years.&nbsp;&nbsp;24/7 Wall St."
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "My late mother promised me her $20,000 jewelry collection 10 years ago. Now my sister wants proof it’s mine.",
+      "link": "https://www.marketwatch.com/story/my-mother-left-me-her-jewelry-10-years-ago-my-sister-now-wants-proof-its-mine-how-can-i-fight-back-b8d83d04?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T16:03:00+00:00",
+      "summary": "‘I left the jewelry box at my father’s house for personal reasons’",
+      "key_points": [
+        "‘I left the jewelry box at my father’s house for personal reasons’"
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "AI’s Turbulent 2026: Rogue Agents, an Intensifying US-China Tech Race and Nvidia’s Scandal - U.S. News & World Report",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUjVRMEI0aTdVS01NdnpUM2NVMXdXbjdlc0c0Y2NCTjhZWkFjTXVtOU53MmFZYlZyUG9WeVY4OGRodHVuVzV5M0x5SFBXempwT1ZnYkRkX1RJUXdid090ZTFjdlN2b0FsSUdEZFpscS16NHBfQVNuTFM2U3VwT181cmNrOFhVZWNFWTkwOFV0Q0dzNVRmRzAzdlo5R09YZ19yOEVHMDB6ay0walhlWmF0LS1nbjhOZFl3bzJ2ZnhLaE5ZWWN1MEJoX2ExUGlySXRieGZ3YTIybGZHNzg?oc=5",
+      "source": "U.S. News & World Report",
+      "published": "2026-12-18T15:59:51+00:00",
+      "summary": "AI’s Turbulent 2026: Rogue Agents, an Intensifying US-China Tech Race and Nvidia’s Scandal&nbsp;&nbsp;U.S. News & World Report",
+      "key_points": [
+        "AI’s Turbulent 2026: Rogue Agents, an Intensifying US-China Tech Race and Nvidia’s Scandal&nbsp;&nbsp;U.S.",
+        "News & World Report"
+      ],
+      "why_recommended": "Matched your \"Tech Industry\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Tech Industry"
+      ],
+      "sections": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound",
+      "link": "https://www.cnbc.com/2026/12/18/darden-restaurants-dri-q2-2027-earnings.html",
+      "source": "Business News",
+      "published": "2026-12-18T15:57:44+00:00",
+      "summary": "Darden Restaurants reported same-store sales growth of 3% for its fiscal second quarter.",
+      "key_points": [
+        "Darden Restaurants reported same-store sales growth of 3% for its fiscal second quarter."
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Why Micron’s stock is sliding after earnings — and weighing down the broader AI trade",
       "link": "https://www.marketwatch.com/story/why-microns-stock-is-dropping-after-earnings-and-weighing-down-the-broader-ai-trade-02995046?mod=mw_rss_topstories",
       "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-18T09:07:00+00:00",
+      "published": "2026-12-18T15:51:00+00:00",
       "summary": "Micron’s earnings report failed to quell Wall Street’s fears that the memory boom is peaking.",
       "key_points": [
         "Micron’s earnings report failed to quell Wall Street’s fears that the memory boom is peaking."
@@ -30,13 +338,13 @@
       ]
     },
     {
-      "title": "Fed Chair Kevin Warsh Just Changed the Game for Wall Street With 5 Subtle Words - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQeHg5MmRtS3Fza3NkZnNOM1ExUWJRdm1DaWhtLTZvUlRFdWdGNzY4Um5kakkxMkUxb18yU0JkUGRpaTF3LVRyZjl1Q1VtMGRkcEtWTUVKRHMwOUZmb2pzbzExczVVQXoyWEZWbFMxMHdOb0J5QldULUdudVg0VzFSeUZpTUN6R1ZQaDdkUGZ3a2pVLURSY21xM3pzejc3VHVhT1VBY3RDU2Z4S2N3SEpUSEFNTzdoSU1ONTgyX211VQ?oc=5",
-      "source": "The Motley Fool",
-      "published": "2026-12-18T09:05:02+00:00",
-      "summary": "Fed Chair Kevin Warsh Just Changed the Game for Wall Street With 5 Subtle Words&nbsp;&nbsp;The Motley Fool",
+      "title": "Stock Market Today: S&P 500 and Nasdaq Rise Ahead of $7.6 Trillion Triple Witching - Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcDduWWpkN0FZdWFxeGtMbEpEaUVWRklQdFdYRGFaWE12WWIxVWFEZ3FKUTZXdzFUNlJFcEZlTFZDeFAzUlZyYWgzSGw3b1dpY1FWMGdqUUVicVF3akMwZV9GTEtXWjVza19oZ2haM1lqSWk5WXlfYlhXQkx3blZLQ2pXWXczNG9QQ1ZSRWdVXzg0Y19kdE52QmhUNXZJcnhLUjRHcXc3VWUwb19SbTNnSHB3?oc=5",
+      "source": "Coinpaper",
+      "published": "2026-12-18T15:43:37+00:00",
+      "summary": "Stock Market Today: S&P 500 and Nasdaq Rise Ahead of $7.6 Trillion Triple Witching&nbsp;&nbsp;Coinpaper",
       "key_points": [
-        "Fed Chair Kevin Warsh Just Changed the Game for Wall Street With 5 Subtle Words&nbsp;&nbsp;The Motley Fool"
+        "Stock Market Today: S&P 500 and Nasdaq Rise Ahead of $7.6 Trillion Triple Witching&nbsp;&nbsp;Coinpaper"
       ],
       "why_recommended": "Matched your \"Stock Market\" topic.",
       "importance": "Medium",
@@ -45,6 +353,277 @@
       ],
       "sections": [
         "Finance"
+      ]
+    },
+    {
+      "title": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - CNBC TV18 - LinkedIn",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY0hFek5NcW1zMzNmYzZ2WXFCRTljYWhwQmpIZ1VNVEpFQmxCdG8tMFFVeUhCaE5McWRBN1lWTGxCTXRUcGlxaFF4WWZUN3ZyVzR2RFlEOGxZNWRzdlJITThTOXdiRWs4ZUpaNVhhZ2xxNFVzMlFucHdCYk1FWWdSejJqTHp5LXkyVzlKOWRmREJsWVY1SURPLUt4ZzBaaGRQZmpYOWZKd2cyRGRqN2RvRngxUQ?oc=5",
+      "source": "LinkedIn",
+      "published": "2026-12-18T15:34:01+00:00",
+      "summary": "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - CNBC TV18&nbsp;&nbsp;LinkedIn",
+      "key_points": [
+        "US Stock Market Today: Dow Jones, S&P 500, Nasdaq Composite rise for third straight day - CNBC TV18&nbsp;&nbsp;LinkedIn"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Micron falls as otherwise positive Wall Street lifts S&P 500 index 0.6 percent - marketscreener.com",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZy1BNkVnSlpQZ29VZnB0LVJXVHB4UU9VZVBmOWtpWktwSzI5OHpKNnREWDdMSGJIdHYyWGJEbkdhbHdZVzZhNk4yV2xiTlFnTFJ0MTR2TC01bDAtWnBNd3NBVG52ZjhqMjhFUVJJRVB2Rld0NzNOWXhxci1wUEZ5QUQ4VGhienZoUld6Ti1WbVZabGQ5ejZBbDBPRWc4M29EYnhqb1QydUxCeTNTM0lfVFloOXBaOW04ZzFLcWJlcW5PZEhGdUs3LTR0Yw?oc=5",
+      "source": "marketscreener.com",
+      "published": "2026-12-18T15:32:22+00:00",
+      "summary": "Micron falls as otherwise positive Wall Street lifts S&P 500 index 0.6 percent&nbsp;&nbsp;marketscreener.com",
+      "key_points": [
+        "Micron falls as otherwise positive Wall Street lifts S&P 500 index 0.6 percent&nbsp;&nbsp;marketscreener.com"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell - The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTWdLSFR2ZUl4TWdaVUYxTThudEltZjI0ejdFNk9lU3BFbkNYYnpwbmNOdWxyTTBnQnhvclhXcFlxT0NQdlIyamVjb3A0aHluM3dDa2NSMmlYR19GZlpTdF92a2djRURFcU45dFBZVEVWWDlQa1RIVTNkV1F3UmFkNjJYZFJCVG5TVUxMS1VXZXUwM1V4LTJhSGY5c2JMRlB4VUxiUzVIOG5qRGt3dmhYZ19LRFpIbWRWakozVTlTZURwRWo3LWNsamN1WjEyZllNTnUydmoxTkZRVXRQQ0gwcGdaZ1NiZW8?oc=5",
+      "source": "The Globe and Mail",
+      "published": "2026-12-18T15:31:19+00:00",
+      "summary": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell&nbsp;&nbsp;The Globe and Mail",
+      "key_points": [
+        "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell&nbsp;&nbsp;The Globe and Mail"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Airlines bet on the rich like never before to fuel profits for years to come",
+      "link": "https://www.cnbc.com/2026/12/18/airlines-premium-seats-coach-cabins.html",
+      "source": "Business News",
+      "published": "2026-12-18T15:21:21+00:00",
+      "summary": "Airlines including United and Delta say premium travel is the key to steady profits in the future.",
+      "key_points": [
+        "Airlines including United and Delta say premium travel is the key to steady profits in the future."
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "‘I’m so stressed’: My wife wants to buy a $450,000 home, but we have three children and only $80,000 in cash. Who’s right?",
+      "link": "https://www.marketwatch.com/story/im-so-stressed-my-wife-wants-to-buy-a-450-000-home-but-we-have-three-children-and-only-80-000-in-cash-whos-right-1efa0ef6?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T15:18:00+00:00",
+      "summary": "“She makes $40,000 a year, and I make close to $150,000.”",
+      "key_points": [
+        "“She makes $40,000 a year, and I make close to $150,000.”"
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Gen Z and millennials are saving in their 401(k)s earlier than any generation before them. So why are they raiding them?",
+      "link": "https://www.marketwatch.com/story/gen-z-and-millennials-are-saving-in-their-401-k-s-earlier-than-any-generation-before-them-so-why-are-they-raiding-them-ab4a207e?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T15:17:00+00:00",
+      "summary": "Everyday costs and shorter-term goals make saving for the future difficult for Gen Z and millennials",
+      "key_points": [
+        "Everyday costs and shorter-term goals make saving for the future difficult for Gen Z and millennials"
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
+      "link": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T15:00:00+00:00",
+      "summary": "“I cannot get my head around spending.”",
+      "key_points": [
+        "“I cannot get my head around spending.”"
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "If I retire right before Christmas at age 75, do I have to take my RMD immediately?",
+      "link": "https://www.marketwatch.com/story/if-i-retire-right-before-christmas-at-age-75-do-i-have-to-take-my-rmd-immediately-6cc70d07?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-18T15:00:00+00:00",
+      "summary": "“I’ve enjoyed not having to take required minimum distributions while still working.”",
+      "key_points": [
+        "“I’ve enjoyed not having to take required minimum distributions while still working.”"
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Underweight Position in Apple (AAPL) Detracts as Stock Rallies on Strong Demand - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORERiS3hMVXBUdVBXWlE3aXcxenhGRWJ3V3ozODJITER5UmQxdUxzMlVhZDNfQjhqcks2aDgxTXVLc25pS0pWQ0lJamw5NURYaVJ0UXYtVmNxVmRfR2tMVkpKWmljd1RWRTNjUWhsN0h3aGFEN2xmMGpQTHY3aTFRbzgzUVF4R1BtR2ZWWmlyZ1VGYlE5N205Rm1zVkFuR1NITjY5NF82ZnM?oc=5",
+      "source": "Yahoo Finance",
+      "published": "2026-12-18T14:03:26+00:00",
+      "summary": "Underweight Position in Apple (AAPL) Detracts as Stock Rallies on Strong Demand&nbsp;&nbsp;Yahoo Finance",
+      "key_points": [
+        "Underweight Position in Apple (AAPL) Detracts as Stock Rallies on Strong Demand&nbsp;&nbsp;Yahoo Finance"
+      ],
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Apple / AAPL"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Malaysia’s economy remains resilient, set to grow 4.6% in 2027 – IMF - The Malaysian Reserve",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZ3ZhZU0tUE1YbGRtR2hZcVZtMHpGbHo0X2w4Yi1uaHk2eFVvVHozcWZsV2wyc1VrcjFMZ19UWDRITG9uWnFPQXRaM1dyLUcxR2JyTFJ5ZkFyWmVydl80OEhXSXUyRWxFUFdfbjRJNmRiQm9fVll0dVdWN0NsUlZIMk1NVmd5YV9XMW1lcnhibUJGaC1id29sZlZJWnY3TzZIRkdJMjZJemNQanM?oc=5",
+      "source": "The Malaysian Reserve",
+      "published": "2026-12-18T14:02:01+00:00",
+      "summary": "Malaysia’s economy remains resilient, set to grow 4.6% in 2027 – IMF&nbsp;&nbsp;The Malaysian Reserve",
+      "key_points": [
+        "Malaysia’s economy remains resilient, set to grow 4.6% in 2027 – IMF&nbsp;&nbsp;The Malaysian Reserve"
+      ],
+      "why_recommended": "Matched your \"Malaysia Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Malaysia Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "IMF raises Malaysia’s 2026 GDP growth forecast to 5.4% but expects slower 2027 expansion - KLSE Screener",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQYkNDeFY2S0w2OUlNUGd3YWxhQWl2TFNnZ0ZSUWY3QV9RSzJaNHlxTmNSVFZ2dldzci15WXl5WElZUUFORWpZVGhxeUpJRnFuMElHNlVtZTZmUk5QZUVpYUNTSjcyUUhTZmstZ2pVN2RRVUJWRHFDaDRFalZ6d0s4RHFTWlBoTVZrQzMydHBrRHFTdkRFeHQwSFFPekpHUmdJNDd4NkpRbFRnMTRMWFpIVTZNdzVvX0hranFDbDZvZVdHVC1DQl9HRXVBMlg3NEpiR2lN?oc=5",
+      "source": "KLSE Screener",
+      "published": "2026-12-18T13:27:17+00:00",
+      "summary": "IMF raises Malaysia’s 2026 GDP growth forecast to 5.4% but expects slower 2027 expansion&nbsp;&nbsp;KLSE Screener",
+      "key_points": [
+        "IMF raises Malaysia’s 2026 GDP growth forecast to 5.4% but expects slower 2027 expansion&nbsp;&nbsp;KLSE Screener"
+      ],
+      "why_recommended": "Matched your \"Malaysia Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Malaysia Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel",
+      "link": "https://www.cnbc.com/2026/12/17/airport-terminals-upgrades-delays.html",
+      "source": "Business News",
+      "published": "2026-12-18T13:22:57+00:00",
+      "summary": "Airports are getting multibillion-dollar makeovers coast to coast, but delays, crowding and congestion continue to hamper air travel.",
+      "key_points": [
+        "Airports are getting multibillion-dollar makeovers coast to coast, but delays, crowding and congestion continue to hamper air travel."
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Researchers use AI to piece together a millennia-old Babylonian text — 120 recovered lines suggest the epic may be propaganda - Tom's Hardware",
+      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOWndYOUJtTXp6eC1pNWdGQW9ObGtWaWVoSzNSM1VCZUZlSUFCaTRRTEYyNXR1b2dBUDg4OWVHVHJuVUJKVWZIdHVTeVJsLVpLQ0FqLXltckV3eC12MWlvT3VoLUk0WDZpNFg1bzF4VkV1VEVScW9ZeXMtbk1RU1FDZlRUZDA0ekFaNnAwTEIzTTZsenhUR1JTZzU3X2dGT1UyOXdFdUt6dHlLc1dQZVcweUFmbE9KNEJCcG9qOHNURk1xdzVyMzZSTlZxZ0t0ekJxaGxSRkx2SXFnbUxBQkh1UWc1RHp2YkdPMWowd0p0eEN6enJqY1VpVVNLTHVpZGtoVFNFek9jU1B3dzNvbjRkNDZFWHIwdFg3X3c?oc=5",
+      "source": "Tom's Hardware",
+      "published": "2026-12-18T12:30:00+00:00",
+      "summary": "Researchers use AI to piece together a millennia-old Babylonian text — 120 recovered lines suggest the epic may be propaganda&nbsp;&nbsp;Tom's Hardware",
+      "key_points": [
+        "Researchers use AI to piece together a millennia-old Babylonian text — 120 recovered lines suggest the epic may be propaganda&nbsp;&nbsp;Tom's Hardware"
+      ],
+      "why_recommended": "Matched your \"Tech Industry\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Tech Industry"
+      ],
+      "sections": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Apple (AAPL) Stock Could Be 36% Overvalued Despite A Fresh Chip Deal - Yahoo! Finance Canada",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5PYXY4TG1CcXR6WVU4aGpsbTB5XzVOZHVBcldrZDVrWWZVU1Y4cUd3ZUwyc1oxWEpWN0hVbTE3bjcyMGFmOG03TWphSUFyclNGZk5ZbnR6NDk4bVd4VGpoM1RCV0ItVEJFQ181YUxoWmpuMDNKNnMySDFSenZnWGM?oc=5",
+      "source": "Yahoo! Finance Canada",
+      "published": "2026-12-18T12:12:11+00:00",
+      "summary": "Apple (AAPL) Stock Could Be 36% Overvalued Despite A Fresh Chip Deal&nbsp;&nbsp;Yahoo! Finance Canada",
+      "key_points": [
+        "Apple (AAPL) Stock Could Be 36% Overvalued Despite A Fresh Chip Deal&nbsp;&nbsp;Yahoo!",
+        "Finance Canada"
+      ],
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Apple / AAPL"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Big tech and small towns: Rural counties face data center surge with limited resources - WPDE",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxONXFiV19uWjVoZXA2TXVlQlA0ZGRFSHBSMzRsSEh4YUo4R3dqT3dISXd4d2o0UmNhVFQyVVhmWm9IOHV1RV9nd3FGOTZCZlVCanNfV0JveVZEVzByeXZva1dpM09XVWY1bWxjdkpjLWFrLS16TVQ3c1g5NkMycG12Zks3cE1KWklQM0x4b003ZERyVzhyQ1NoQ0ZaYmQyV2pTdzZ5VHUxUnRKcTRRWWxyajdRVTlQWS1sYllIcGlZZXA5aU5VT2xMM0p0OHV1d0FwSTNrcFZQbmxwZUJNYUpXYWRQMjVQVzMyNi1IYQ?oc=5",
+      "source": "WPDE",
+      "published": "2026-12-18T10:18:37+00:00",
+      "summary": "Big tech and small towns: Rural counties face data center surge with limited resources&nbsp;&nbsp;WPDE",
+      "key_points": [
+        "Big tech and small towns: Rural counties face data center surge with limited resources&nbsp;&nbsp;WPDE"
+      ],
+      "why_recommended": "Matched your \"Tech Industry\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Tech Industry"
+      ],
+      "sections": [
+        "Technology"
       ]
     },
     {
@@ -66,31 +645,13 @@
       ]
     },
     {
-      "title": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap - Bloomberg",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTlByQXJJMFA5akZNRFMtdTQ4WGhFRW84anJuYmE4UmowbjZrb0R1bi1xN0RuVG1Na0tYcU5SUHhjRjdVaXRxSUxkZEVjVllnWVRmQnVuczhwM1dXNWtmZUduWTFpVXNWNGpndDB2UlZydGRCWTFPLS11Q196c3RnQ1pJeG1aMVBJdTd1cHY1NFVlREI5?oc=5",
-      "source": "Bloomberg",
-      "published": "2026-12-18T08:36:39+00:00",
-      "summary": "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap&nbsp;&nbsp;Bloomberg",
+      "title": "China turns to AI to fight fraud, deep fakes as scammers exploit same tech - South China Morning Post",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNUHBZaXg2Z0F0eWVxblBGdDhYSnhDQ2QyTGI2a0VIZnY2Z3QwU0xnSjRxTGo1SVBPUFFLYUZ5Zkhtd0RDdTF0SFZBUkZtUFAySFBGb05FN2tWQnFiaUYyT2VPd1lnUERQRTNQaklkZGpRSloyc0VHOTVLUGhNVjVvYWEyekREX0lISVM2ajl3NURyR1FwcDVIV1BjVkRodHQ2Rm5aaDBDQmhyVjlISWxoRUdXdnNVSGdwS2fSAboBQVVfeXFMT0wzemtCSVltcEFnZzZCbFZ3bU94ZzNGU0Vmc3hmS0REMUZVQl9xaVdCOU51LTg3RmwydFI1R3RBbEJ1eHpIYXh6cnJJeGwzQzVoYmhHOXpMM2hLWE9VQkc2VktvM2p0UTJMRXJfREc1akh3OXVBUzN3VXg3NlZ5cU1vY1RWcXZPWXA2a3RLLWllWVpHYVFrS0JNNFR0WDZaUGEteGlEbWxRU0lQN3NBZV9hcEItQS05Zl9B?oc=5",
+      "source": "South China Morning Post",
+      "published": "2026-12-18T07:30:08+00:00",
+      "summary": "China turns to AI to fight fraud, deep fakes as scammers exploit same tech&nbsp;&nbsp;South China Morning Post",
       "key_points": [
-        "US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap&nbsp;&nbsp;Bloomberg"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "AI Today: Google’s Gemini Titanium cyber model is for vetted defenders only - TechBullion",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX1oteDFvSTE5ZmVHazdQSG9DUFQwTHMtN1plYlF4bmZYa2R0V2dGdmZkNzNub0J0bnBJY2ZyVHMtNmdDWDVUcGMwRVZreXA3dDAtQkVod01TZHNZRlU5cXRnSFRkWlh2Rk8wdXI2WUxJYXViSkJHb2xGaVBPQzlBVnFB?oc=5",
-      "source": "TechBullion",
-      "published": "2026-12-18T08:00:00+00:00",
-      "summary": "AI Today: Google’s Gemini Titanium cyber model is for vetted defenders only&nbsp;&nbsp;TechBullion",
-      "key_points": [
-        "AI Today: Google’s Gemini Titanium cyber model is for vetted defenders only&nbsp;&nbsp;TechBullion"
+        "China turns to AI to fight fraud, deep fakes as scammers exploit same tech&nbsp;&nbsp;South China Morning Post"
       ],
       "why_recommended": "Matched your \"Tech Industry\" topic.",
       "importance": "Medium",
@@ -99,24 +660,6 @@
       ],
       "sections": [
         "Technology"
-      ]
-    },
-    {
-      "title": "How major US stock indexes fared Thursday 12/17/2026 - ABC News - Breaking News, Latest News and Videos",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTE4tdTZ0bkp0RlR4Z1M3RFlXcU1MbjZmRnNheGo1WW1pSkpGU2I3ekY0bW5KM0VmQlVRQWJTNl9oSWNQVXdxVi1CeHV0MjM5U1l6QTMwc005Z1N3QjVYRHFVN3FxLTh6bVpkMnNMS0JwNlF2TWlXbjdoVE5vbTZVaV9XUHk5aVdoSzJqc0E4b01KdXljN0xJOXZMZ9IBoAFBVV95cUxQWUJZNF82ME02RzY0djhGZG03bWd0S21GTnlBcDZEb2RreHRRb0VrazhJR19jUVFaZEhXcEUxcVA4RDBVSVQ1MEFUczh6ZmNVUmtSMVlOaGRFb2NheDk5SzVUVWR1SWV2SHNFNkg4QS1hbkFIQVgwdzRaVU94NklLSDVoYjVZSE53VFhlX1FMczltVmJ4U2FKcEt3VHBTN1Vk?oc=5",
-      "source": "ABC News - Breaking News, Latest News and Videos",
-      "published": "2026-12-18T07:43:33+00:00",
-      "summary": "How major US stock indexes fared Thursday 12/17/2026&nbsp;&nbsp;ABC News - Breaking News, Latest News and Videos",
-      "key_points": [
-        "How major US stock indexes fared Thursday 12/17/2026&nbsp;&nbsp;ABC News - Breaking News, Latest News and Videos"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
       ]
     },
     {
@@ -192,79 +735,6 @@
       ]
     },
     {
-      "title": "Asian stocks post modest gains after big Wall Street jump - Financial Times",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOd21NWHB2bXA2dk9XZzFESlY4QnNVMy1yTkdhTkR0aXItWkktUFVqS3Jha1VSN21Lc0JiSU1WS2FIakZ4QmxNbFROVVQ4aHN5T1pSMGVVMWtTUDE5N3l3T3hLSW9zMDltc1lVU05qU3NBdUhlYUFpU1U2U0xEV3ZsRjBlc2w?oc=5",
-      "source": "Financial Times",
-      "published": "2026-12-18T04:51:37+00:00",
-      "summary": "Asian stocks post modest gains after big Wall Street jump&nbsp;&nbsp;Financial Times",
-      "key_points": [
-        "Asian stocks post modest gains after big Wall Street jump&nbsp;&nbsp;Financial Times"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPUUo2TFgtVGNyNUNjZzRqVkRIQU5PSWJYcjRHT1FtT28ySUptWGhDMnlVSWJkX3lLc0tmX1U5OHlPZzVBcG9MbENoMV9SRGw0YmZlTUIxWmVkaXUtdXRVVm9tRjF6SzUwakYwRHBIRHoydmVFZ3NuWGFiNzVDd3ZPZS04cVhZaHk2dGhBbkE2c3pramRLZVB4S2VRNmRac253cmhmeXpOd3ZNOXN1aThscHhRZXNUSHFEWXFsSDZHak9vSjFsclhRUldsVjRwQVdPUWdTMlROUGMyUQ?oc=5",
-      "source": "The Motley Fool",
-      "published": "2026-12-18T04:30:00+00:00",
-      "summary": "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising&nbsp;&nbsp;The Motley Fool",
-      "key_points": [
-        "Wars, Fed Hikes, and 3 Negative Jobs Reports Couldn't Stop S&P 500 Earnings Estimates From Rising&nbsp;&nbsp;The Motley Fool"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Asian benchmarks mostly rise after an AI stock rally sent Wall Street higher - Bozeman Daily Chronicle",
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPWGMxRm1aak5Za1l4STRaYTU4U2JaamUtdlVCSTIyNU9TTldDM0xlRkVRaXU1cXlOQjBFaXJBc0pSOTRab1dfYXZiUVFQN0Fpcm5CSWsyTFM3V2lPbWZETlNPN19WWEE2c1FMN2czdjBCSno4OUlNanlJc0EwRnVybW8wd3VSRnR6Y01KaHJlQzl5WmFCLVhtWFJ5cVRvb3p1TURoaXdyYnRVWkx1cFd2U0lONVVhZlJzV2R1R3dzakl5VEtVRVNtQlNYekJlM0d5MGQ2Z082SDZLVWE2cklDZ0Z6TDlzcVJFM0Z5ZGhtbVFXM29ocVVpSTdJQVczZXBtUEJwa3ktaER1dw?oc=5",
-      "source": "Bozeman Daily Chronicle",
-      "published": "2026-12-18T04:23:28+00:00",
-      "summary": "Asian benchmarks mostly rise after an AI stock rally sent Wall Street higher&nbsp;&nbsp;Bozeman Daily Chronicle",
-      "key_points": [
-        "Asian benchmarks mostly rise after an AI stock rally sent Wall Street higher&nbsp;&nbsp;Bozeman Daily Chronicle"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Asian Benchmarks Mostly Rise After an AI Stock Rally Sent Wall Street Higher - U.S. News & World Report",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQenRtSzNWWFZuRmhXbFF6ZE9BQ0hWOEVqTnROMlRPdFkzVDZHaGxhc0Z4R3M3M0NUVHNlYzZicFB5N0lTRXgzZzJ6N19zZWhmMk9obDhTX1h1bWxKaVZNaUJqZzVXd3VGZW9Dc3JxMFVQVG96LUx3amx0MXlEX1FRMXg3TUtOOHg1RElaRURYT1JOdndjMFcwaGhMV3RDQUtwd20xeXlQVkVXeGNxRWp0WHp5NmltQUJRaERWS3JRVzdURGRNZDdFem9MUGJ0dw?oc=5",
-      "source": "U.S. News & World Report",
-      "published": "2026-12-18T04:23:00+00:00",
-      "summary": "Asian Benchmarks Mostly Rise After an AI Stock Rally Sent Wall Street Higher&nbsp;&nbsp;U.S. News & World Report",
-      "key_points": [
-        "Asian Benchmarks Mostly Rise After an AI Stock Rally Sent Wall Street Higher&nbsp;&nbsp;U.S.",
-        "News & World Report"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
       "title": "Apple: The Reasons Why It Is Worth Holding For 2027 (NASDAQ:AAPL) - Seeking Alpha",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNQ0JqejgweldQU2VQNGlPZUh4QW5fUjZmLVRPbjQwbFhYeWJOQzA5SzVaelROVkJOc2RhX1hqdmdBNGZVN1lqNUVKem5xYklaTWVUaFF5bGhVZU1MY0dLTUxwbW41MDJONGF1MlhhN2hQUUc3TWx6THJab2ctai1nNUw5RWhJRjJablhIa3pzek5GeGhHV202LQ?oc=5",
       "source": "Seeking Alpha",
@@ -277,187 +747,6 @@
       "importance": "Medium",
       "topics": [
         "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today - Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQbkhDNTB4c0JkcnM5eU54VWRCRHVJbFNkWlpkdGFJWTJKY29ZY25GdXRmckJtbmZHV2c3TXNHXzZNb0xqNTJudVVoYk95alVOcHlEeFllQmkwMnEzZXlfMWh5MkQxcW84WUNzSEduYnlhMXZpUXNlUVk1LVlPT1hYZ21Cbzk5YWp3Z2hiekQxeHRWdXpReFc0NVBobE94NUE?oc=5",
-      "source": "Nasdaq",
-      "published": "2026-12-18T03:50:00+00:00",
-      "summary": "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today&nbsp;&nbsp;Nasdaq",
-      "key_points": [
-        "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today&nbsp;&nbsp;Nasdaq"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeThYcTN6WHY0UFZBQmxCMUhqU0hsOWVPRjVLZ3dxRzlkR3pFV2ZsekRkQnhrem5sSUpSZGZmTTN2LW9JQkhqYV9EU1JGdEdDai1HZG1IT0hQSERNWE9qNkhQWGxodHdmNnlYT2RUaHlKVG9pTEdJT3RYNVp1Z1FhTVdZd1FtaDNRNVZqVVV4MEZnVVF3ME9pTVFTUU44NFo3eWR5eVJXWDVLOEdxZVA0NWpISm8tcXVucjFfVU1MR1RxVUdPTnVWcXQxUQ?oc=5",
-      "source": "The Motley Fool",
-      "published": "2026-12-18T03:30:00+00:00",
-      "summary": "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today&nbsp;&nbsp;The Motley Fool",
-      "key_points": [
-        "If You'd Invested $1,000 in an S&P 500 ETF 10 Years Ago, You'd Have This Much Today&nbsp;&nbsp;The Motley Fool"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Goldman’s Tony Pasquariello Has 20 Charts to Explain Why Wall Street Stopped Paying for Earnings - The Dark Side Of The Boom",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZ1N5enRkVHlCcm80V0VtNmp4TnhRSjlNRllGaVAxUkZsQUlnUXdHQnhDWVpONkxtMFFHeWRRa2hEUjZNSXBvMTQ5V0psSDgwNjFfLXgzbVdtSmRMOWpZYUxUUy00U01aQ2Vra1RuN3B4RGxCekVWX282ZXFBc3VPSi13Zw?oc=5",
-      "source": "The Dark Side Of The Boom",
-      "published": "2026-12-18T03:00:53+00:00",
-      "summary": "Goldman’s Tony Pasquariello Has 20 Charts to Explain Why Wall Street Stopped Paying for Earnings&nbsp;&nbsp;The Dark Side Of The Boom",
-      "key_points": [
-        "Goldman’s Tony Pasquariello Has 20 Charts to Explain Why Wall Street Stopped Paying for Earnings&nbsp;&nbsp;The Dark Side Of The Boom"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Nike tests Wall Street’s patience with a turnaround that’s taking years to manifest",
-      "link": "https://www.marketwatch.com/story/nikes-earnings-test-wall-streets-patience-with-a-turnaround-thats-taking-years-to-manifest-3f13347a?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-18T02:46:00+00:00",
-      "summary": "Revenue drops again, with particular weakness in Greater China.",
-      "key_points": [
-        "Revenue drops again, with particular weakness in Greater China."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "JPMorgan revamps S&P 500 target for 2027 in a rare flip - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSks0UHBkcFRXdUhvZzdicUp0NDhnbmZOSmJ1OUE2dWExZVNPZ3R2X3R4ckRPMXdiVXg5TGo0ajBWcmxLOEVFZWdmOHF1cWJOd2E2b3RFWDF1SFc3aU1TUWJpS2g2Uk1WaTIyNVBwa1FXeFN3dHdYTWU2NUVKQ3F2NG1sSjB3bFFmazc1dUdhOGdXWGUxamlheFhR?oc=5",
-      "source": "Yahoo Finance",
-      "published": "2026-12-18T02:17:00+00:00",
-      "summary": "JPMorgan revamps S&P 500 target for 2027 in a rare flip&nbsp;&nbsp;Yahoo Finance",
-      "key_points": [
-        "JPMorgan revamps S&P 500 target for 2027 in a rare flip&nbsp;&nbsp;Yahoo Finance"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
-      "link": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-18T01:45:00+00:00",
-      "summary": "“I cannot get my head around spending.”",
-      "key_points": [
-        "“I cannot get my head around spending.”"
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Cheap Stocks, Nervous Market, Big Opportunity: Where to Put $10,000 Before 2027 - Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPbWswMGI0bWtLemR3UVZ0Mzd4RUlTWkNoZUtmdFVjWGlVa3FLZ3dJR0U1V0xnUzRYYW10ZEdQZ0xVSnJOanZLMFR0Wmo4TXYxRXZXYW1oOS1oZFE2UFFFSEpXT0N3NE83RDZvT0pqYUxZNXludmtkSUszOTV5YUZtWVRHRzhoSFh5cEdYVVl5VkwzV3Bqd195WHV0R2luTWc?oc=5",
-      "source": "Nasdaq",
-      "published": "2026-12-18T01:20:00+00:00",
-      "summary": "Cheap Stocks, Nervous Market, Big Opportunity: Where to Put $10,000 Before 2027&nbsp;&nbsp;Nasdaq",
-      "key_points": [
-        "Cheap Stocks, Nervous Market, Big Opportunity: Where to Put $10,000 Before 2027&nbsp;&nbsp;Nasdaq"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Micron’s days of blowout earnings forecasts may be in the past, and its stock is feeling the pressure",
-      "link": "https://www.marketwatch.com/story/microns-days-of-blowout-earnings-forecasts-may-be-in-the-past-and-its-stock-is-feeling-the-pressure-b0bd523f?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-18T01:07:00+00:00",
-      "summary": "Micron’s outlook topped expectations by a narrow margin on Thursday, and this chart shows how the element of surprise has faded for the memory-chip-giant.",
-      "key_points": [
-        "Micron’s outlook topped expectations by a narrow margin on Thursday, and this chart shows how the element of surprise has faded for the memory-chip-giant."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Where's AI heading in 2027? The trends that may shape the year ahead - Tech Xplore",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xU1l3allGX1dPTkRHT0xUczdRcnNRMzNTUXktdzFaRFFlWW9ncEk2dHUzNWVtVWlSMmFjR04wSlNJQXhNREROdnVCc0tUNkxrV2l5b25MemZ2WUdIQTNhSjRjSkotQQ?oc=5",
-      "source": "Tech Xplore",
-      "published": "2026-12-18T00:20:08+00:00",
-      "summary": "Where's AI heading in 2027? The trends that may shape the year ahead&nbsp;&nbsp;Tech Xplore",
-      "key_points": [
-        "Where's AI heading in 2027?",
-        "The trends that may shape the year ahead&nbsp;&nbsp;Tech Xplore"
-      ],
-      "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Tech Industry"
-      ],
-      "sections": [
-        "Technology"
-      ]
-    },
-    {
-      "title": "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
-      "link": "https://www.marketwatch.com/story/we-want-to-avoid-any-costly-mistakes-my-son-will-receive-300-000-from-a-lawsuit-how-can-he-minimize-his-taxes-13852aef?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-18T00:00:00+00:00",
-      "summary": "“He currently rents and has $30,000 in debt, which isn’t unusual for someone his age.”",
-      "key_points": [
-        "“He currently rents and has $30,000 in debt, which isn’t unusual for someone his age.”"
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
       ],
       "sections": [
         "Finance"
@@ -536,103 +825,13 @@
       ]
     },
     {
-      "title": "‘My wife thinks I’d be foolish to give him money’: My brother needs $2,000 to buy his kids Christmas gifts. Do I say yes?",
-      "link": "https://www.marketwatch.com/story/i-can-afford-it-my-brother-asked-me-for-2-000-to-buy-his-children-christmas-gifts-do-i-say-yes-1b8d78e5?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-17T23:18:00+00:00",
-      "summary": "“He’s promised to pay me back in full by the end of March.”",
+      "title": "Nike misses earnings and revenue estimates as sales drop in all key markets",
+      "link": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html",
+      "source": "Business News",
+      "published": "2026-12-17T22:15:31+00:00",
+      "summary": "Nike's second-quarter earnings and revenue misses come as the company carries out a turnaround under CEO Elliott Hill.",
       "key_points": [
-        "“He’s promised to pay me back in full by the end of March.”"
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Chip stocks just entered a new bull market. Here’s what history says could happen next.",
-      "link": "https://www.marketwatch.com/story/chip-stocks-just-entered-a-new-bull-market-heres-what-history-says-could-happen-next-b4544248?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-17T23:11:00+00:00",
-      "summary": "A major semiconductor index has seen muted performance, on average, in the weeks and months after exiting a bear market, while averaging more notable gains within a year.",
-      "key_points": [
-        "A major semiconductor index has seen muted performance, on average, in the weeks and months after exiting a bear market, while averaging more notable gains within a year."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Move over, Wegovy. Americans will have a new weight-loss shot to choose from.",
-      "link": "https://www.marketwatch.com/story/move-over-wegovy-americans-will-have-a-new-weight-loss-shot-to-choose-from-c2146931?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-17T23:07:00+00:00",
-      "summary": "Glemway, Novo’s newest weight-loss drug, targets GLP-1 as well as another peptide called amylin.",
-      "key_points": [
-        "Glemway, Novo’s newest weight-loss drug, targets GLP-1 as well as another peptide called amylin."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Big tech and small towns: Rural counties face data center surge with limited resources - WBFF",
-      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPb3N3RDNmRjFCSk5iZzN5VXFFN1RRRU5Ca1BhTFR3YW5tQ0M0blNlVlJOc29ReHRaZ0hkdThMdGRIVDBiVjBUenZLY0dLc25wTGhyd1U5M2ctY1NzZDNUM043WUs1dW5SeWRqWWFWWkZON1pmRHlIdmtiejM0elBJcGdwelJFNTcyMERjQzZ3ZXJWQS00bWtiZ1UzeWRSek9UMWpfQ3daV0xkRWhjLXF6SHBZM0c0dkxnaGpLQ3RlWDZQR3pnSXJ4R3ZTaF9QenlNTnJsMHNPV2p2Q0Q4c3FON3ZZakV4UGNyNTNTOUxheE1Cem1iaVhz?oc=5",
-      "source": "WBFF",
-      "published": "2026-12-17T23:03:58+00:00",
-      "summary": "Big tech and small towns: Rural counties face data center surge with limited resources&nbsp;&nbsp;WBFF",
-      "key_points": [
-        "Big tech and small towns: Rural counties face data center surge with limited resources&nbsp;&nbsp;WBFF"
-      ],
-      "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Tech Industry"
-      ],
-      "sections": [
-        "Technology"
-      ]
-    },
-    {
-      "title": "For the first time since the 1930s, more people left the U.S. than moved here. Here’s what it means for Social Security.",
-      "link": "https://www.marketwatch.com/story/census-data-flashes-a-warning-for-social-security-and-healthcare-ac8d193e?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-17T22:51:00+00:00",
-      "summary": "Census data flash a warning sign for an aging America",
-      "key_points": [
-        "Census data flash a warning sign for an aging America"
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Nvidia’s stock books its biggest gain since the day of Jensen Huang’s return as CEO",
-      "link": "https://www.marketwatch.com/story/nvidias-stock-is-on-track-for-its-biggest-gain-since-the-day-of-jensen-huangs-return-759828c6?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-17T21:44:00+00:00",
-      "summary": "Shares of Nvidia climbed on reports of a new Anthropic chip deal along with general semiconductor enthusiasm.",
-      "key_points": [
-        "Shares of Nvidia climbed on reports of a new Anthropic chip deal along with general semiconductor enthusiasm."
+        "Nike's second-quarter earnings and revenue misses come as the company carries out a turnaround under CEO Elliott Hill."
       ],
       "why_recommended": "Matched your \"General Finance\" topic.",
       "importance": "Medium",
@@ -774,24 +973,6 @@
       ]
     },
     {
-      "title": "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel",
-      "link": "https://www.cnbc.com/2026/12/17/airport-terminals-upgrades-delays.html",
-      "source": "Business News",
-      "published": "2026-12-17T17:13:25+00:00",
-      "summary": "Airports are getting multibillion-dollar makeovers coast to coast, but delays, crowding and congestion continue to hamper air travel.",
-      "key_points": [
-        "Airports are getting multibillion-dollar makeovers coast to coast, but delays, crowding and congestion continue to hamper air travel."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
       "title": "WNMU Unveils State-of-the-Art Financial Lab and Business Analytics Center - Western New Mexico University",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcFNMbDJsWTRfMlQxeDduZWVoUEZfalZ1TjV3by1aTldoeExiZEE3ekZwN1JJZTlTSlVUQzgzdGxEYm1DeVVWTXJHR0RCdDFIUkR1ZGZKWXpkMjNRa1dXcjM4MlZuLWRmTFRzMlRXSnMxRGJpcVh6dVlIM01JXzRXblNnUUllUFkzc1RmYUg2bFFXUk9UVkE?oc=5",
       "source": "Western New Mexico University",
@@ -801,7 +982,7 @@
         "WNMU Unveils State-of-the-Art Financial Lab and Business Analytics Center&nbsp;&nbsp;Western New Mexico University"
       ],
       "why_recommended": "Matched your \"Business & Financial Analytics\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "Business & Financial Analytics"
       ],
@@ -819,7 +1000,25 @@
         "Apple (AAPL) Accused of Withholding App Store Profit Records in Epic Games Case&nbsp;&nbsp;GuruFocus"
       ],
       "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
+      "topics": [
+        "Apple / AAPL"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next? - Coinpedia",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzA0ajZfMUJwV1BpVEJaWXY1dGdnTE44bExVRGV4Wk1LY2ljOTdzME0xa3ZIeGNYRjloWC1nNi1HcVZ0YktxVUV1MFRpd05TblBLWDBaTjdkMFZxMFYzQUpzaFBuQndEVlRycU1HZTBBQlVRNnJNazROVGVHNGhnTTN5S1VkNUVlZENPenkyMVRqb0FjWS1UUzdFQkprOVXSAaQBQVVfeXFMTmFjYU9scjVHR2d0ZlVRWWtMSlVpM1Z6bXl3akg1eV93eWg0Qmh5YjJDcWJHX09HUnJwdDBJWldCSkFlTEFhbHhZRTFya012VFdTcVpfOWtrbFlmTHdBVEx3ODZmTVZaTFdJVEhSTzVpSDY4VV9kblJJdlROVVZ5WnpDWlJ1NVFvSk9OdE9aRmtNTExoc0ZTMGVrWlFYQUhZU25VMV8?oc=5",
+      "source": "Coinpedia",
+      "published": "2026-12-17T15:17:45+00:00",
+      "summary": "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next?&nbsp;&nbsp;Coinpedia",
+      "key_points": [
+        "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next?&nbsp;&nbsp;Coinpedia"
+      ],
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
+      "importance": "Low",
       "topics": [
         "Apple / AAPL"
       ],
@@ -838,7 +1037,7 @@
         "Is It the Safest Big Tech Stock for 2027?&nbsp;&nbsp;24/7 Wall St."
       ],
       "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "Apple / AAPL"
       ],
@@ -856,7 +1055,7 @@
         "While Chipotle is getting rid of nonstick grill liners, there's no guarantee other chains that use them will follow suit."
       ],
       "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "General Finance"
       ],
@@ -874,99 +1073,9 @@
         "JPMorgan is giving each of its nearly 11,000 wealth advisors more than 25 AI agents from a system designed to mimic the behaviors of top bankers."
       ],
       "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Apple Stock Sinks to Its Lowest Since September - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbEpJTzI1MG9kNHpZR2NIRTdUVzhES3dhX2ltdHZWNWN1TW1WbW9JaXc5cC02d1hic19KeWlZYXBFaE5KaUVUVTdhX2J6VEhLbnY3ZVJQNmphQ3JiYVhjcWJmbkVCemtVc09NRGVQTHZMSEhBQlNCOUlhUVJuM1BVdXVjb0g5M2EySUtycUdCSGRsSE1RcHc?oc=5",
-      "source": "24/7 Wall St.",
-      "published": "2026-12-17T14:22:00+00:00",
-      "summary": "Apple Stock Sinks to Its Lowest Since September&nbsp;&nbsp;24/7 Wall St.",
-      "key_points": [
-        "Apple Stock Sinks to Its Lowest Since September&nbsp;&nbsp;24/7 Wall St."
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Apple (AAPL) Is Back In The Spotlight, So What Is Catching Attention? - Simply Wall St",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNU2ZjakR4UTViNktSZWJCYnBKTzZZRFZpUy01RUtNTmpLSkYtUzZOeFFELV9QRG1pRkJCSDVRdHJPVGVNcUZRNFdQalotRkRRUUNSc3k1MC1wTTV5dDg2T3lfVEN3WV9vcGlsZjZSazdmX0g1bFVLRlhDemZLcTZ5dDZkcFcxUFZFUXA3bEFfVThCRDVUcXZ1eWN2Zm9vRzNHTFc2ZndMXzlmUTAzenlBSkpDc3V5WHRiZ2lTUtIBwgFBVV95cUxOX0NYYkNSVjItamZHOTRvM2ljZlhFUXVsMEI0bGdjcXh2ZUJmRVVNcHh1XzZnX0RlZXg3bjJaekF4MHh0ZVlNWUtaUW1WZGhTUFdNMjBMT1lhODBSbWNTS1lhRDFWTHhGNUhjeG95bS14RDNIQnFOQkxoX2VCUF9qQk1KN1U5TWlkQk5SdkJPYjgwd3VEdTNNcHRNd1AtZGdIdDdnQi0zR2ZsZzliVENFaDl3WXR1MFV1UmNlVk4wVDc1Zw?oc=5",
-      "source": "Simply Wall St",
-      "published": "2026-12-17T14:13:44+00:00",
-      "summary": "Apple (AAPL) Is Back In The Spotlight, So What Is Catching Attention?&nbsp;&nbsp;Simply Wall St",
-      "key_points": [
-        "Apple (AAPL) Is Back In The Spotlight, So What Is Catching Attention?&nbsp;&nbsp;Simply Wall St"
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Apple (AAPL) Stock: Analysts Warn Safe-Haven Bet Faces Hidden Risks - GuruFocus",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcFpWd21kWlVGN2xRZVZobE1DcHpBdzV6LXg0UmpuTEVmNW1TSGRGVk9BWGtxajRsZ3cyTGVxeTZBdjhlNjVHRUtZV3pLZkNRWTFjM1ZSX2VlM19kTWM2QUUxaXZOck9LRDl2VGl6Y3hIamRIUDByN0xJeTVFUWNVcEdzUFFJaFRhbTkzRnRCekVqSjhkb21NaExSN3lkSVB1TEJnOQ?oc=5",
-      "source": "GuruFocus",
-      "published": "2026-12-17T14:06:56+00:00",
-      "summary": "Apple (AAPL) Stock: Analysts Warn Safe-Haven Bet Faces Hidden Risks&nbsp;&nbsp;GuruFocus",
-      "key_points": [
-        "Apple (AAPL) Stock: Analysts Warn Safe-Haven Bet Faces Hidden Risks&nbsp;&nbsp;GuruFocus"
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Senate passes bill banning Chinese automakers in U.S. until at least 2042",
-      "link": "https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html",
-      "source": "Business News",
-      "published": "2026-12-17T13:22:18+00:00",
-      "summary": "The Senate passed a bill restricting connected vehicles and technology tied to China and other foreign adversaries.",
-      "key_points": [
-        "The Senate passed a bill restricting connected vehicles and technology tied to China and other foreign adversaries."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next? - Coinpedia",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzA0ajZfMUJwV1BpVEJaWXY1dGdnTE44bExVRGV4Wk1LY2ljOTdzME0xa3ZIeGNYRjloWC1nNi1HcVZ0YktxVUV1MFRpd05TblBLWDBaTjdkMFZxMFYzQUpzaFBuQndEVlRycU1HZTBBQlVRNnJNazROVGVHNGhnTTN5S1VkNUVlZENPenkyMVRqb0FjWS1UUzdFQkprOVXSAaQBQVVfeXFMTmFjYU9scjVHR2d0ZlVRWWtMSlVpM1Z6bXl3akg1eV93eWg0Qmh5YjJDcWJHX09HUnJwdDBJWldCSkFlTEFhbHhZRTFya012VFdTcVpfOWtrbFlmTHdBVEx3ODZmTVZaTFdJVEhSTzVpSDY4VV9kblJJdlROVVZ5WnpDWlJ1NVFvSk9OdE9aRmtNTExoc0ZTMGVrWlFYQUhZU25VMV8?oc=5",
-      "source": "Coinpedia",
-      "published": "2026-12-17T13:10:04+00:00",
-      "summary": "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next?&nbsp;&nbsp;Coinpedia",
-      "key_points": [
-        "Apple’s Four-Month Uptrend Is Over: Where Could AAPL Fall Next?&nbsp;&nbsp;Coinpedia"
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Apple / AAPL"
       ],
       "sections": [
         "Finance"
@@ -983,7 +1092,7 @@
         "Magazine"
       ],
       "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "Tech Industry"
       ],
@@ -1001,7 +1110,7 @@
         "The tech that can see through walls - using just a wi-fi router&nbsp;&nbsp;BBC"
       ],
       "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "Tech Industry"
       ],
@@ -1064,87 +1173,31 @@
       ]
     },
     {
-      "title": "Pirro slams JPMorgan Chase, Capital One for debanking Trump but says no laws were broken",
-      "link": "https://www.cnbc.com/2026/12/16/jeanine-pirro-jpmorgan-chase-capital-one-debanking-trump.html",
-      "source": "Business News",
-      "published": "2026-12-16T23:48:39+00:00",
-      "summary": "U.S. Attorney Jeanine Pirro accused JPMorgan Chase and Capital One of debanking Trump and other customers over political and religious beliefs.",
+      "title": "Your weekly horoscope: Career, finance and health forecasts - IOL",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaEYtTEI4aEhRNXR0TzZpVVVnTjk4Vll6bjc1MFUwUldCYUNrQzRIM0hrR3hRSmg0RFVhbjIxdnlnb01mdFU1cmI4NzRjNXlBbVJPNUI4MFRKRE85SVhBVFRzUWpPbU1FRmtEV2lBdW1BQXRVUjl0OTh6OFh3ZE5uYU9hb0RkWTlYdXFDV09EYjI5OVZ2VE96NUxqaFB1clhNYmwyblJXMA?oc=5",
+      "source": "IOL",
+      "published": "2026-12-16T16:31:19+00:00",
+      "summary": "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL",
       "key_points": [
-        "U.S.",
-        "Attorney Jeanine Pirro accused JPMorgan Chase and Capital One of debanking Trump and other customers over political and religious beliefs."
+        "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL"
       ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
+      "why_recommended": "Matched your \"Finance Degrees & Careers\" topic.",
       "importance": "Low",
       "topics": [
-        "General Finance"
+        "Finance Degrees & Careers"
       ],
       "sections": [
-        "Finance"
+        "Education"
       ]
     },
     {
-      "title": "U.S. Stocks Rise After Tech Deals Ease AI Fears - WSJ",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZkJfUnZOM1Y1YUR4bkt1aVJManRwYnM1YTl6clNsZXd3aGVJNmhqdFl0M2pDRGpHWWVXemJxbTlrcnRkMHhIMFR5bnZtb3NRWmRoZTZaamRYaWFnQkFZTDdJTHVOS2kxc0tnTlFkSjhzU0dnR2Z5dFR1QVBvTXFlUDNjbzdGWDV0Vkl6bmVhdHJJalZl?oc=5",
-      "source": "WSJ",
-      "published": "2026-12-16T21:41:00+00:00",
-      "summary": "U.S. Stocks Rise After Tech Deals Ease AI Fears&nbsp;&nbsp;WSJ",
-      "key_points": [
-        "U.S.",
-        "Stocks Rise After Tech Deals Ease AI Fears&nbsp;&nbsp;WSJ"
-      ],
-      "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Tech Industry"
-      ],
-      "sections": [
-        "Technology"
-      ]
-    },
-    {
-      "title": "Universal is bringing a Sphere venue to its Orlando Epic Universe park",
-      "link": "https://www.cnbc.com/2026/12/16/universal-sphere-orlando-epic.html",
-      "source": "Business News",
-      "published": "2026-12-16T19:02:28+00:00",
-      "summary": "The 18,000-seat venue will sit next to Universal's newest theme park, Epic Universe, in Orlando.",
-      "key_points": [
-        "The 18,000-seat venue will sit next to Universal's newest theme park, Epic Universe, in Orlando."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Low",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Can the government, and billions of dollars, make flying safer and more efficient?",
-      "link": "https://www.cnbc.com/2026/12/16/airline-safety-air-traffic-control.html",
-      "source": "Business News",
-      "published": "2026-12-16T18:35:10+00:00",
-      "summary": "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient.",
-      "key_points": [
-        "The Department of Transportation is asking Congress for $50.1 billion to rebuild the national airspace system and make it faster and more resilient."
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Low",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "How Business Analytics Takes Guesswork Out of Decisions - Critical Hit",
+      "title": "The End of Business Guesswork: How Analytics Is Changing What Companies Know and How They Act - Critical Hit",
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBNVjF5MWNvOHMxclc2U0FlYTdyZVM2alR2b3dDWjRrUUk3THdqekJMbnFiU3lkX0lsUUhWM1dhY0JPNEN2TkFMSHpHLXdCX3hHLVdnUzNZbFN4bzZqWlhkbkhCenlVQ1dSd2xqbnotcFpoaXZk?oc=5",
       "source": "Critical Hit",
       "published": "2026-12-16T14:32:29+00:00",
-      "summary": "How Business Analytics Takes Guesswork Out of Decisions&nbsp;&nbsp;Critical Hit",
+      "summary": "The End of Business Guesswork: How Analytics Is Changing What Companies Know and How They Act&nbsp;&nbsp;Critical Hit",
       "key_points": [
-        "How Business Analytics Takes Guesswork Out of Decisions&nbsp;&nbsp;Critical Hit"
+        "The End of Business Guesswork: How Analytics Is Changing What Companies Know and How They Act&nbsp;&nbsp;Critical Hit"
       ],
       "why_recommended": "Matched your \"Business & Financial Analytics\" topic.",
       "importance": "Low",
@@ -1156,13 +1209,13 @@
       ]
     },
     {
-      "title": "Malaysia’s economy seen growing 5% next year - The Sun Malaysia",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOcWlUMVMtem5kdF8xWkhmMUlhM3lBTUplMTc2cWNrS3hmV3pRaVk0VmIyRy1LSllBSGVuNnlqaExqdF9Ic2xLLXR2dzBScFQzZm1TTldxU2tfbWgxMkc1bjczUmNHTXNzSTI3N2VJLWNsNS1yVm1wcnJnTU1FaHpfc0dZU3huTUF1ZXl1RUF3?oc=5",
-      "source": "The Sun Malaysia",
-      "published": "2026-12-16T13:04:02+00:00",
-      "summary": "Malaysia’s economy seen growing 5% next year&nbsp;&nbsp;The Sun Malaysia",
+      "title": "Malaysia’s economy seen growing 5% next year - Newswav",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNX2JwNnVVLUM4U0UyaUNqUmFsNXBzNDFjMURkaDVFX3dJV0pCOGdiOU81YTNKWUVjanJIOTNsbklvcUMyYms5a1NCTG5wSEtBVnN5anlmNHZva05ydnNtZVBncmFiMlJaeEp1TFBBWFdGVkJ6LThtVi1GNllzTERnM1U2UFRWV2Nqb280RA?oc=5",
+      "source": "Newswav",
+      "published": "2026-12-16T12:56:19+00:00",
+      "summary": "Malaysia’s economy seen growing 5% next year&nbsp;&nbsp;Newswav",
       "key_points": [
-        "Malaysia’s economy seen growing 5% next year&nbsp;&nbsp;The Sun Malaysia"
+        "Malaysia’s economy seen growing 5% next year&nbsp;&nbsp;Newswav"
       ],
       "why_recommended": "Matched your \"Malaysia Finance\" topic.",
       "importance": "Low",
@@ -1171,6 +1224,24 @@
       ],
       "sections": [
         "Finance"
+      ]
+    },
+    {
+      "title": "Health Care Data Analyst: Career Guide and How to Become One - Coursera",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1vb3paODlsQ1FqdGJHbGs0Z0ZFZGVBbU03WlVfaFVjN1poSVJhTWx4MjU4UWd4bW56ekVrVkV5RzZoTkhWVDlWR3lqVWxEcWpiYjNMYzZtdmM3Qy0xamxSZVd3Y1ZlQ1kz?oc=5",
+      "source": "Coursera",
+      "published": "2026-12-16T08:00:00+00:00",
+      "summary": "Health Care Data Analyst: Career Guide and How to Become One&nbsp;&nbsp;Coursera",
+      "key_points": [
+        "Health Care Data Analyst: Career Guide and How to Become One&nbsp;&nbsp;Coursera"
+      ],
+      "why_recommended": "Matched your \"Data & Portfolio Tools\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Data & Portfolio Tools"
+      ],
+      "sections": [
+        "Projects"
       ]
     },
     {
@@ -1201,24 +1272,6 @@
       "key_points": [
         "CAREER CO., LTD.",
         "(6198.T) Seasonal returns chart&nbsp;&nbsp;Yahoo Finance Australia"
-      ],
-      "why_recommended": "Matched your \"Finance Degrees & Careers\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Finance Degrees & Careers"
-      ],
-      "sections": [
-        "Education"
-      ]
-    },
-    {
-      "title": "Your weekly horoscope: Career, finance and health forecasts - IOL",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaEYtTEI4aEhRNXR0TzZpVVVnTjk4Vll6bjc1MFUwUldCYUNrQzRIM0hrR3hRSmg0RFVhbjIxdnlnb01mdFU1cmI4NzRjNXlBbVJPNUI4MFRKRE85SVhBVFRzUWpPbU1FRmtEV2lBdW1BQXRVUjl0OTh6OFh3ZE5uYU9hb0RkWTlYdXFDV09EYjI5OVZ2VE96NUxqaFB1clhNYmwyblJXMA?oc=5",
-      "source": "IOL",
-      "published": "2026-12-15T06:05:35+00:00",
-      "summary": "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL",
-      "key_points": [
-        "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL"
       ],
       "why_recommended": "Matched your \"Finance Degrees & Careers\" topic.",
       "importance": "Low",
@@ -1356,24 +1409,6 @@
       ]
     },
     {
-      "title": "Bank Negara could defy rate hike expectations in 2027 [WATCH] - NST Online",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRWdCaG9fUm9MZkhHb25fQ0FiN19FZUZzVXYwRndHWHRVTjlNVjU5Y3ozcVBtUG52Zy0zeC1oRVhzYjFQdVFmSlNUUVhOajhNa3RtTTA5TUhSM2tiQ1AxQXEwZGZHRGt3M0VWUG9vOVg4amhrcTFlRHpJZTB2UVU3bXRSVS1ZOXB4amtMWngzYVhYb0M5TGZQWFRQOVlJUWYxODFyeWgxTmN5ZkZCd0FfeThB0gG3AUFVX3lxTE1zLTk1MjNlUDEySHZUR2dadlVsVmUxV2VxcTFWNUEyd1hzWUZyNHNmcFhnVjdZczB2Ni1rRFdqZFFLZUV6VjdXaC1nQ1Vld21jVV9teXVaWmJERHIwQ3AzYXlVelBZdUJEODN4ZW9nYzFPMzczWU50SnFicHJqX1VMVG1oQlYwY2EzUlBZVVpHZ2ZUVkluc3ExaDZMNnZQMmgzZHZRUHY5Q1d5QXZzS3EyVTdTM2hkTQ?oc=5",
-      "source": "NST Online",
-      "published": "2026-12-11T00:00:33+00:00",
-      "summary": "Bank Negara could defy rate hike expectations in 2027 [WATCH]&nbsp;&nbsp;NST Online",
-      "key_points": [
-        "Bank Negara could defy rate hike expectations in 2027 [WATCH]&nbsp;&nbsp;NST Online"
-      ],
-      "why_recommended": "Matched your \"Malaysia Finance\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Malaysia Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
       "title": "Top 10 Business Analytics careers and their salaries in the UK (2026) - Heriot-Watt University",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYUItdXRybGxrY2M5T2dEWng5NDk4UzRyMExfaEN5RUpEZ0pxWmQ3cDc2bTFpOVhxVklWUkUyOWtCZEFXeHAtMUtlZkt6WTk1cDc1Um82QXF3OVZHMmZTb2ZVaGtLVngyN0ZQd0JyMEJGWHU1MmFxMzFQNzdhRHlYRnlRUThGanNSYmttc3I0S214dVNfRl84b0JiUWJwaWgwZXhyWWFn?oc=5",
       "source": "Heriot-Watt University",
@@ -1389,6 +1424,60 @@
       ],
       "sections": [
         "Work"
+      ]
+    },
+    {
+      "title": "Bank Negara could defy rate hike expectations in 2027 [WATCH] - NST Online",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRWdCaG9fUm9MZkhHb25fQ0FiN19FZUZzVXYwRndHWHRVTjlNVjU5Y3ozcVBtUG52Zy0zeC1oRVhzYjFQdVFmSlNUUVhOajhNa3RtTTA5TUhSM2tiQ1AxQXEwZGZHRGt3M0VWUG9vOVg4amhrcTFlRHpJZTB2UVU3bXRSVS1ZOXB4amtMWngzYVhYb0M5TGZQWFRQOVlJUWYxODFyeWgxTmN5ZkZCd0FfeThB0gG3AUFVX3lxTE1zLTk1MjNlUDEySHZUR2dadlVsVmUxV2VxcTFWNUEyd1hzWUZyNHNmcFhnVjdZczB2Ni1rRFdqZFFLZUV6VjdXaC1nQ1Vld21jVV9teXVaWmJERHIwQ3AzYXlVelBZdUJEODN4ZW9nYzFPMzczWU50SnFicHJqX1VMVG1oQlYwY2EzUlBZVVpHZ2ZUVkluc3ExaDZMNnZQMmgzZHZRUHY5Q1d5QXZzS3EyVTdTM2hkTQ?oc=5",
+      "source": "NST Online",
+      "published": "2026-12-10T08:00:00+00:00",
+      "summary": "Bank Negara could defy rate hike expectations in 2027 [WATCH]&nbsp;&nbsp;NST Online",
+      "key_points": [
+        "Bank Negara could defy rate hike expectations in 2027 [WATCH]&nbsp;&nbsp;NST Online"
+      ],
+      "why_recommended": "Matched your \"Malaysia Finance\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Malaysia Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Floods: Evacuee numbers down in Sabah and Perak, 1,067 still at relief centres in four states - The Star",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNeWN3M2xkeFJiSkZmTEJSYzZKWEZQX0xGNGJOYmdGV285VDYzWnVJMGwxdEFUaUNpYXJDUzlXWE5EbnkwZjZTT3liVzFYLWktaXU3RE1KZnBoTzV6MEl5a3dtUllZNTVzNjRYTGQwb3FRWWNseXFpcjE0dWZPUzl5Zml4MHBJX1AwWVpydG5mcW1QRDMwM2JrZG5YSlhLdnhRb2ZPY1J5U1VCWU0wZm1JQXNUNG1fTHFlNGVvak40bFJGRks4YlhWVm5MdER5M0FlbWVTeUhtRQ?oc=5",
+      "source": "The Star",
+      "published": "2026-12-10T08:00:00+00:00",
+      "summary": "Floods: Evacuee numbers down in Sabah and Perak, 1,067 still at relief centres in four states&nbsp;&nbsp;The Star",
+      "key_points": [
+        "Floods: Evacuee numbers down in Sabah and Perak, 1,067 still at relief centres in four states&nbsp;&nbsp;The Star"
+      ],
+      "why_recommended": "Matched your \"Malaysia News\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Malaysia News"
+      ],
+      "sections": [
+        "Personal Interests"
+      ]
+    },
+    {
+      "title": "Construction Material Costs Edge Higher In November, Steel Prices Up In 6 States - BusinessToday Malaysia",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPT2EwV0pBVnNtSE5UUEd0MExBaVdja3F0bmdoS283RXhNMTdWX3pBNDZFN0FRTHU1SC0yOTFnNG9QMC1CS1dqeHBNbkFaUmFyMFowb3pCN3RjbnhnVWx0MTgwZDFaR2JzNEUzRnh5V1g0Xy1HaVNmTFkxZF92X2F5N3hRNVNYYXhyZXNIQjg0UUJNQmk4TUh5eTFVdUpvM2Faa1I5QkdUUjNxU0ZQZWFPcHQzckVNUEMyWkRabUVSWVhvZw?oc=5",
+      "source": "BusinessToday Malaysia",
+      "published": "2026-12-10T04:39:45+00:00",
+      "summary": "Construction Material Costs Edge Higher In November, Steel Prices Up In 6 States&nbsp;&nbsp;BusinessToday Malaysia",
+      "key_points": [
+        "Construction Material Costs Edge Higher In November, Steel Prices Up In 6 States&nbsp;&nbsp;BusinessToday Malaysia"
+      ],
+      "why_recommended": "Matched your \"Malaysia News\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Malaysia News"
+      ],
+      "sections": [
+        "Personal Interests"
       ]
     },
     {
@@ -1443,6 +1532,24 @@
       ],
       "sections": [
         "Education"
+      ]
+    },
+    {
+      "title": "BITS Pilani To Invite Business Analytics Entrance Test Applications For 2027 MBA Admissions - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPU3dGUy1kTUFFREd5UDhjN0kydjMya2ZyWkJFbU5nUnBXUWJVTGZQVlpycjRzNkR1YnZKWTk2LTFjTnYtTFhVNDF2d2xJOVllaHZDREQwNkJSdGxqQjFEdnlUQUUzQmZ2ZFNDdklKeDRNRnFyMkJOTTdVQ19oMGd5Q3NrOW9udno0c01ZQjkxOGUwaWQyR202Qk1jY0lIZGNqTFAzdFN2VFpyX2c5N0E1NFVxTVJHTXc1ZHNJb29SV3ZpX2RlZWlDSDBuMGxRV19fTnhn?oc=5",
+      "source": "NDTV Profit",
+      "published": "2026-12-09T12:05:09+00:00",
+      "summary": "BITS Pilani To Invite Business Analytics Entrance Test Applications For 2027 MBA Admissions&nbsp;&nbsp;NDTV Profit",
+      "key_points": [
+        "BITS Pilani To Invite Business Analytics Entrance Test Applications For 2027 MBA Admissions&nbsp;&nbsp;NDTV Profit"
+      ],
+      "why_recommended": "Matched your \"Business & Financial Analytics\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Business & Financial Analytics"
+      ],
+      "sections": [
+        "Work"
       ]
     }
   ]
