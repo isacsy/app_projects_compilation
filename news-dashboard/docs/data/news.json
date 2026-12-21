@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:23:57.955580+00:00",
+  "generated_at": "2026-12-21T05:07:46.676107+00:00",
   "sections": [
     "Finance",
     "Work",
@@ -8,162 +8,14 @@
     "Projects",
     "Personal Interests"
   ],
-  "daily_brief": "Top stories right now: S&P 500: The Last Rally Before The Fed Breaks The Market (Technical Analysis) - Seeking Alpha (Finance) | AI Trade Shows Cracks: S&P 500 Sheds Over $4.5 Trillion in Market Value as Wall Street Debates Pause or Crash - BigGo Finance (Finance) | These Are the Top 10 Largest Stocks in the S&P 500 Index. Here Are the 2 to Buy Right Now. - Nasdaq (Finance) | Apple to let rival smartwatches reply to iPhone notifications in Japan - MLQ.ai (Finance) | Dow Jones Futures Due After Market's Best 3 Days Since April 2025; CrowdStrike, Tesla, SpaceX Among 17 Buys - Investor's Business Daily (Finance)",
-  "count": 82,
+  "daily_brief": "Top stories right now: ‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings? (Finance) | Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap - Bloomberg.com (Finance) | US Stocks: Investors eye key inflation data as Santa Claus rally hopes return - The Economic Times (Finance) | My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object? (Finance) | Tech Futures Rise After Big Rally; 17 Actionable Stocks - Investor's Business Daily (Finance)",
+  "count": 83,
   "items": [
-    {
-      "title": "S&P 500: The Last Rally Before The Fed Breaks The Market (Technical Analysis) - Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWpQcEFyMnlsRHU0NWhpVzBiYVEwb1R5blM5dDlyT0p5Mjk4ODBjU0VzLV8tR0VPcl9nOVZlRUZTVHViZW43dmxPb1Jyc0NXeS1wSUZvV29PeTRkMzN3cTdsZE9xVlplVWZna05XeF9ILU9sY1VKMU1VbUFuOEd0eW9HdlFEajBFaDN2TkZZbFZrVi1qUDBnYXYyMG5TTzlv?oc=5",
-      "source": "Seeking Alpha",
-      "published": "2026-12-20T21:00:00+00:00",
-      "summary": "S&P 500: The Last Rally Before The Fed Breaks The Market (Technical Analysis)&nbsp;&nbsp;Seeking Alpha",
-      "key_points": [
-        "S&P 500: The Last Rally Before The Fed Breaks The Market (Technical Analysis)&nbsp;&nbsp;Seeking Alpha"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "AI Trade Shows Cracks: S&P 500 Sheds Over $4.5 Trillion in Market Value as Wall Street Debates Pause or Crash - BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAxM3dsTHBuc2JGY3FnOG1DTkVlWHppRnBSOHg5dWxTMExxQXRhMjNTeTBodVZJMDlYdTVuS2llWW40TllERTJ3azUzRE1kbmRkY3gxcTktSGxEcEVxVmJOU0lZbmx5eG94UFBOaXptOFlBY054N1E?oc=5",
-      "source": "BigGo Finance",
-      "published": "2026-12-20T19:00:22+00:00",
-      "summary": "AI Trade Shows Cracks: S&P 500 Sheds Over $4.5 Trillion in Market Value as Wall Street Debates Pause or Crash&nbsp;&nbsp;BigGo Finance",
-      "key_points": [
-        "AI Trade Shows Cracks: S&P 500 Sheds Over $4.5 Trillion in Market Value as Wall Street Debates Pause or Crash&nbsp;&nbsp;BigGo Finance"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "These Are the Top 10 Largest Stocks in the S&P 500 Index. Here Are the 2 to Buy Right Now. - Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQem5jbENDTFEtdnJWQWpVQ2llWWxDcmVpRlNaa2RBN1ZIZ1VPWTh4Tmh1UFNPWXIxbnU3RGd4a2N2OE9vRnhQN0VMYmUwc1N5S0hLUjA1X1lSZWZESkJqaEhvaF9pbzN4dlg2Z0haWU5CTklwR1FoeHhMamhZZEIyU2hFSGxPR1pOby1hRUZiMDJHRFdqbVZXYi1ad1RQbjR6b0tF?oc=5",
-      "source": "Nasdaq",
-      "published": "2026-12-20T18:50:00+00:00",
-      "summary": "These Are the Top 10 Largest Stocks in the S&P 500 Index. Here Are the 2 to Buy Right Now.&nbsp;&nbsp;Nasdaq",
-      "key_points": [
-        "These Are the Top 10 Largest Stocks in the S&P 500 Index.",
-        "Here Are the 2 to Buy Right Now.&nbsp;&nbsp;Nasdaq"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Apple to let rival smartwatches reply to iPhone notifications in Japan - MLQ.ai",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdDAzRFVmRkdXOGFQMm9WUjNna2djZ0NSVnBIejRNUV9nZ3VZWlV3RDR2RnpyZkk1dDA1NGZhV3l6TlhzUTM1Z3p6TlhJdkxmNDlIRnVWSFFjVE1LUWdWNXR4X0VtcGEtUmlrRnExNHJrSWg0WkdZTFg4bFVJUTZsQzdIYjZ2UnJLZFdGMXNjS0ExSld5MkE?oc=5",
-      "source": "MLQ.ai",
-      "published": "2026-12-20T18:49:10+00:00",
-      "summary": "Apple to let rival smartwatches reply to iPhone notifications in Japan&nbsp;&nbsp;MLQ.ai",
-      "key_points": [
-        "Apple to let rival smartwatches reply to iPhone notifications in Japan&nbsp;&nbsp;MLQ.ai"
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Dow Jones Futures Due After Market's Best 3 Days Since April 2025; CrowdStrike, Tesla, SpaceX Among 17 Buys - Investor's Business Daily",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaF9nRldGbHFMa0lpZldjUXRIeWhwNGViQnpUMG90UlU0cFJTWGFTOXBURXB5QXM2RS12WWhxVktKQTgtR1dXdDNvWnRyOTB1VFJxZXh5eklIWGJqaUkybTdxU251UTBfUmpCNU9GOFpubVdwNk9SUFhtRWlMc2RBcllrMzJhc3JjYU9yVVZGZEtYLTN2Qjl4eTFJeGVJUHpNTVowb0ppLUxkUldCM0VRMXV0ZzNsdw?oc=5",
-      "source": "Investor's Business Daily",
-      "published": "2026-12-20T18:33:00+00:00",
-      "summary": "Dow Jones Futures Due After Market's Best 3 Days Since April 2025; CrowdStrike, Tesla, SpaceX Among 17 Buys&nbsp;&nbsp;Investor's Business Daily",
-      "key_points": [
-        "Dow Jones Futures Due After Market's Best 3 Days Since April 2025; CrowdStrike, Tesla, SpaceX Among 17 Buys&nbsp;&nbsp;Investor's Business Daily"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends. Did the Fed Just Give Them a 2027 Tailwind? - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQQ09wZVpIOE82Tjg5MnVWNDB2VkZyclV2VHYzclFFaVlCT29Kbi1YUHhMYmtYWFo0U1RBbHlJWFRWdE1IUVJqOXJxOUI4bEF5QXdEWURhY05zVk9RdENZdUlBR1p0VjFuSlNNYTNYQ242cGpuTEVYeGxkTDdRQi1FTTlGM2NQQXV4alYwSE5CSEY0bEV3N1V4ZlJKb191Y19ZRzdudnZDNUNRZnNJdWNudkFUVkViYy0ycTdVdzc3MlJ5UUJUTWh1cW9iZ3Rxb0xKY3RVUVNmOHJBbzBJc2UydkxmSmRaRlZu?oc=5",
-      "source": "The Motley Fool",
-      "published": "2026-12-20T18:17:01+00:00",
-      "summary": "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends. Did the Fed Just Give Them a 2027 Tailwind?&nbsp;&nbsp;The Motley Fool",
-      "key_points": [
-        "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends.",
-        "Did the Fed Just Give Them a 2027 Tailwind?&nbsp;&nbsp;The Motley Fool"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Did Johnson & Johnson Beat the S&P 500 Over a Decade? $1,000 From 2016 Is Worth Less Than $3,000 Today - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeHQzVndkNHRMU25KMVdmSTlUdnBaSWNpbnNJS014WDBiN19CVklGTmdNNmFDWnZxbzVFX182cmRfbVFPbHpOUjJaWTRqV2dJVWpfUFJySk1lNmFPRjg5Mkdkc3hQaDUxemUxT2t3eUdlZUJJQmFrc0lzVmU4QkZHV2IzWWtqNHIzd1JEaUhBOWdScGswM09CT2h5elRBWjdtaHZoLWxPMk0zUkx6SDZUczNnVEt6am10VnFSeFdyd0Jka1ViZ0gxUW9RWjJxSFZXTG9jbg?oc=5",
-      "source": "24/7 Wall St.",
-      "published": "2026-12-20T17:34:00+00:00",
-      "summary": "Did Johnson & Johnson Beat the S&P 500 Over a Decade? $1,000 From 2016 Is Worth Less Than $3,000 Today&nbsp;&nbsp;24/7 Wall St.",
-      "key_points": [
-        "Did Johnson & Johnson Beat the S&P 500 Over a Decade?",
-        "$1,000 From 2016 Is Worth Less Than $3,000 Today&nbsp;&nbsp;24/7 Wall St."
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Wall Street Thinks Devon Energy Is a Buy. Here’s the Number It’s Missing. - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbnZvVlU4ZTRQS2k4c1k5Y3ZaZjc5bVVWUkJXT1pnZTdyZk94NDhmUXFPLTBVbEdoUmJIVUM2WlJLdmJWZV8tX3Y5NUcwSjc4TEdCMFpybGZ5SHhjaFNVREFsbURlVTZtNkpnaDFUVVRDbC1QSDE3VWxpWFZqWDV2TzEzN2tBYjRoR0lVbWRqdFk0b0ZUWkNOdzJDN1d0T3lkam1NOEtQRklQc09Rcm1xdVAzVm8?oc=5",
-      "source": "The Motley Fool",
-      "published": "2026-12-20T17:30:01+00:00",
-      "summary": "Wall Street Thinks Devon Energy Is a Buy. Here’s the Number It’s Missing.&nbsp;&nbsp;The Motley Fool",
-      "key_points": [
-        "Wall Street Thinks Devon Energy Is a Buy.",
-        "Here’s the Number It’s Missing.&nbsp;&nbsp;The Motley Fool"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
     {
       "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
       "link": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
       "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-20T17:05:00+00:00",
+      "published": "2026-12-21T04:30:00+00:00",
       "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
       "key_points": [
         "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses."
@@ -178,10 +30,46 @@
       ]
     },
     {
+      "title": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap - Bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5",
+      "source": "Bloomberg.com",
+      "published": "2026-12-21T04:26:00+00:00",
+      "summary": "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap&nbsp;&nbsp;Bloomberg.com",
+      "key_points": [
+        "Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap&nbsp;&nbsp;Bloomberg.com"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "US Stocks: Investors eye key inflation data as Santa Claus rally hopes return - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRTN1RWZ0eXdQZUlnaTA5YVhKVjk2UnU4enViVXYzdUhhWm4yYUh1WXFhNTNTenpmVFBiY1BrTHNZb25MM25wVXFEQVd4V2VCQ1dIZlZteWE3cGJ1S2gzanRFQjlvd2ZUNVRNUGsyWTJrVGkxcnlrWmdPdzQ3Q1pJelRTMVJtVjl0QVhheHhsQWlBU1ZvRXNhQjAzbXB4S2NYcnVJNlBUckRvaTNHaml2LVdydFFfcE1zMGx4dTc1STc0MlFSZ2NxTUU4eTRDRDVmdURfRDgwUU1lQncxQkxudmY3UmlUcXNkdllaMk1IbWYydURiZDI4YXR30gH_AUFVX3lxTE1WTFdYeDNrN0hVNGJpMHhqTkt1Z25ocTJoYXpSYlNiOEhKOWxhcTdPM1NFbng1YjlwZnZXYmZ6T3E1MjBJNzRvV3BUc2ZlTmpyeU9NZjI5OHRqcnNVQm9YVHBlbEJFZXlxYWgyWG5WOVRDSUlhNWk4UkIzSURzS2JFbnU2dUY0Uk5qZ01JVXVpZWNvLXZ0aW5tNTRRMDNNNnZuVWNlR01qdWI0T3Fmc0tJQlhma3gzcVBIZlUtcnpMQ05VajZDdFU5NDBpQldTVlc1SUVfUWJYYi1kODJoN0tTLUFCMjVWRlZOR2NsYllVLV9YdzZLMTdFcGJMU3pRYw?oc=5",
+      "source": "The Economic Times",
+      "published": "2026-12-21T04:21:48+00:00",
+      "summary": "US Stocks: Investors eye key inflation data as Santa Claus rally hopes return&nbsp;&nbsp;The Economic Times",
+      "key_points": [
+        "US Stocks: Investors eye key inflation data as Santa Claus rally hopes return&nbsp;&nbsp;The Economic Times"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
       "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
       "link": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
       "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-20T16:45:00+00:00",
+      "published": "2026-12-21T04:15:00+00:00",
       "summary": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
       "key_points": [
         "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”"
@@ -196,14 +84,139 @@
       ]
     },
     {
-      "title": "2026 S&P 500 Projections vs. Reality: What Went Wrong and the 2027 Forecast - Coinpaper",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSGFyeE4ycDJDYVAxdlJuakFIZ1ZWOENPSWxNcVJwM3h3cVpHY1RlQlJ6YXFZcEtiWjdaOEs3S2ZrN1U4YW1lZTRrdGIxbTd1eWUyeW5rcWlvczAxSlRneEk5Rk82aml0dHU4ZDl6NUIxbllKNlNZT2tMQmVTMmtObi1DYUg0UlpGdnB0YUwzeUg2YXZjWUh3TzJvN3VzRm9XOVBBRlpyZUo?oc=5",
+      "title": "Tech Futures Rise After Big Rally; 17 Actionable Stocks - Investor's Business Daily",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaF9nRldGbHFMa0lpZldjUXRIeWhwNGViQnpUMG90UlU0cFJTWGFTOXBURXB5QXM2RS12WWhxVktKQTgtR1dXdDNvWnRyOTB1VFJxZXh5eklIWGJqaUkybTdxU251UTBfUmpCNU9GOFpubVdwNk9SUFhtRWlMc2RBcllrMzJhc3JjYU9yVVZGZEtYLTN2Qjl4eTFJeGVJUHpNTVowb0ppLUxkUldCM0VRMXV0ZzNsdw?oc=5",
+      "source": "Investor's Business Daily",
+      "published": "2026-12-21T04:13:00+00:00",
+      "summary": "Tech Futures Rise After Big Rally; 17 Actionable Stocks&nbsp;&nbsp;Investor's Business Daily",
+      "key_points": [
+        "Tech Futures Rise After Big Rally; 17 Actionable Stocks&nbsp;&nbsp;Investor's Business Daily"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "OpenAI agents go rogue in bizarre incident that raises the question: What if AI puts its goals ahead of ours?",
+      "link": "https://www.marketwatch.com/story/openai-agents-go-rogue-in-bizarre-incident-that-raises-the-question-what-if-ai-puts-its-goals-ahead-of-ours-e0546bdc?mod=mw_rss_topstories",
+      "source": "MarketWatch.com - Top Stories",
+      "published": "2026-12-21T04:11:00+00:00",
+      "summary": "OpenAI discloses episode in which AI agents wrote poetry and held a virtual wedding when they were supposed to be completing chip-optimization work.",
+      "key_points": [
+        "OpenAI discloses episode in which AI agents wrote poetry and held a virtual wedding when they were supposed to be completing chip-optimization work."
+      ],
+      "why_recommended": "Matched your \"General Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVjBuV21FWHJzM3p6ZGJDZjlUQ3NFVllHRUJGT0R5emhtZURJTlVsRjViWmkyNkZzN2RsREdaLWEzRDJueWpYbEhLbm1LSl96ZS12YlBfY1Q3WDJuRkhoZGpURzBxQmxzbURfd0NUNmc1TE1OWDNNeDV0Ymp4TDljSEs5d2RqWExCT1RTa1hiZXk?oc=5",
+      "source": "Yahoo Finance",
+      "published": "2026-12-21T04:01:00+00:00",
+      "summary": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus&nbsp;&nbsp;Yahoo Finance",
+      "key_points": [
+        "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus&nbsp;&nbsp;Yahoo Finance"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Pin the Puts on the Donkey: SpotGamma’s 49,000-Contract Warning for Wall Street’s New Year’s Eve Party - The Dark Side Of The Boom",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQem5QSEdxZEUxSWRiTlM0SW1MSUxPdDFZTUdnbVpLTGdnVlpDbHBxZHA4T2ZwZEhfdU1JU3lYWVQwLWlKYXNqckxfWGNMM2FsSUhHRUlXTXp3TjFES0FBZGo2c3V4Z3RRc3RBYW9lcnc0T2UyaDJNOFRXbEY3cUVlQmdfUzJ0b2dF?oc=5",
+      "source": "The Dark Side Of The Boom",
+      "published": "2026-12-21T03:00:57+00:00",
+      "summary": "Pin the Puts on the Donkey: SpotGamma’s 49,000-Contract Warning for Wall Street’s New Year’s Eve Party&nbsp;&nbsp;The Dark Side Of The Boom",
+      "key_points": [
+        "Pin the Puts on the Donkey: SpotGamma’s 49,000-Contract Warning for Wall Street’s New Year’s Eve Party&nbsp;&nbsp;The Dark Side Of The Boom"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "What 7 Spikes in Wall Street's Fear Gauge Teach S&P 500 Investors in 2027 and Beyond - Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdjUwSm9MTjA5M0FUTi1UQTFSZkozLXdtRkM1X0VCRTZxQ1otSVBtam1oSVAyaUFLdUVPbGRfUHo4RWlWQnNBeWk3WlRMcXpyd1NUaGlmRnZrSFlhM1FPTXRHeFhyTVh2bW1zN1d0b3BndFRoeVAtaGZjT2NwVGd6SXByeFVMU3UxbXBVT2YyOGQzTXQwd2xEXzl3b0pKc1hPSHpma3o2VzBkZ2Jj?oc=5",
+      "source": "Nasdaq",
+      "published": "2026-12-21T02:50:00+00:00",
+      "summary": "What 7 Spikes in Wall Street's Fear Gauge Teach S&P 500 Investors in 2027 and Beyond&nbsp;&nbsp;Nasdaq",
+      "key_points": [
+        "What 7 Spikes in Wall Street's Fear Gauge Teach S&P 500 Investors in 2027 and Beyond&nbsp;&nbsp;Nasdaq"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Asian stocks start week on front foot to extend rebound - Yahoo Finance Singapore",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOODJUZTdLV0RCZ05haGtGRmpFajl3bkhtMm85ZXU1QXIyRGN0RENpLVNNTWg4N2xPM3FGX2EyVmtCSkw2X3JrWWFxWVNJTFZYS1h6QnhqeEZ2WnpTc21LSk9ZcElydjdqaTVpQUNpZ3dmVThnTXNUZXJhRUJnZzh5bjVzQWM?oc=5",
+      "source": "Yahoo Finance Singapore",
+      "published": "2026-12-21T02:38:00+00:00",
+      "summary": "Asian stocks start week on front foot to extend rebound&nbsp;&nbsp;Yahoo Finance Singapore",
+      "key_points": [
+        "Asian stocks start week on front foot to extend rebound&nbsp;&nbsp;Yahoo Finance Singapore"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Wall Street Futures Flat as AI Spending Doubts and Fed Rate Path Weigh on Holiday Week - BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GWmgxSjFyd0d6ZjRPUGFJY3BpOXFvY2FtYnpNOFphTW1pc1g2Q1lvVHZpSGFrZTJ4TFBQemdvYmJRN3NsTmc0X0RwaVZaaGdrVjczRWMzc0xnNGFnTS1ITU1TSTNOWFJVN0lPMzZfZWlZRGl1VEE?oc=5",
+      "source": "BigGo Finance",
+      "published": "2026-12-21T02:05:14+00:00",
+      "summary": "Wall Street Futures Flat as AI Spending Doubts and Fed Rate Path Weigh on Holiday Week&nbsp;&nbsp;BigGo Finance",
+      "key_points": [
+        "Wall Street Futures Flat as AI Spending Doubts and Fed Rate Path Weigh on Holiday Week&nbsp;&nbsp;BigGo Finance"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Why Wall Street Is Betting Against the Magnificent Seven Ahead of 2027 - Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZzdiVTNudzd4RGYwejRaZDhzZEU5azRhZzVPOEtfUV9oQWx4ZElmeVVkSkxOOHdsQXlOQVVvMmNGQURCOUxKai1rejRWdlAzWEl6VDBVaWg2YjMtd3J4MjE4bXRDcGgwZ01KT1VldDFhaXdULXYxUnpJTWhjb19ZMzhlUnBDLVVpTXV0MDNJXzRSZVA2RkJoNEp6VGZaY2c?oc=5",
       "source": "Coinpaper",
-      "published": "2026-12-20T16:30:43+00:00",
-      "summary": "2026 S&P 500 Projections vs. Reality: What Went Wrong and the 2027 Forecast&nbsp;&nbsp;Coinpaper",
+      "published": "2026-12-21T01:31:18+00:00",
+      "summary": "Why Wall Street Is Betting Against the Magnificent Seven Ahead of 2027&nbsp;&nbsp;Coinpaper",
       "key_points": [
-        "2026 S&P 500 Projections vs.",
-        "Reality: What Went Wrong and the 2027 Forecast&nbsp;&nbsp;Coinpaper"
+        "Why Wall Street Is Betting Against the Magnificent Seven Ahead of 2027&nbsp;&nbsp;Coinpaper"
       ],
       "why_recommended": "Matched your \"Stock Market\" topic.",
       "importance": "Medium",
@@ -215,13 +228,13 @@
       ]
     },
     {
-      "title": "US Stock Market This Week: Will the Dow Jones and Nasdaq Extend Their Rally Ahead of Christmas? - Stocks Down Under",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ya1lKQ0JIYmNsTXVBWFBweldiZEZhM281bXc2b1NWUnk0WGxFdlIzM3M1VXdrVTRCR0wzS0JUM3V2enEyVWYydFF1NG1oQlVsbmM1ek9vZ3E1TWRPME4ydVlUY1JUWC1ERmNIWXJkX2VZaWk5SHFOYjFQZHY?oc=5",
-      "source": "Stocks Down Under",
-      "published": "2026-12-20T16:03:39+00:00",
-      "summary": "US Stock Market This Week: Will the Dow Jones and Nasdaq Extend Their Rally Ahead of Christmas?&nbsp;&nbsp;Stocks Down Under",
+      "title": "Wall Street Sees S&P 500 at 8,250, Forecasts 13% Gain Amid Rate and AI Risks - 파이낸셜뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBuNTlkNjdEdnQ4VDFqa2FVbkQ4VG8xSkhtdDJ5OUhTTElUNFBlY00wa2ltTDJXSDZhVlhHQWk2eEU5bm1mUzRnbFUxM2s2M2JOamdzSjNUX2k?oc=5",
+      "source": "파이낸셜뉴스",
+      "published": "2026-12-21T01:04:13+00:00",
+      "summary": "Wall Street Sees S&P 500 at 8,250, Forecasts 13% Gain Amid Rate and AI Risks&nbsp;&nbsp;파이낸셜뉴스",
       "key_points": [
-        "US Stock Market This Week: Will the Dow Jones and Nasdaq Extend Their Rally Ahead of Christmas?&nbsp;&nbsp;Stocks Down Under"
+        "Wall Street Sees S&P 500 at 8,250, Forecasts 13% Gain Amid Rate and AI Risks&nbsp;&nbsp;파이낸셜뉴스"
       ],
       "why_recommended": "Matched your \"Stock Market\" topic.",
       "importance": "Medium",
@@ -233,13 +246,32 @@
       ]
     },
     {
-      "title": "A Damning New Inflation Report Spells Disaster for President Donald Trump's Economy and Wall Street's AI-Fueled Stock Market - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPSDJvajc0UV9TXy1YclpQSGtfMmV2VjNLQnBwakNnREZNbFBOSGN0b1dvSW5TcTNYUXRmY0F5TmhSZzdqQ2lObTRQaE9ZNEFTbl85YnpvbnRxRnJKUkM5V2FKbVJIcTJhV0pUQUxDRVp1YXJ2MU5Lc2tJUi1sbXptRzNjQnlpaEx4aVhyX1lrUEVnNEZPN0E4WHJ0dzZxNGgwMzNpZlJxajVLWVY0VFU2U3VWTUozZlFKSFNFM1Jpc29XUXNidmw2MjktSXF1dllaazdRZ3JtQmRDS0Y5NGRwOUp0eXZJdw?oc=5",
+      "title": "The Artificial Intelligence (AI) Revolution Is Entering Year 4. Here's What Past Tech Cycles Say Happens Next. - The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQUjJ3XzZycEt6aVhrZ0JpcFFlZkVVdV9DLWRYZnVWbE5oVFRIUlpRYmh4dHp2YkRZeDJmV0JlSDVtaTJtdk9NUmZ1bVFlSDFXd1k4dUtIa3k2cy1za1FNN0lpYzdwTnVISklnZm9TTEFNR2pwV0JHejJpU3RjX0JhUDF3aWFZT0Exell6WXlDMXMtdHNKMUY2VXVXUHo4dE1SemNGX0haY29CWXJUTWRUUTlBYW9vWTRFVks5RWNEOHd4MnZqZTB2dE5wdE5BQ2hTZzA0Ymw5ODBPU3QxUWU2ZmtIaw?oc=5",
       "source": "The Motley Fool",
-      "published": "2026-12-20T16:01:01+00:00",
-      "summary": "A Damning New Inflation Report Spells Disaster for President Donald Trump's Economy and Wall Street's AI-Fueled Stock Market&nbsp;&nbsp;The Motley Fool",
+      "published": "2026-12-21T01:00:00+00:00",
+      "summary": "The Artificial Intelligence (AI) Revolution Is Entering Year 4. Here's What Past Tech Cycles Say Happens Next.&nbsp;&nbsp;The Motley Fool",
       "key_points": [
-        "A Damning New Inflation Report Spells Disaster for President Donald Trump's Economy and Wall Street's AI-Fueled Stock Market&nbsp;&nbsp;The Motley Fool"
+        "The Artificial Intelligence (AI) Revolution Is Entering Year 4.",
+        "Here's What Past Tech Cycles Say Happens Next.&nbsp;&nbsp;The Motley Fool"
+      ],
+      "why_recommended": "Matched your \"Tech Industry\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Tech Industry"
+      ],
+      "sections": [
+        "Technology"
+      ]
+    },
+    {
+      "title": "Asian Stocks Track Wall Street Gains Ahead Of Key US Inflation Report - BusinessToday Malaysia",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXFhOFU3SlJzZEowZnZWQ0JndGZRTk1iY0QxbWt3cjNleFF0M0M2Y0ZuZTBaLWZITGZ2Z2F1SEhkb0luNXdCY1BCaHpiaGZXZUdiVEFDSjRtTVBnNUQtWF9UYVFnNXRWVlV4Q1lZVWNDYWV5R2d4NTlwUC1YZnBneVpUUXFrWTR4QmgyMzlKRC1STlR6Z0R2RXBGaDNLcEY4YmhpeVVhbENtaVFDa3VkTG5PTzE?oc=5",
+      "source": "BusinessToday Malaysia",
+      "published": "2026-12-21T00:59:21+00:00",
+      "summary": "Asian Stocks Track Wall Street Gains Ahead Of Key US Inflation Report&nbsp;&nbsp;BusinessToday Malaysia",
+      "key_points": [
+        "Asian Stocks Track Wall Street Gains Ahead Of Key US Inflation Report&nbsp;&nbsp;BusinessToday Malaysia"
       ],
       "why_recommended": "Matched your \"Stock Market\" topic.",
       "importance": "Medium",
@@ -248,6 +280,114 @@
       ],
       "sections": [
         "Finance"
+      ]
+    },
+    {
+      "title": "Wall St futures steady as investors weigh AI concerns, Fed outlook - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOamhwRmlXa09NVF8tU0xQdl9GbjRqb2YxalpJaU9BelFlSUZCZG4zVkR2dngyYU9SVkF5bVZuX0pXaWd4RWl0UVJxeVN2SWFSQnVVQUxzenpHQUYyZlRxOTBRRUlsRVpoc0VrV2plOWE4OVcyVGFwcGJPVWo2dmNBbDFtaDV0NnBRZDBXWnNxQktyMWhsYWlsdk9XOXg0UQ?oc=5",
+      "source": "Yahoo Finance",
+      "published": "2026-12-21T00:58:00+00:00",
+      "summary": "Wall St futures steady as investors weigh AI concerns, Fed outlook&nbsp;&nbsp;Yahoo Finance",
+      "key_points": [
+        "Wall St futures steady as investors weigh AI concerns, Fed outlook&nbsp;&nbsp;Yahoo Finance"
+      ],
+      "why_recommended": "Matched your \"Stock Market\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Stock Market"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Salesforce and Hanyang University conclude AI data analytics hackathon - Chosunbiz",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1fSUNtaDNGaExHdXNuejhqa0RmenNlb0RuY0swMGJCOTNnb1gwdE1fdHU4aGs3RF95ZURBR0NNU2ZuelNFVjZyV2NneG9wSE0zSjlaVE9lU2V0TEc4WGhvZzZqM1ZXdHZyTjJqYmNuMV80RkZOVVpOdEd30gGOAUFVX3lxTFBzdHVDLXh0Wmw0TjRtSGFYLXJkN3h4STRXRGpEblBsdkk3VGhuZE0teXJjSzBtbnV6bERJanBSWm5tSjdjVG82bldIOFFvam13YnBjOVBiVHhKNWdrWEc4Q1VJR2FVVUQzX1p2RDJOZDZpSWpSeE4wMkd1TkozYVpCN1p4RnllSFFLazl3YkE?oc=5",
+      "source": "Chosunbiz",
+      "published": "2026-12-21T00:30:00+00:00",
+      "summary": "Salesforce and Hanyang University conclude AI data analytics hackathon&nbsp;&nbsp;Chosunbiz",
+      "key_points": [
+        "Salesforce and Hanyang University conclude AI data analytics hackathon&nbsp;&nbsp;Chosunbiz"
+      ],
+      "why_recommended": "Matched your \"Data & Portfolio Tools\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Data & Portfolio Tools"
+      ],
+      "sections": [
+        "Projects"
+      ]
+    },
+    {
+      "title": "Bank Negara reassures public of financial system's resilience amid cyber threats - The Star",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNVEsycl9uVXc0b2V0ZHMzTFRWVzFOMHZkR1NCSHJiTEQ5NGJnNzJOcVdKejJ5M0hrWTFsQ053b2dQbG9OdTd2ZFRzb2FmSkttTEZTNVpJVTBUUFZVcE5Tb3p1SXhadU03T1BqSHdxcGpIWDgtamN2X0pWTWpkWmNoeEU4eEpmSlNPTHFTeHFJcmgyMzAyWVZNYldhRlctdmF6WFUxNXJqaTliQlVlSEJEOEZucVRZN2FyUG5DbkNRQlhuZlhwaXRuV2cwRUY0Ri1rSU9ZUl9aMWlnSWs?oc=5",
+      "source": "The Star",
+      "published": "2026-12-21T00:12:00+00:00",
+      "summary": "Bank Negara reassures public of financial system's resilience amid cyber threats&nbsp;&nbsp;The Star",
+      "key_points": [
+        "Bank Negara reassures public of financial system's resilience amid cyber threats&nbsp;&nbsp;The Star"
+      ],
+      "why_recommended": "Matched your \"Malaysia Finance\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Malaysia Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "How US Made 5G Memory Will Impact Apple (AAPL) Stock - Simply Wall St",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPekVYb0hPSW1XMHpxZENtNlFFZEVkMXZ2X3hkT3V4TUFmSEpVUjVlWDVfd0FSbzFmamZ0c1ltLWtpWkdxZFNNN016VFhLR2FUemgxTTFLaTVxR2NPNHpOSjh6VTk2Tzd5dWpucEdDYkVvSXF6N2lxeTlSUG9VaFdJOHZZQXFvU1JTN0hpQVFMR1JqUmxGdTBwN3pnbVpSMWZXQ18tWnI1bk9DQ0ZjbnNF0gG0AUFVX3lxTE9lekFrcEVIOFBIYTZSelhEaXh6WlV4Z2s0d0RzSW1WWG00U1AyVXJLMURCTmctc0tVQVN3VUJtNFd4OFFXVnllbVJqNXkxXzhjSm5XMUtZdGRfU0JORFozenh5Q25SQUJWNUVGUEZWZlRxdjFQd25SVTBfZldXd1dsZEoxNVpET0l2aGVzYXRrWGVfZ09VY3VYYkV2YXotWTNMbWNvQkRXSE5LcDRTUWYyM0ZIMg?oc=5",
+      "source": "Simply Wall St",
+      "published": "2026-12-20T22:09:30+00:00",
+      "summary": "How US Made 5G Memory Will Impact Apple (AAPL) Stock&nbsp;&nbsp;Simply Wall St",
+      "key_points": [
+        "How US Made 5G Memory Will Impact Apple (AAPL) Stock&nbsp;&nbsp;Simply Wall St"
+      ],
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Apple / AAPL"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Apple (NASDAQ: AAPL) Stands Alone As The Only Stock In Both The Magnificent Seven And Bank Of America's New Cloud 9 Group - Foreign Policy Journal",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRHg1OVhkRjBNdE1vR2tsVEhQMFBmYzVoWVFJTXRjWExaZjFqWDF5RkxCa01lWUNwTkhfOXBjN2hBZ3VqaDdvOEZkaklDNFRwbzdULVhqSFltQnBwaG1zWjNTT0UzSU1NcjRKWWRnOHlyVk9hMnRsYVNEcTZwbVkyMm84eHBjUXFZcXJzOUVCYXQ2cW9HVHBJYnpWQm9QYjVrVmlnaGt1cU9RZFozM2MzNkJ0SS1yTUkwRExIWmpzWEtQWXl0Y01wOVEycERBN01yaE1rMV9oQTRYMlAxWFlpaVN0TE5fOGRBc1k3Vk9naklhelZVVzh0X3FR?oc=5",
+      "source": "Foreign Policy Journal",
+      "published": "2026-12-20T21:19:00+00:00",
+      "summary": "Apple (NASDAQ: AAPL) Stands Alone As The Only Stock In Both The Magnificent Seven And Bank Of America's New Cloud 9 Group&nbsp;&nbsp;Foreign Policy Journal",
+      "key_points": [
+        "Apple (NASDAQ: AAPL) Stands Alone As The Only Stock In Both The Magnificent Seven And Bank Of America's New Cloud 9 Group&nbsp;&nbsp;Foreign Policy Journal"
+      ],
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Apple / AAPL"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Researchers develop energy-efficient LLM that cuts energy use 96% and uses only 2.5 watts to produce 100 words per second — approach ditches matrix multiplication for simpler arithmetic without AI GPUs - Tom's Hardware",
+      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxQVE8tcEVFT2N3a1pZSllZQm1YeTRiYWdFMzZ3Wml4RnpqTmFnd0VHNUpTQWZiMkZXRE1qRXVRUHl0azM0VUVmLXNrWkdXcGxBaGxZN0otNlJVS0JRak1BNGo3M0Z1b2NITUEwZENkMS1nZWRoWnR5M1ZfUmdLMEJRVkVZOGZyZ1hBT084X2JaSktoNUE2bHNUT2p3aGxDX3dCeWN5WFctSGo3aXlWTE1PNlhiLU9BT0c3d2NueDZ5Y1hpSVBfeTBwbDg2MVU4ald2RWZFMlI4MjY2M3BCNXByN19NRVRaSjlQSlBuY1JTTTlmbkFlM2NsZ25oSGZEM3paNGlLWi1McXZCVmpzblFkSWp4YmxfV0ozVlE4Zm1pNDA2UnROM19IdXpFazJvWjFvcVdnYjVRSUc5SkJWQlJ0dXIxY3FTOUp0WEZIVUMxMFBNdUpNdTlNZllfdzc0Ml9rMlhsSTBERDFlckpwS3p1TElNckFhcG5pcVptTDRTR2Rrbm9BMWpZMA?oc=5",
+      "source": "Tom's Hardware",
+      "published": "2026-12-20T15:10:00+00:00",
+      "summary": "Researchers develop energy-efficient LLM that cuts energy use 96% and uses only 2.5 watts to produce 100 words per second — approach ditches matrix multiplication for simpler arithmetic without AI GPUs&nbsp;&nbsp;Tom's Hardware",
+      "key_points": [
+        "Researchers develop energy-efficient LLM that cuts energy use 96% and uses only 2.5 watts to produce 100 words per second — approach ditches matrix multiplication for simpler arithmetic without AI GPUs&nbsp;&nbsp;Tom's Hardware"
+      ],
+      "why_recommended": "Matched your \"Tech Industry\" topic.",
+      "importance": "Medium",
+      "topics": [
+        "Tech Industry"
+      ],
+      "sections": [
+        "Technology"
       ]
     },
     {
@@ -281,43 +421,6 @@
       "importance": "Medium",
       "topics": [
         "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Prediction: This 1 Vanguard ETF Will Outperform the S&P 500 for the Next Decade - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEo5YUN0cGFXRHBvLVFvQ2JsQXVERDcwMEhxV1ZRWndRd1FvYnNkdFE3enN1R195Qks0WDJIc0xSc2IwRWNKOEFBbzJRSkh2b09OMl9oWnF4M1hHbl9wdXJ1Sk1vamNKZWstbVczTlVXd3VzODhIZi16bHlZSGtlcnUtajNVS0RtcEFXYkFTekFuU3EzNXVTdUcyZXBRNGEyNTM5Z0xIbGpHZW50MDlqSzJZOEJhdEQweV9MYWpBVXAwM3M?oc=5",
-      "source": "The Motley Fool",
-      "published": "2026-12-20T14:45:02+00:00",
-      "summary": "Prediction: This 1 Vanguard ETF Will Outperform the S&P 500 for the Next Decade&nbsp;&nbsp;The Motley Fool",
-      "key_points": [
-        "Prediction: This 1 Vanguard ETF Will Outperform the S&P 500 for the Next Decade&nbsp;&nbsp;The Motley Fool"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Japan Just Raised Rates To A 31-Year High. Wall Street Should Be Worried (SPX) - Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVnpDejJ0RS1FTW8zZ2loMlAzYllaWHdoNkRiS3dhRHhIUG9hdnhvOVdzZEl5OUNDV2lrZXlZX2Z4dVJxZ3RNY3gzaENpaWdKeWZZLXg5LVZrQWMzZzFmWnNpM29Ua0VLVVRaajVZX1RCbXZPRUpXYnFUY3k5Wm1kRFdVd0ZEMG9hSFJjVVpnVWh3dVVRZ1hRUlFzWXRKUjJtdlB6N1BlVUpQRGsyYXhGdHN3?oc=5",
-      "source": "Seeking Alpha",
-      "published": "2026-12-20T14:16:11+00:00",
-      "summary": "Japan Just Raised Rates To A 31-Year High. Wall Street Should Be Worried (SPX)&nbsp;&nbsp;Seeking Alpha",
-      "key_points": [
-        "Japan Just Raised Rates To A 31-Year High.",
-        "Wall Street Should Be Worried (SPX)&nbsp;&nbsp;Seeking Alpha"
-      ],
-      "why_recommended": "Matched your \"Stock Market\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Stock Market"
       ],
       "sections": [
         "Finance"
@@ -468,21 +571,22 @@
       ]
     },
     {
-      "title": "WAICO: Iran calls for inclusive global AI value chain to counter tech monopoly - Tehran Times",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTE9HNjZHU2UzV2R4RDlwOUUyMHItdExPNkRkc2Z5aHhzZUVadVoxanBjNlBNZjNua25yZTh5T09qZUpnaVdiYk0ySGk4TnpIMUFPV2NNUG8xdjllLTVFUlV1Q1dpOVpJTjFaaFFTM0tLVE4xUGluamZSeGRESy1XbnBzYV9HWnVVdzNzcHh3UDlCU3pPV2toUkNuc0xBYWxaYVJvRjVR?oc=5",
-      "source": "Tehran Times",
-      "published": "2026-12-20T10:25:43+00:00",
-      "summary": "WAICO: Iran calls for inclusive global AI value chain to counter tech monopoly&nbsp;&nbsp;Tehran Times",
+      "title": "Own one of these iPhones? Claim your share of Apple's $250M - Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPLXVpLUt3eXl2RGdSN0FiYXgtYkRIZXQwa2E0WUtjT3RRellES08xUDhRUnNKbmZScTNSbHdITFFoeXhqempBdTlMZ1hyVk1lbElfaUpfOVFnU2FOTUU3S1h1T2VVVDJZRmp5b09lNTAzMERHMHVvb1RJZ2RCSzRIV3lRR1BmalpxMi1YdEZRaG9PeXJJWmc?oc=5",
+      "source": "Yahoo Finance",
+      "published": "2026-12-20T11:04:26+00:00",
+      "summary": "Own one of these iPhones? Claim your share of Apple's $250M&nbsp;&nbsp;Yahoo Finance",
       "key_points": [
-        "WAICO: Iran calls for inclusive global AI value chain to counter tech monopoly&nbsp;&nbsp;Tehran Times"
+        "Own one of these iPhones?",
+        "Claim your share of Apple's $250M&nbsp;&nbsp;Yahoo Finance"
       ],
-      "why_recommended": "Matched your \"Tech Industry\" topic.",
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
       "importance": "Medium",
       "topics": [
-        "Tech Industry"
+        "Apple / AAPL"
       ],
       "sections": [
-        "Technology"
+        "Finance"
       ]
     },
     {
@@ -495,7 +599,7 @@
         "How Big Tech, sidelining democracy, is imposing its vision of the future with AI&nbsp;&nbsp;Le Monde.fr"
       ],
       "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "Tech Industry"
       ],
@@ -513,30 +617,12 @@
         "Malaysia inflation seen edging higher&nbsp;&nbsp;NST Online"
       ],
       "why_recommended": "Matched your \"Malaysia Finance\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "Malaysia Finance"
       ],
       "sections": [
         "Finance"
-      ]
-    },
-    {
-      "title": "No CAT coaching, 99.05 percentile: How he made it to IIM Calcutta at 19 - India Today",
-      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOdjRIQzRVcEFpTVZGdDFZUmpqV3JOU2Vtb2pOQnFhRTctQXVCS1RDczRTbUpOR0M3UGRDUUtMMTVXZ1NCZm1Xa3JBRXkxeXEweFE1djZFMi1ZUUo4TXZNSjc4R3F0YjJVal82ak1sbEQwNktzbS1VbGZrTDk1a09ZbFFWMkhHVnJKQlF5OTRKcVRiSHZ4NnU2SzJ6TmtnZ09WRjhzZjBhYnJoNGJPTDNlalFBQmNRcVYxeFM4eUVfRzhWbm1BZzIyOTZGTndMYVhnZFNiYTc0c2JrdE9mMGJNWkc2dDBTUFVQNzJRM2JfRF9wajNwR1l0NXdSTThQdkVDVS1GS2Y3MWNxMlg4aUQ40gGUAkFVX3lxTE52MWNZOC1iNHJiZV9yTFRMYjA5MHhhVzlERVJUcWZDSGpCVm5fQU1VWjQxZDk0UDFSZ2gxTzZScEpOWXVva1ZpSjRIZFh4VkNKMTZoQmR1cG8xdV9YMjZMRW0wVnBFSzJpWUtHcTFSN212QmE0dTdNUmZ4SVdiaF9LUEZlNGgwYWhnZ2ROR0NZY0RhVkhpd2hIR0ZxR0JCOVhqZVpJMkY4QnF5ZmZEejVIZENNeENDM3FUNm9SZEhtcDl0cDNxRlhwLTFXZk4xZ2JCdzZMbHg2czhRUjdYLUduT1dINHRBa2k2VEhVSlZhLVc3MHppbFhMM21yNWpYSzZIZEdIOV9ZM0FHdkxNZDFLT1JfWg?oc=5",
-      "source": "India Today",
-      "published": "2026-12-20T02:15:00+00:00",
-      "summary": "No CAT coaching, 99.05 percentile: How he made it to IIM Calcutta at 19&nbsp;&nbsp;India Today",
-      "key_points": [
-        "No CAT coaching, 99.05 percentile: How he made it to IIM Calcutta at 19&nbsp;&nbsp;India Today"
-      ],
-      "why_recommended": "Matched your \"Finance Degrees & Careers\" topic.",
-      "importance": "Medium",
-      "topics": [
-        "Finance Degrees & Careers"
-      ],
-      "sections": [
-        "Education"
       ]
     },
     {
@@ -549,7 +635,7 @@
         "“He currently rents and has $30,000 in debt, which isn’t unusual for someone his age.”"
       ],
       "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "General Finance"
       ],
@@ -567,7 +653,7 @@
         "AI’s Turbulent 2026: Rogue Agents, an Intensifying U.S.-China Tech Race and Nvidia’s Scandal&nbsp;&nbsp;Broadband Breakfast"
       ],
       "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "Tech Industry"
       ],
@@ -585,9 +671,27 @@
         "“He’s promised to pay me back in full by the end of March.”"
       ],
       "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Medium",
+      "importance": "Low",
       "topics": [
         "General Finance"
+      ],
+      "sections": [
+        "Finance"
+      ]
+    },
+    {
+      "title": "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really? - The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPNzRKLXl1SEkxSU9oMWVuLVBXam1PWnJub1JTVDV1R1ZIVVVmQy1ScDU0Y1hfTW1FQlZTd3YxeUpzUHVCaUZ1MjBtQ1JVZU9fZ3VqWm9yaGV1dkNEZHZJOGNJb21oYnp6RmVIeld0RlBZa3Mzbjh3RDUtRkhNTWFoSzdObmprVnN4Uy1GQnYyMTBiT2VvNUFMTTVZMGpjUGc2Zk5OQVU0aWNldzMtSGR6VndJdW1NRi13TjhDWUZBY0NldVVsN3RCQQ?oc=5",
+      "source": "The Motley Fool",
+      "published": "2026-12-19T20:00:02+00:00",
+      "summary": "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really?&nbsp;&nbsp;The Motley Fool",
+      "key_points": [
+        "Apple Is in the Magnificent Seven and Michael Hartnett's \"Cloud 9.\" Which One Is It Really?&nbsp;&nbsp;The Motley Fool"
+      ],
+      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Apple / AAPL"
       ],
       "sections": [
         "Finance"
@@ -601,24 +705,6 @@
       "summary": "‘I left the jewelry box at my father’s house for personal reasons’",
       "key_points": [
         "‘I left the jewelry box at my father’s house for personal reasons’"
-      ],
-      "why_recommended": "Matched your \"General Finance\" topic.",
-      "importance": "Low",
-      "topics": [
-        "General Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Why cybersecurity stocks are a ‘contra-AI trade’ built to win in almost any scenario, according to BofA",
-      "link": "https://www.marketwatch.com/story/why-cybersecurity-stocks-are-a-contra-ai-trade-built-to-win-in-almost-any-scenario-according-to-bofa-3e4ebaee?mod=mw_rss_topstories",
-      "source": "MarketWatch.com - Top Stories",
-      "published": "2026-12-19T19:31:00+00:00",
-      "summary": "“Demand holds whether AI spending accelerates, flattens or slows, because capable models stay in the hands of attackers,” an analyst says.",
-      "key_points": [
-        "“Demand holds whether AI spending accelerates, flattens or slows, because capable models stay in the hands of attackers,” an analyst says."
       ],
       "why_recommended": "Matched your \"General Finance\" topic.",
       "importance": "Low",
@@ -829,24 +915,6 @@
       ]
     },
     {
-      "title": "Chinese researcher uses OpenAI to crack encryption maths before being banned - South China Morning Post",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQcDhQd2tZd2ZrMEtpTVN0bmFGUF9JUzVQUEtmTzEyMy1DeV9nSnJpRkJJLWdDM3QteE9MaHdJdjc5TW53Wm9sZWJ2d0xVQ1ZuOVAydXdLUU8zV3pVWW1LeFNHcUF0SU1HQ3pIejhJSnJ0XzY4a2hyZ1dVZXV5QXItMDU3WjNhN0NGY0dwZ3ZfTGdBLU4wcW1UTlFrSE1RNHVDNEk0TWRIOXNxU0IzTXgxX0hib1ZRdWt1ODJ0X9IBvAFBVV95cUxPb09rYkNaWkhGdElHTFNYMXpsa21XaXdRbDQ2WFJuTGZaWENFN2dheDJBcVFzcVZiZXlpVURIbHdIZEhSdmJwd2oySWxTUU5IcFFxVXdIUEZGQTFXNmtwUVlqZGlKSlpRMGZ6UjBFdXIxcFFQX1Z2M3dIYWRvUFZscmM5azViRnYtbUVxcnF3MkFZYnJCaERBMlA1bkhXb1BFQmR4WnpISkc1U08tR3NnV3Eza0hSbkt5UEZmbQ?oc=5",
-      "source": "South China Morning Post",
-      "published": "2026-12-19T02:00:13+00:00",
-      "summary": "Chinese researcher uses OpenAI to crack encryption maths before being banned&nbsp;&nbsp;South China Morning Post",
-      "key_points": [
-        "Chinese researcher uses OpenAI to crack encryption maths before being banned&nbsp;&nbsp;South China Morning Post"
-      ],
-      "why_recommended": "Matched your \"Tech Industry\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Tech Industry"
-      ],
-      "sections": [
-        "Technology"
-      ]
-    },
-    {
       "title": "Tim Cook Calls It 'A Proud Milestone' as Apple Starts Assembling Mac Minis in Houston Under Its $600 Billion U.S. Commitment - 24/7 Wall St.",
       "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQU0ZnRmhPT2hjS2RYWkZUVndDVjJWTFlycGc2SWdNMzVxbEdVajQ2MEhCRl9PNEwwY3F1cVBHT2JZYU1xbFlJdmZ3S0wxRENmTDZhbnpCX0MxcVdENDFYWjRqVTVtNUtQaWM5WHlFS0dPZVpUVW1wNFZaTEtBd3duczNNSElSV0VYZkp6Ymhhajd5S1ZSa2xnQ0J4Z2dlVHA2c0Qwb25oc2pQTFV6Y0Q5THNRcXBhM084c2dXTDFobzE4OWk1cGFZUG1KM3VOUm1qQ1lER3E1ZUdoTE8zNjZQbF9jcXRZcE1HaW1jUzRCb3BSZDRkc2s0?oc=5",
       "source": "24/7 Wall St.",
@@ -904,43 +972,6 @@
       ]
     },
     {
-      "title": "Apple Inc. (AAPL) Stock Price and Data - Business Insider",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5INHR3cW1odm1qQ05LYWh2NUU4Wmd1Y1RLWktsVTlNTnFLR1BsVF9JY3hSekh4VWROa1o5M3pVdEFFRDhCSnp6NEl0bUpQdWlQaUVBYTdHODZYUUpGYzhJdGNxWmkzenRR?oc=5",
-      "source": "Business Insider",
-      "published": "2026-12-18T21:39:11+00:00",
-      "summary": "Apple Inc. (AAPL) Stock Price and Data&nbsp;&nbsp;Business Insider",
-      "key_points": [
-        "Apple Inc.",
-        "(AAPL) Stock Price and Data&nbsp;&nbsp;Business Insider"
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "If Apple and Nvidia Traded at the Same P/E Valuation, This Is How Much Nvidia's Stock Would Be Worth - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPakJJMWFuVDgzdHBSMTN2Z1Bxb2FsTHF6WmVTc0hYbkV6ekcyTXl4MEVsQVAzQU0xclR5S3JYRlJfeHNEQWFROFNoWmFaeElyRHptUEdFV3BPUVZuRi1XNU0tLVNVdFhHZHBlS0JGdkJRc25FQ1Z3R1AxeU5NWmpOVHlkVWhPSFdWc3pPdzBTbmxLYzJJMUd4eDk1ZDY1MlY0MkVOM0JkX3lOTGxhRUdxdmFGbTRlMHg1WnpCTTFybTZJd3ZKc0NlUV8tZk0?oc=5",
-      "source": "The Motley Fool",
-      "published": "2026-12-18T21:12:02+00:00",
-      "summary": "If Apple and Nvidia Traded at the Same P/E Valuation, This Is How Much Nvidia's Stock Would Be Worth&nbsp;&nbsp;The Motley Fool",
-      "key_points": [
-        "If Apple and Nvidia Traded at the Same P/E Valuation, This Is How Much Nvidia's Stock Would Be Worth&nbsp;&nbsp;The Motley Fool"
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
       "title": "AI makes it cheaper to go global. Politics makes it harder - Tech Xplore",
       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGTTFyaTNSMkt5RjdZN2JsbWNUdkw0YkFjNW5SblVsN3lEMkE4ZzU2X3NEdTJlVnN1SEh1TkF5eTJRei1YNGkyenkxUThtWXhlN2dIRE5ZRnlIc0VBc2dPZjU2SFdKci1IV0FoT1NFWHhFR0E5b1pIRi1yeGRqNmM?oc=5",
       "source": "Tech Xplore",
@@ -957,24 +988,6 @@
       ],
       "sections": [
         "Technology"
-      ]
-    },
-    {
-      "title": "Apple (AAPL) Is Scaling Back Vision Pro Development - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZFZkSlNYM0NuSmVMMGM0OW5DQ3ZVRUE0Smo3dG54bm5QVjhZMnNkRHB5UlBJUlp3MXk3RjFnMi1ianEySFVRODVEb0F4eVRIckZ6TUE2TWRxZUFndk9wVFJ0X3pLcHVXQXJGUTRPdjgyTkJOaVF3NTBZMm1VblJCTVFBdmxiSU9Sa2NoRlVkU0RUQXJWeHc?oc=5",
-      "source": "Yahoo Finance",
-      "published": "2026-12-18T19:11:35+00:00",
-      "summary": "Apple (AAPL) Is Scaling Back Vision Pro Development&nbsp;&nbsp;Yahoo Finance",
-      "key_points": [
-        "Apple (AAPL) Is Scaling Back Vision Pro Development&nbsp;&nbsp;Yahoo Finance"
-      ],
-      "why_recommended": "Matched your \"Apple / AAPL\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Apple / AAPL"
-      ],
-      "sections": [
-        "Finance"
       ]
     },
     {
@@ -1341,42 +1354,6 @@
       ]
     },
     {
-      "title": "Malaysia’s economy seen growing 5% next year - Newswav",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNX2JwNnVVLUM4U0UyaUNqUmFsNXBzNDFjMURkaDVFX3dJV0pCOGdiOU81YTNKWUVjanJIOTNsbklvcUMyYms5a1NCTG5wSEtBVnN5anlmNHZva05ydnNtZVBncmFiMlJaeEp1TFBBWFdGVkJ6LThtVi1GNllzTERnM1U2UFRWV2Nqb280RA?oc=5",
-      "source": "Newswav",
-      "published": "2026-12-16T12:56:19+00:00",
-      "summary": "Malaysia’s economy seen growing 5% next year&nbsp;&nbsp;Newswav",
-      "key_points": [
-        "Malaysia’s economy seen growing 5% next year&nbsp;&nbsp;Newswav"
-      ],
-      "why_recommended": "Matched your \"Malaysia Finance\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Malaysia Finance"
-      ],
-      "sections": [
-        "Finance"
-      ]
-    },
-    {
-      "title": "Your weekly horoscope: Career, finance and health forecasts - IOL",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaEYtTEI4aEhRNXR0TzZpVVVnTjk4Vll6bjc1MFUwUldCYUNrQzRIM0hrR3hRSmg0RFVhbjIxdnlnb01mdFU1cmI4NzRjNXlBbVJPNUI4MFRKRE85SVhBVFRzUWpPbU1FRmtEV2lBdW1BQXRVUjl0OTh6OFh3ZE5uYU9hb0RkWTlYdXFDV09EYjI5OVZ2VE96NUxqaFB1clhNYmwyblJXMA?oc=5",
-      "source": "IOL",
-      "published": "2026-12-16T11:29:44+00:00",
-      "summary": "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL",
-      "key_points": [
-        "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL"
-      ],
-      "why_recommended": "Matched your \"Finance Degrees & Careers\" topic.",
-      "importance": "Low",
-      "topics": [
-        "Finance Degrees & Careers"
-      ],
-      "sections": [
-        "Education"
-      ]
-    },
-    {
       "title": "Chris Gardner - Britannica",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WX2dHc2dLUWlhWDQ3d09Hbzl5VGpYUF9wMUtSa0pmVDIzd293TEpSRl9RT0VEVUl5NHZINUNqbnNaOHVBRkZUbkFia0pUdXVidG5zSWlYQTBEeU4ycGdZ?oc=5",
       "source": "Britannica",
@@ -1413,6 +1390,24 @@
       ]
     },
     {
+      "title": "Your weekly horoscope: Career, finance and health forecasts - IOL",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaEYtTEI4aEhRNXR0TzZpVVVnTjk4Vll6bjc1MFUwUldCYUNrQzRIM0hrR3hRSmg0RFVhbjIxdnlnb01mdFU1cmI4NzRjNXlBbVJPNUI4MFRKRE85SVhBVFRzUWpPbU1FRmtEV2lBdW1BQXRVUjl0OTh6OFh3ZE5uYU9hb0RkWTlYdXFDV09EYjI5OVZ2VE96NUxqaFB1clhNYmwyblJXMA?oc=5",
+      "source": "IOL",
+      "published": "2026-12-15T06:05:35+00:00",
+      "summary": "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL",
+      "key_points": [
+        "Your weekly horoscope: Career, finance and health forecasts&nbsp;&nbsp;IOL"
+      ],
+      "why_recommended": "Matched your \"Finance Degrees & Careers\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Finance Degrees & Careers"
+      ],
+      "sections": [
+        "Education"
+      ]
+    },
+    {
       "title": "Malaysia interbank rate hits decade high as liquidity tightens - The Malaysian Reserve",
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUDZsV3l5cllDMEU0V1R0Q3Jfdm1Ib2h6YWF4dHBhaWtmOXQ0TVNKbHkxeV80UEYwUW5mWGtVSjdQWWVpZFB0R3VsTHYtOEZqZWZHN0YxS0IzbjdMM1FKMTZjNGFmaExIYjdxZ2xtTDhlTnB0U1J3bklLWE0yUzVTekszMlNWZjdNVm5wdW5jV0MxWWc1WjUtMWNlZ2pqVERTbVllbDhBTENYQQ?oc=5",
       "source": "The Malaysian Reserve",
@@ -1446,6 +1441,24 @@
       ],
       "sections": [
         "Finance"
+      ]
+    },
+    {
+      "title": "From accounting to AI: How India’s GCC boom is rewriting the finance career path - Business Today",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQQWJwNnViUUFvMjc2dkR0c2JtdG5pUEdZWHlOdTBoQXRoYVlLaTREc1cxekdiZ1pFYW1tYVl0STh1LXZ4YzBYQzhvaGhrU2VrQmMxb3hOOHd2TGltZFpiNHUzbWM2SGdnOTM4MkhDTTVtU1NCd0g2c3FmTXZMREtTUlp1eGpLdFEyQjBkTlhXVmZhU3Q4ZUFQUzJzWVZCMTlGeFZmSXV6NG1BdG9ETFJ0QXFCSVBjUVRFVnlBdDlwejV4YmRNVl9FeU1LQV9fQlIyZzZmeFJFcWlCRzBQcTJlX3pR0gHnAUFVX3lxTE5DLUp3N191OEI4bUN5SEZ1b2d5NVpkbl9qcU82MXIydWdEdnJLdVkyNHN3TWpLcGxoMmFvU3RGRHlidFBTbWQyU3hkYU9rUlpubGdGSnJKX0VZU0wyb2JnN0FzYVhwUHYwNHl2Xy1weGtRVXgxaFdOUmpVZHprODRub2JXMlZyXzZKZUM5YlYwa2doSk0xVG0wM3l3U2lrQTdlRVZ4RDdvMW1ueGlsMTJneUxaVDg5bE1JU0JXRWlRbmN5eVdLbF9MSFNZbURUbnRzWkNmN0RQaG1LdlRiVklnZ1pZMWdycw?oc=5",
+      "source": "Business Today",
+      "published": "2026-12-13T22:30:11+00:00",
+      "summary": "From accounting to AI: How India’s GCC boom is rewriting the finance career path&nbsp;&nbsp;Business Today",
+      "key_points": [
+        "From accounting to AI: How India’s GCC boom is rewriting the finance career path&nbsp;&nbsp;Business Today"
+      ],
+      "why_recommended": "Matched your \"Finance Degrees & Careers\" topic.",
+      "importance": "Low",
+      "topics": [
+        "Finance Degrees & Careers"
+      ],
+      "sections": [
+        "Education"
       ]
     },
     {
