@@ -13,6 +13,11 @@ key stays server-side. Data is delayed ~15–20 min and labeled as such in the
 UI. Being built in phases — see `stock-tracker-dashboard/README.md` for setup,
 testing steps, and roadmap.
 
+### [cake-panic](cake-panic/)
+A Roblox game, in its first test version. Balance a wobbly cake on your head,
+grab extra layers for more coins, and reach the finish before it tips over.
+Written in Luau. Open `cake-panic/CakePanic.rbxlx` in Roblox Studio to play.
+
 ### [news-dashboard](news-dashboard/)
 A self-updating news dashboard that scans for stories relevant to my work and interests and keeps them all in one place, organized into Finance, Work, Technology, Education, Projects, and Personal Interests sections. Features a Daily Brief, per-topic key points and importance labels, keyword watch/block preferences, bookmarks, read-later, and feedback-based ranking — all client-side, no backend. A GitHub Action re-scans every 3 hours and commits fresh stories automatically.
 
