@@ -1,48 +1,54 @@
 # Cake Panic
 
-A Roblox game: balance a wobbly cake on your head and run it through an
-obstacle course. Every extra layer pays more and wobbles more.
+A Roblox cake shop game. Take cakes from the oven, balance the wobbly stack on
+your head, sell to customers, buy upgrades, then open bigger branches.
 
-This is the first test version. It answers one question: do people want
-another go? It has one course, extra layers, splats, instant restarts and
-coins. There is no shop, sound or saving yet, so coins reset when you leave.
+Second test version. It has no sound and no Robux shop yet.
+
+## How it plays
+
+1. Walk up to an oven. Cakes jump onto your head.
+2. Carry them to the counter. Sudden turns and stops make the stack wobble. Run
+   toward the lean to save it.
+3. Customers pay per cake, with a tip for a finished order. Gold customers pay 3x.
+4. Stand on a green pad to buy an upgrade: tastier cakes, more ovens, faster
+   baking, bigger stacks, steadier hands, faster shoes and helper robots.
+5. The purple pad starts a special delivery: an obstacle course that pays much
+   more for a taller cake.
+6. With enough cash, open a new branch. Upgrades restart, but cakes sell for
+   double forever.
 
 ## Play it
 
 1. Install [Roblox Studio](https://create.roblox.com/) on a Windows or Mac computer.
 2. Download `CakePanic.rbxlx` from this folder and double-click it.
 3. Press **Play** (F5). The world looks empty before that, because the code
-   builds the course when the game starts.
+   builds everything when the game starts.
 
-Run toward the side the cake is leaning to save it. Jump over the low
-obstacles, but landing makes the cake lurch.
-
-To test with two players in Studio, open the **Test** tab, choose a local
-server with 2 players and start it.
+Progress only saves after you publish the game to Roblox. To save while testing
+in Studio too, turn on **Enable Studio Access to API Services** in the
+game's security settings. Until then the game says that saving is off.
 
 ## Change how it feels
 
-All the numbers are in `src/shared/Config.luau`. In Studio, find the same file
-under **ReplicatedStorage > Shared > Config**.
-
-| To make it... | Change |
+| To change... | Edit |
 | --- | --- |
-| easier or harder with a tall cake | `TallKick` (lower is easier) |
-| wobble for longer | `TallCalm` (lower is longer) |
-| faster | `WalkSpeed` |
-| pay more | `CoinStep` |
+| upgrade prices, cake price, branch cost, tips | `src/shared/Economy.luau` |
+| wobble, timers, sounds | `src/shared/Config.luau` |
+| shop layout and branch themes | `src/shared/Shop.luau` |
+| the delivery course | `src/shared/Course.luau` |
 
-The course is a list of positions in `src/shared/Course.luau`.
-
-Changes made inside Studio don't come back to this folder by themselves. Copy
-the ones you want to keep into the matching file here.
+In Studio the same files are under **ReplicatedStorage > Shared**. Changes made
+in Studio don't come back to this folder by themselves. Copy the ones you want
+to keep into the matching file here.
 
 ## Files
 
-- `src/shared`: settings, cake balance maths, course layout
-- `src/server`: builds the course, runs the rounds, pays the coins
-- `src/client`: draws the cakes, moves the obstacles, shows the on-screen text
-- `tests/run.luau`: checks the maths and course, run with `lune run tests/run.luau`
+- `src/shared`: rules and settings used by both sides
+- `src/server`: builds the shops, runs the money, saves progress
+- `src/client`: draws cakes, customers, robots and the on-screen text
+- `tests/run.luau`: checks the rules and the upgrade pacing with
+  [Lune](https://github.com/lune-org/lune): `lune run tests/run.luau`
 
 After editing `src`, rebuild the Studio file with [Rojo](https://rojo.space):
 
@@ -50,8 +56,8 @@ After editing `src`, rebuild the Studio file with [Rojo](https://rojo.space):
 rojo build default.project.json -o CakePanic.rbxlx
 ```
 
-## Before adding a shop
+## Before selling anything for Robux
 
-Each player's device reports its own splat, so a cheater could run without
-ever dropping the cake. That is harmless while coins buy nothing. The server
-should check the wobble too before coins are worth anything.
+The server controls all cash, but each player's device reports its own splats
+and movement. A cheater could move too fast or never drop a cake. Add server
+checks for both before launch.

@@ -15,17 +15,24 @@
 -- Change one number at a time, press Play, and feel the difference.
 
 local Config = {
-	WalkSpeed = 16,
 	MaxLayers = 10,
 
-	-- Coins for delivering n layers = CoinStep * (1 + 2 + ... + n).
-	-- 1 layer = 5, 5 layers = 75, 10 layers = 275.
-	CoinStep = 5,
+	-- In the shop
+	TakeSeconds = 0.15, -- time to take one cake off a tray
+	SellSeconds = 0.12, -- time to sell one cake
+	SplatSeconds = 0.9, -- pause after a splat before you can take cakes again
+	BuySeconds = 0.5, -- stand on a pad this long to buy
+	BuyAgainSeconds = 0.35, -- keep standing to buy the next level
+	DeliverySeconds = 1, -- stand on the delivery pad this long to start
+	BranchSeconds = 3, -- stand on the branch pad this long (it resets upgrades)
 
-	SplatSeconds = 1.1, -- pause after a splat before the next run
-	FinishSeconds = 1.6, -- pause after a delivery before the next run
+	-- On the special delivery course
+	DeliveryCooldown = 45,
+	ReturnSeconds = 1.6, -- pause before going back to the shop
 	FallY = -12, -- falling below this height counts as a splat
 	PickupRadius = 4,
+
+	SaveEverySeconds = 120,
 
 	-- How the cake feels. "Small" is a 1-layer cake, "Tall" is a full one.
 	Wobble = {
@@ -51,13 +58,10 @@ local Config = {
 	Sounds = {
 		Pickup = "",
 		Splat = "",
+		Cash = "",
 		Finish = "",
 	},
 }
-
-function Config.payout(layers: number): number
-	return Config.CoinStep * layers * (layers + 1) / 2
-end
 
 return Config
 ]]></string>
@@ -180,6 +184,255 @@ return Course
       </Item>
       <Item class="ModuleScript" referent="4">
         <Properties>
+          <string name="Name">Economy</string>
+          <string name="Source"><![CDATA[--!strict
+-- All the money rules: prices, upgrades and new branches.
+-- Pure maths, so tests/run.luau can play through hours of it in a second.
+
+local Economy = {}
+
+export type Levels = { [string]: number }
+export type Upgrade = { title: string, base: number, growth: number, max: number }
+
+-- Each level costs "growth" times more than the one before.
+Economy.Upgrades = {
+	Price = { title = "Tastier cakes", base = 25, growth = 1.62, max = 40 },
+	Oven = { title = "New oven", base = 60, growth = 5, max = 5 },
+	Bake = { title = "Faster baking", base = 40, growth = 1.9, max = 12 },
+	Carry = { title = "Carry more", base = 50, growth = 2.6, max = 6 },
+	Steady = { title = "Steady hands", base = 80, growth = 3, max = 5 },
+	Shoes = { title = "Faster shoes", base = 100, growth = 3.2, max = 5 },
+	Helper = { title = "Helper robot", base = 250, growth = 3.4, max = 8 },
+} :: { [string]: Upgrade }
+
+Economy.Order = { "Price", "Oven", "Bake", "Carry", "Steady", "Shoes", "Helper" }
+
+Economy.TrayLimit = 8 -- an oven stops baking when its tray is full
+Economy.TipShare = 0.25 -- bonus for finishing a customer's whole order
+Economy.VipPay = 3 -- gold customers pay this many times more
+Economy.VipChance = 1 / 12
+
+function Economy.newLevels(): Levels
+	local levels: Levels = {}
+	for _, name in Economy.Order do
+		levels[name] = 0
+	end
+	return levels
+end
+
+-- Returns nil when the upgrade is already at its highest level.
+function Economy.cost(name: string, level: number): number?
+	local u = Economy.Upgrades[name]
+	if level >= u.max then
+		return nil
+	end
+	return math.floor(u.base * u.growth ^ level + 0.5)
+end
+
+-- Every new branch doubles what cakes sell for, forever.
+function Economy.price(levels: Levels, branches: number): number
+	return math.floor(5 * 1.3 ^ levels.Price * 2 ^ branches + 0.5)
+end
+
+function Economy.branchCost(branches: number): number
+	return 250_000 * 8 ^ branches
+end
+
+function Economy.ovens(levels: Levels): number
+	return 1 + levels.Oven
+end
+
+function Economy.bakeSeconds(levels: Levels): number
+	return 2.2 * 0.9 ^ levels.Bake
+end
+
+function Economy.carry(levels: Levels): number
+	return 4 + levels.Carry
+end
+
+-- Multiplies every wobble. Lower is steadier.
+function Economy.wobble(levels: Levels): number
+	return 1 - 0.07 * levels.Steady
+end
+
+function Economy.walkSpeed(levels: Levels): number
+	return 16 + 1.2 * levels.Shoes
+end
+
+-- Cakes per second that robots carry and sell on their own.
+function Economy.helperRate(levels: Levels): number
+	return 0.25 * levels.Helper
+end
+
+-- Special delivery reward: taller cakes pay much more.
+function Economy.delivery(layers: number, price: number): number
+	return price * 3 * layers * (layers + 1) / 2
+end
+
+-- 1234567 -> "1.23M"
+function Economy.format(n: number): string
+	local units = { "", "K", "M", "B", "T", "Qa", "Qi" }
+	local i = 1
+	while n >= 1000 and i < #units do
+		n /= 1000
+		i += 1
+	end
+	if i == 1 then
+		return tostring(math.floor(n))
+	end
+	return string.format(if n < 10 then "%.2f%s" elseif n < 100 then "%.1f%s" else "%.0f%s", n, units[i])
+end
+
+return Economy
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="5">
+        <Properties>
+          <string name="Name">Queue</string>
+          <string name="Source"><![CDATA[--!strict
+-- The line of customers. Pure logic, tested in tests/run.luau.
+
+local Economy = require("./Economy")
+
+local Queue = {}
+
+export type Customer = { left: number, size: number, vip: boolean }
+export type Queue = { served: number, line: { Customer } }
+
+local function newCustomer(carry: number): Customer
+	local size = math.random(1, math.max(3, carry))
+	return { left = size, size = size, vip = math.random() < Economy.VipChance }
+end
+
+function Queue.new(carry: number, length: number): Queue
+	local line = {}
+	for _ = 1, length do
+		table.insert(line, newCustomer(carry))
+	end
+	return { served = 0, line = line }
+end
+
+-- Sells one cake to the first customer. Returns the cash earned and whether
+-- that finished their order.
+function Queue.sellOne(q: Queue, price: number, carry: number): (number, boolean)
+	local customer = q.line[1]
+	local unit = if customer.vip then price * Economy.VipPay else price
+	customer.left -= 1
+	if customer.left > 0 then
+		return unit, false
+	end
+	table.remove(q.line, 1)
+	table.insert(q.line, newCustomer(carry))
+	q.served += 1
+	return unit + math.floor(unit * customer.size * Economy.TipShare + 0.5), true
+end
+
+-- Packs the line into short text, so every device can draw it.
+-- Example: "12|3,5v,1" = 12 served so far, then orders of 3, 5 (gold) and 1.
+function Queue.encode(q: Queue): string
+	local parts = {}
+	for _, customer in q.line do
+		table.insert(parts, customer.left .. (if customer.vip then "v" else ""))
+	end
+	return q.served .. "|" .. table.concat(parts, ",")
+end
+
+function Queue.decode(text: string): (number, { { left: number, vip: boolean } })
+	local halves = string.split(text, "|")
+	local line = {}
+	for _, item in string.split(halves[2] or "", ",") do
+		local left = tonumber((string.gsub(item, "v", "")))
+		if left then
+			table.insert(line, { left = left, vip = string.find(item, "v") ~= nil })
+		end
+	end
+	return tonumber(halves[1]) or 0, line
+end
+
+return Queue
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="6">
+        <Properties>
+          <string name="Name">Shop</string>
+          <string name="Source"><![CDATA[--!strict
+-- Where everything stands inside a shop, measured from the shop's centre.
+-- Ovens are at the back (-Z), customers come to the front (+Z).
+
+local Shop = {}
+
+Shop.Width = 64
+Shop.Depth = 56
+Shop.Spacing = 70 -- distance between two neighbouring shops
+
+Shop.OvenZ = -23
+Shop.TrayZ = -18.5
+Shop.OvenX = { 0, -10, 10, -20, 20, -28 } -- in the order they are unlocked
+Shop.TakeReach = 5
+
+Shop.CounterZ = 14
+Shop.CounterWidth = 20
+Shop.CustomerZ = { 18.5, 23, 27 } -- first, second and third in the queue
+Shop.CustomersShown = 3
+
+Shop.PadSize = 7
+Shop.Pads = {
+	Price = Vector3.new(-26, 0, -9),
+	Oven = Vector3.new(-26, 0, 0),
+	Bake = Vector3.new(-26, 0, 9),
+	Carry = Vector3.new(-26, 0, 18),
+	Steady = Vector3.new(26, 0, -9),
+	Shoes = Vector3.new(26, 0, 0),
+	Helper = Vector3.new(26, 0, 9),
+	Branch = Vector3.new(26, 0, 18),
+	Delivery = Vector3.new(-16, 0, 23),
+} :: { [string]: Vector3 }
+
+Shop.Spawn = Vector3.new(0, 4, -4)
+
+-- Each branch looks different. After the last one the list starts again.
+Shop.Themes = {
+	{ name = "Pastel Street", floor = Color3.fromRGB(255, 225, 232), wall = Color3.fromRGB(240, 150, 175) },
+	{ name = "Mint Beach", floor = Color3.fromRGB(205, 242, 226), wall = Color3.fromRGB(90, 190, 170) },
+	{ name = "Honey Farm", floor = Color3.fromRGB(255, 236, 170), wall = Color3.fromRGB(230, 165, 60) },
+	{ name = "Ice Town", floor = Color3.fromRGB(215, 235, 255), wall = Color3.fromRGB(110, 160, 230) },
+	{ name = "Lava City", floor = Color3.fromRGB(90, 70, 80), wall = Color3.fromRGB(255, 100, 60) },
+	{ name = "Moon Base", floor = Color3.fromRGB(190, 185, 215), wall = Color3.fromRGB(95, 80, 160) },
+}
+
+-- Shops sit in a row behind the delivery course: 1 in the middle, then
+-- alternating right and left.
+function Shop.origin(slot: number): Vector3
+	local side = if slot % 2 == 0 then slot / 2 else -(slot - 1) / 2
+	return Vector3.new(side * Shop.Spacing, 0, 90)
+end
+
+function Shop.theme(branches: number): { name: string, floor: Color3, wall: Color3 }
+	return Shop.Themes[branches % #Shop.Themes + 1]
+end
+
+-- Which pad is this spot on? The point is measured from the shop's centre.
+function Shop.padAt(x: number, z: number): string?
+	for name, p in Shop.Pads do
+		if math.abs(x - p.X) <= Shop.PadSize / 2 and math.abs(z - p.Z) <= Shop.PadSize / 2 then
+			return name
+		end
+	end
+	return nil
+end
+
+function Shop.atCounter(x: number, z: number): boolean
+	return math.abs(x) <= Shop.CounterWidth / 2 + 1 and z >= Shop.CounterZ - 5.5 and z <= Shop.CounterZ
+end
+
+return Shop
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="7">
+        <Properties>
           <string name="Name">Wobble</string>
           <string name="Source"><![CDATA[--!strict
 -- The cake's balance. Pure maths, no Roblox objects, so it can be tested alone.
@@ -201,7 +454,8 @@ function Wobble.new(): State
 	return { x = 0, z = 0, vx = 0, vz = 0 }
 end
 
-function Wobble.feel(layers: number): Feel
+-- steady comes from the Steady hands upgrade: 1 = normal, lower = less wobble.
+function Wobble.feel(layers: number, steady: number?): Feel
 	local w = Config.Wobble
 	local t = math.clamp((layers - 1) / (Config.MaxLayers - 1), 0, 1)
 	local swing = w.SmallSwing + (w.TallSwing - w.SmallSwing) * t
@@ -209,7 +463,7 @@ function Wobble.feel(layers: number): Feel
 	local kick = w.SmallKick + (w.TallKick - w.SmallKick) * t
 	-- Makes the biggest lean after one kick equal exactly kick * speed change.
 	local undamp = math.exp(calm / math.sqrt(1 - calm * calm) * math.acos(calm))
-	return { swing = swing, calm = calm, impulse = kick * swing * undamp }
+	return { swing = swing, calm = calm, impulse = kick * swing * undamp * (steady or 1) }
 end
 
 -- dx, dz = how much the player's speed just changed, in studs per second.
@@ -248,19 +502,19 @@ return Wobble
       </Item>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="5">
+  <Item class="ServerScriptService" referent="8">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
-    <Item class="Folder" referent="6">
+    <Item class="Folder" referent="9">
       <Properties>
         <string name="Name">Server</string>
       </Properties>
-      <Item class="ModuleScript" referent="7">
+      <Item class="ModuleScript" referent="10">
         <Properties>
           <string name="Name">CourseBuilder</string>
           <string name="Source"><![CDATA[--!strict
--- Builds the parts of the course that never move: floors, walls, start, finish.
+-- Builds the parts of the delivery course that never move: floors, walls, start, finish.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
@@ -309,17 +563,7 @@ function CourseBuilder.build()
 		)
 	end
 
-	local spawnPad = Instance.new("SpawnLocation")
-	spawnPad.Name = "Start"
-	spawnPad.Size = Vector3.new(20, 0.4, 10)
-	spawnPad.Position = Vector3.new(0, 0, -Course.StartD)
-	spawnPad.Color = Color3.fromRGB(255, 255, 255)
-	spawnPad.Material = Enum.Material.SmoothPlastic
-	spawnPad.TopSurface = Enum.SurfaceType.Smooth
-	spawnPad.Anchored = true
-	spawnPad.Neutral = true
-	spawnPad.Duration = 0 -- no spawn shield
-	spawnPad.Parent = folder
+	part("Start", Vector3.new(20, 0.4, 10), Vector3.new(0, 0, -Course.StartD), Color3.new(1, 1, 1))
 
 	-- Finish arch and checkered line
 	local gold = Color3.fromRGB(255, 200, 70)
@@ -343,13 +587,13 @@ return CourseBuilder
 ]]></string>
         </Properties>
       </Item>
-      <Item class="Script" referent="8">
+      <Item class="Script" referent="11">
         <Properties>
           <string name="Name">Main</string>
           <token name="RunContext">0</token>
           <string name="Source"><![CDATA[--!strict
--- The referee. It owns runs, layers and coins. Players' devices only tell it
--- "my cake tipped", which can never earn anything.
+-- The referee. It owns cash, upgrades, trays, customers and deliveries.
+-- Players' devices only tell it "my cake tipped", which never earns anything.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -357,24 +601,52 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Course = require(ReplicatedStorage.Shared.Course)
+local Economy = require(ReplicatedStorage.Shared.Economy)
+local Queue = require(ReplicatedStorage.Shared.Queue)
+local Shop = require(ReplicatedStorage.Shared.Shop)
 local CourseBuilder = require(script.Parent.CourseBuilder)
+local Save = require(script.Parent.Save)
+local ShopBuilder = require(script.Parent.ShopBuilder)
 
-type Run = { id: number, layers: number, taken: number, startedAt: number, active: boolean }
+type Session = {
+	player: Player,
+	slot: number,
+	built: ShopBuilder.Built,
+	canSave: boolean,
+	cash: number,
+	branches: number,
+	levels: Economy.Levels,
+	queue: Queue.Queue,
+	stock: { number }, -- cakes waiting on each oven's tray
+	baking: { number }, -- seconds each oven has spent on its next cake
+	helperWork: number,
+	layers: number, -- cakes on the player's head
+	splats: number,
+	busyUntil: number, -- no taking, selling or picking up before this time
+	pad: string?,
+	padTime: number,
+	padArmed: boolean, -- false until the player steps off a used-up pad
+	-- Special delivery
+	delivering: boolean,
+	taken: number,
+	startedAt: number,
+	parked: number, -- cakes to give back after the delivery
+	nextDeliveryAt: number,
+}
 
-local runs: { [Player]: Run } = {}
-local nextRunId = 0
+local sessions: { [Player]: Session } = {}
+local slots: { [number]: Player } = {}
 
--- Right after a teleport the server can briefly see the old position.
-local GRACE = 0.75
-local FASTEST_FINISH = (Course.FinishD - Course.StartD) / Config.WalkSpeed * 0.6
+local function remote(name: string): RemoteEvent
+	local event = Instance.new("RemoteEvent")
+	event.Name = name
+	event.Parent = ReplicatedStorage
+	return event
+end
+local tippedEvent = remote("Tipped")
+local noticeEvent = remote("Notice")
 
-local tippedEvent = Instance.new("RemoteEvent")
-tippedEvent.Name = "Tipped"
-tippedEvent.Parent = ReplicatedStorage
-
-local resultEvent = Instance.new("RemoteEvent")
-resultEvent.Name = "Result"
-resultEvent.Parent = ReplicatedStorage
+---------------------------------------------------------------- small helpers
 
 local function getRoot(player: Player): BasePart?
 	local character = player.Character
@@ -385,99 +657,376 @@ local function getRoot(player: Player): BasePart?
 	return character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
-local function startRun(player: Player, teleport: boolean)
+local function moveTo(player: Player, position: Vector3, facing: Vector3)
 	local root = getRoot(player)
+	if root then
+		(player.Character :: Model):PivotTo(CFrame.lookAt(position, position + facing))
+		root.AssemblyLinearVelocity = Vector3.zero
+	end
+end
+
+local function toShop(s: Session)
+	moveTo(s.player, Shop.origin(s.slot) + Shop.Spawn, Vector3.new(0, 0, -1))
+end
+
+local function setLayers(s: Session, layers: number)
+	s.layers = layers
+	s.player:SetAttribute("Layers", layers)
+end
+
+local function addCash(s: Session, amount: number)
+	s.cash += amount
+	s.player:SetAttribute("Cash", s.cash)
+	local stats = s.player:FindFirstChild("leaderstats")
+	local value = stats and stats:FindFirstChild("Cash") :: IntValue?
+	if value then
+		value.Value = math.floor(s.cash)
+	end
+end
+
+local function applyWalkSpeed(s: Session)
+	local character = s.player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.WalkSpeed = Economy.walkSpeed(s.levels)
+	end
+end
+
+local function publishStock(s: Session)
+	s.player:SetAttribute("Stock", table.concat(s.stock, ","))
+end
+
+local function publishQueue(s: Session)
+	s.player:SetAttribute("Queue", Queue.encode(s.queue))
+end
+
+local function publishShop(s: Session)
+	local player = s.player
+	player:SetAttribute("Carry", Economy.carry(s.levels))
+	player:SetAttribute("Steady", Economy.wobble(s.levels))
+	player:SetAttribute("Helpers", s.levels.Helper)
+	while #s.stock < Economy.ovens(s.levels) do
+		table.insert(s.stock, 0)
+		table.insert(s.baking, 0)
+	end
+	publishStock(s)
+	ShopBuilder.refresh(s.built, s.slot, player.DisplayName, s.levels, s.branches)
+	local stats = player:FindFirstChild("leaderstats")
+	local value = stats and stats:FindFirstChild("Branch") :: IntValue?
+	if value then
+		value.Value = s.branches + 1
+	end
+	applyWalkSpeed(s)
+end
+
+local function saveSession(s: Session)
+	if s.canSave then
+		Save.save(s.player, { cash = s.cash, branches = s.branches, levels = s.levels })
+	end
+end
+
+---------------------------------------------------------------- shop
+
+local function sellOne(s: Session)
+	local price = Economy.price(s.levels, s.branches)
+	local cash = Queue.sellOne(s.queue, price, Economy.carry(s.levels))
+	addCash(s, cash)
+	publishQueue(s)
+end
+
+local function bake(s: Session, dt: number)
+	local need = Economy.bakeSeconds(s.levels)
+	local changed = false
+	for i, stock in s.stock do
+		if stock < Economy.TrayLimit then
+			s.baking[i] += dt
+			if s.baking[i] >= need then
+				s.baking[i] = 0
+				s.stock[i] += 1
+				changed = true
+			end
+		end
+	end
+
+	-- Robots take from the fullest tray, one cake at a time.
+	s.helperWork = math.min(s.helperWork + Economy.helperRate(s.levels) * dt, 1)
+	if s.helperWork >= 1 then
+		local fullest = 1
+		for i, stock in s.stock do
+			if stock > s.stock[fullest] then
+				fullest = i
+			end
+		end
+		if s.stock[fullest] > 0 then
+			s.helperWork = 0
+			s.stock[fullest] -= 1
+			changed = true
+			sellOne(s)
+		end
+	end
+	if changed then
+		publishStock(s)
+	end
+end
+
+local function openBranch(s: Session)
+	s.branches += 1
+	s.cash = 0
+	s.levels = Economy.newLevels()
+	s.stock, s.baking, s.helperWork = {}, {}, 0
+	s.queue = Queue.new(Economy.carry(s.levels), Shop.CustomersShown)
+	ShopBuilder.clearOvens(s.built)
+	setLayers(s, 0)
+	addCash(s, 0)
+	publishQueue(s)
+	publishShop(s)
+	toShop(s)
+	noticeEvent:FireClient(s.player, `WELCOME TO {string.upper(Shop.theme(s.branches).name)}! Cakes sell for 2x`, 4, "Finish")
+	saveSession(s)
+end
+
+local function startDelivery(s: Session, now: number)
+	s.delivering = true
+	s.taken = 0
+	s.startedAt = now
+	s.busyUntil = now + 0.75 -- the old position can still arrive for a moment
+	s.parked = s.layers
+	s.player:SetAttribute("Taken", 0)
+	s.player:SetAttribute("Delivering", true)
+	setLayers(s, 1)
+	moveTo(s.player, Vector3.new(math.random(-8, 8), 4, -Course.StartD), Vector3.new(0, 0, -1))
+	noticeEvent:FireClient(s.player, "Grab extra layers and reach the gold arch!", 3)
+end
+
+local function onPad(s: Session, name: string, dt: number, now: number)
+	if s.pad ~= name then
+		s.pad, s.padTime, s.padArmed = name, 0, true
+	end
+	if not s.padArmed then
+		return
+	end
+	local before = s.padTime
+	s.padTime += dt
+
+	if name == "Delivery" then
+		if s.padTime >= Config.DeliverySeconds then
+			s.padArmed = false
+			if now >= s.nextDeliveryAt then
+				startDelivery(s, now)
+			else
+				local wait = math.ceil(s.nextDeliveryAt - now)
+				noticeEvent:FireClient(s.player, `Next special delivery in {wait}s`, 1.5)
+			end
+		end
+	elseif name == "Branch" then
+		if s.cash < Economy.branchCost(s.branches) then
+			return
+		end
+		if s.padTime >= Config.BranchSeconds then
+			s.padArmed = false
+			openBranch(s)
+		elseif math.floor(before) ~= math.floor(s.padTime) or before == 0 then
+			local left = Config.BranchSeconds - math.floor(s.padTime)
+			noticeEvent:FireClient(s.player, `Opening a new branch in {left}... step off to cancel`, 1)
+		end
+	else
+		local cost = Economy.cost(name, s.levels[name])
+		if cost and s.cash >= cost and s.padTime >= Config.BuySeconds then
+			s.padTime = Config.BuySeconds - Config.BuyAgainSeconds
+			s.levels[name] += 1
+			addCash(s, -cost)
+			publishShop(s)
+			noticeEvent:FireClient(s.player, `{string.upper(Economy.Upgrades[name].title)}!`, 1, "Pickup")
+		end
+	end
+end
+
+local function checkShop(s: Session, dt: number, now: number)
+	local root = getRoot(s.player)
 	if not root then
 		return
 	end
-	if teleport then
-		local character = player.Character :: Model
-		character:PivotTo(CFrame.new(math.random(-8, 8), 4, -Course.StartD))
-		root.AssemblyLinearVelocity = Vector3.zero
+	if root.Position.Y < Config.FallY then
+		if now >= s.busyUntil then
+			s.busyUntil = now + 0.75
+			setLayers(s, 0)
+			toShop(s)
+		end
+		return
 	end
-	nextRunId += 1
-	runs[player] = { id = nextRunId, layers = 1, taken = 0, startedAt = os.clock(), active = true }
-	-- RunId goes last: when clients see a new one, the rest is already fresh.
-	player:SetAttribute("Layers", 1)
-	player:SetAttribute("Taken", 0)
-	player:SetAttribute("State", "Running")
-	player:SetAttribute("RunId", nextRunId)
+	local at = root.Position - Shop.origin(s.slot)
+
+	local pad = Shop.padAt(at.X, at.Z)
+	if pad then
+		onPad(s, pad, dt, now)
+	else
+		s.pad = nil
+	end
+	if s.delivering or now < s.busyUntil then
+		return
+	end
+
+	if s.layers > 0 and Shop.atCounter(at.X, at.Z) then
+		s.busyUntil = now + Config.SellSeconds
+		setLayers(s, s.layers - 1)
+		sellOne(s)
+		return
+	end
+
+	if s.layers < Economy.carry(s.levels) then
+		for i, stock in s.stock do
+			local dx, dz = at.X - Shop.OvenX[i], at.Z - Shop.TrayZ
+			if stock > 0 and dx * dx + dz * dz < Shop.TakeReach ^ 2 then
+				s.busyUntil = now + Config.TakeSeconds
+				s.stock[i] -= 1
+				publishStock(s)
+				setLayers(s, s.layers + 1)
+				return
+			end
+		end
+	end
 end
 
-local function endRun(player: Player, run: Run, state: string, pause: number)
-	run.active = false
-	player:SetAttribute("State", state)
+---------------------------------------------------------------- special delivery
+
+local function endDelivery(s: Session, pause: number)
+	s.busyUntil = math.huge -- nothing more counts on this run
+	s.nextDeliveryAt = os.clock() + Config.DeliveryCooldown
 	task.delay(pause, function()
-		-- Skip if they left or already respawned into a newer run.
-		if player.Parent and runs[player] == run then
-			startRun(player, true)
+		if sessions[s.player] ~= s then
+			return
 		end
+		s.delivering = false
+		s.busyUntil = os.clock() + 0.75
+		s.player:SetAttribute("Delivering", false)
+		setLayers(s, s.parked)
+		toShop(s)
 	end)
 end
 
-local function finish(player: Player, run: Run)
-	local coins = Config.payout(run.layers)
-	local stats = player:FindFirstChild("leaderstats")
-	if stats then
-		local coinValue = stats:FindFirstChild("Coins") :: IntValue
-		local bestValue = stats:FindFirstChild("Best") :: IntValue
-		coinValue.Value += coins
-		bestValue.Value = math.max(bestValue.Value, run.layers)
+local function splat(s: Session)
+	s.splats += 1
+	setLayers(s, 0)
+	s.player:SetAttribute("Splats", s.splats)
+	if s.delivering then
+		endDelivery(s, Config.ReturnSeconds)
+	else
+		s.busyUntil = os.clock() + Config.SplatSeconds
 	end
-	resultEvent:FireClient(player, coins, run.layers)
-	endRun(player, run, "Finish", Config.FinishSeconds)
 end
 
-local function checkRun(player: Player, run: Run)
-	local elapsed = os.clock() - run.startedAt
-	local root = getRoot(player)
-	if not root or elapsed < GRACE then
+local function checkDelivery(s: Session, now: number)
+	local root = getRoot(s.player)
+	if not root or now < s.busyUntil then
 		return
 	end
 	local position = root.Position
 	local x, d = position.X, -position.Z
-
 	if position.Y < Config.FallY then
-		endRun(player, run, "Splat", Config.SplatSeconds)
+		splat(s)
 		return
 	end
 
 	for i, pickup in Course.Pickups do
 		local flag = bit32.lshift(1, i - 1)
-		if bit32.band(run.taken, flag) == 0 and run.layers < Config.MaxLayers then
+		if bit32.band(s.taken, flag) == 0 and s.layers < Config.MaxLayers and position.Y > 0 then
 			local dx, dd = x - pickup.x, d - pickup.d
-			if dx * dx + dd * dd < Config.PickupRadius ^ 2 and position.Y > 0 then
-				run.taken = bit32.bor(run.taken, flag)
-				run.layers += 1
-				player:SetAttribute("Taken", run.taken)
-				player:SetAttribute("Layers", run.layers)
+			if dx * dx + dd * dd < Config.PickupRadius ^ 2 then
+				s.taken = bit32.bor(s.taken, flag)
+				s.player:SetAttribute("Taken", s.taken)
+				setLayers(s, s.layers + 1)
 			end
 		end
 	end
 
-	if d >= Course.FinishD and position.Y > 0 and elapsed > FASTEST_FINISH then
-		finish(player, run)
+	local fastest = (Course.FinishD - Course.StartD) / Economy.walkSpeed(s.levels) * 0.6
+	if d >= Course.FinishD and position.Y > 0 and now - s.startedAt > fastest then
+		local reward = Economy.delivery(s.layers, Economy.price(s.levels, s.branches))
+		addCash(s, reward)
+		noticeEvent:FireClient(s.player, `DELIVERED! +${Economy.format(reward)}`, 2, "Finish")
+		endDelivery(s, Config.ReturnSeconds)
 	end
 end
+
+---------------------------------------------------------------- players
 
 local function onCharacter(player: Player, character: Model)
 	local humanoid = character:WaitForChild("Humanoid") :: Humanoid
 	character:WaitForChild("HumanoidRootPart")
-	humanoid.WalkSpeed = Config.WalkSpeed
+	local s = sessions[player]
+	if not s then
+		return -- the shop is still loading; onPlayer calls this again
+	end
 	humanoid.Died:Connect(function()
-		local run = runs[player]
-		if run then
-			run.active = false
-			player:SetAttribute("State", "Splat")
+		if s.layers > 0 then
+			splat(s)
 		end
 	end)
-	startRun(player, false) -- the engine already placed them on the start pad
+	applyWalkSpeed(s)
+	task.wait() -- let Roblox finish placing the character first
+	if sessions[player] == s and not s.delivering then
+		toShop(s)
+	end
+end
+
+local function freeSlot(): number
+	local slot = 1
+	while slots[slot] do
+		slot += 1
+	end
+	return slot
 end
 
 local function onPlayer(player: Player)
+	local slot = freeSlot()
+	slots[slot] = player
+	local built = ShopBuilder.build(slot)
+	player.RespawnLocation = built.spawn
+	player.CharacterAdded:Connect(function(character)
+		onCharacter(player, character)
+	end)
+
+	local data, canSave = Save.load(player)
+	if not player.Parent then -- left while loading
+		built.folder:Destroy()
+		slots[slot] = nil
+		return
+	end
+
+	local levels = Economy.newLevels()
+	if data then
+		for name in levels do
+			levels[name] = math.clamp(data.levels[name] or 0, 0, Economy.Upgrades[name].max)
+		end
+	end
+	local s: Session = {
+		player = player,
+		slot = slot,
+		built = built,
+		canSave = canSave,
+		cash = if data then data.cash else 0,
+		branches = if data then data.branches else 0,
+		levels = levels,
+		queue = Queue.new(Economy.carry(levels), Shop.CustomersShown),
+		stock = {},
+		baking = {},
+		helperWork = 0,
+		layers = 0,
+		splats = 0,
+		busyUntil = 0,
+		pad = nil,
+		padTime = 0,
+		padArmed = true,
+		delivering = false,
+		taken = 0,
+		startedAt = 0,
+		parked = 0,
+		nextDeliveryAt = 0,
+	}
+
 	local stats = Instance.new("Folder")
 	stats.Name = "leaderstats"
-	for _, name in { "Coins", "Best" } do
+	for _, name in { "Cash", "Branch" } do
 		local value = Instance.new("IntValue")
 		value.Name = name
 		value.Parent = stats
@@ -488,56 +1037,342 @@ local function onPlayer(player: Player)
 	player.CameraMaxZoomDistance = 45
 	player.CameraMinZoomDistance = 16
 
-	player.CharacterAdded:Connect(function(character)
-		onCharacter(player, character)
-	end)
+	sessions[player] = s
+	setLayers(s, 0)
+	addCash(s, 0)
+	player:SetAttribute("Splats", 0)
+	player:SetAttribute("Taken", 0)
+	player:SetAttribute("Delivering", false)
+	publishQueue(s)
+	publishShop(s)
+	player:SetAttribute("Slot", slot) -- last: tells devices the shop is ready
+
 	if player.Character then
 		onCharacter(player, player.Character)
 	end
+	if not canSave then
+		noticeEvent:FireClient(player, "Saving is off, so progress resets when you leave", 5)
+	end
 end
 
-tippedEvent.OnServerEvent:Connect(function(player: Player, runId: unknown)
-	local run = runs[player]
-	if run and run.active and run.id == runId then
-		endRun(player, run, "Splat", Config.SplatSeconds)
+local function onLeave(player: Player)
+	local s = sessions[player]
+	if s then
+		sessions[player] = nil
+		slots[s.slot] = nil
+		s.built.folder:Destroy()
+		saveSession(s)
+	end
+end
+
+tippedEvent.OnServerEvent:Connect(function(player: Player, splats: unknown)
+	-- The count stops a late message from dropping the next cake too.
+	local s = sessions[player]
+	if s and s.layers > 0 and s.splats == splats and s.busyUntil ~= math.huge then
+		splat(s)
 	end
 end)
 
 CourseBuilder.build()
 
 Players.PlayerAdded:Connect(onPlayer)
-Players.PlayerRemoving:Connect(function(player)
-	runs[player] = nil
-end)
+Players.PlayerRemoving:Connect(onLeave)
 for _, player in Players:GetPlayers() do
 	task.spawn(onPlayer, player)
 end
 
-RunService.Heartbeat:Connect(function()
-	for player, run in runs do
-		if run.active then
-			checkRun(player, run)
+RunService.Heartbeat:Connect(function(dt)
+	local now = os.clock()
+	for _, s in sessions do
+		bake(s, dt)
+		if s.delivering then
+			checkDelivery(s, now)
+		else
+			checkShop(s, dt, now)
 		end
+	end
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(Config.SaveEverySeconds)
+		for _, s in table.clone(sessions) do
+			saveSession(s)
+		end
+	end
+end)
+
+game:BindToClose(function()
+	-- Save everyone at once: the server has 30 seconds before it shuts down.
+	local waiting = 0
+	for _, s in table.clone(sessions) do
+		waiting += 1
+		task.spawn(function()
+			saveSession(s)
+			waiting -= 1
+		end)
+	end
+	while waiting > 0 do
+		task.wait()
 	end
 end)
 ]]></string>
         </Properties>
       </Item>
+      <Item class="ModuleScript" referent="12">
+        <Properties>
+          <string name="Name">Save</string>
+          <string name="Source"><![CDATA[--!strict
+-- Saves progress to Roblox. In Studio this only works after the game is
+-- published and "Enable Studio Access to API Services" is on.
+
+local DataStoreService = game:GetService("DataStoreService")
+
+local Save = {}
+
+export type Data = { cash: number, branches: number, levels: { [string]: number } }
+
+local store: DataStore?
+pcall(function()
+	store = DataStoreService:GetDataStore("CakePanic1")
+end)
+
+local function key(player: Player): string
+	return "player_" .. player.UserId
+end
+
+-- Returns the saved data (nil for a new player) and whether loading worked.
+-- If loading failed we must never save, or we would wipe their real progress.
+function Save.load(player: Player): (Data?, boolean)
+	if not store then
+		return nil, false
+	end
+	for attempt = 1, 3 do
+		local ok, result = pcall(function()
+			return (store :: DataStore):GetAsync(key(player))
+		end)
+		if ok then
+			return result :: Data?, true
+		end
+		if attempt < 3 then
+			task.wait(1)
+		end
+	end
+	return nil, false
+end
+
+function Save.save(player: Player, data: Data)
+	if not store then
+		return
+	end
+	local ok, problem = pcall(function()
+		(store :: DataStore):SetAsync(key(player), data)
+	end)
+	if not ok then
+		warn(`Could not save {player.Name}: {problem}`)
+	end
+end
+
+return Save
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="13">
+        <Properties>
+          <string name="Name">ShopBuilder</string>
+          <string name="Source"><![CDATA[--!strict
+-- Builds one player's shop and keeps its signs up to date.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Economy = require(ReplicatedStorage.Shared.Economy)
+local Shop = require(ReplicatedStorage.Shared.Shop)
+
+local ShopBuilder = {}
+
+export type Built = {
+	folder: Folder,
+	spawn: SpawnLocation,
+	floor: Part,
+	walls: { Part },
+	ovens: { Part },
+	sign: TextLabel,
+	pads: { [string]: { part: Part, text: TextLabel } },
+}
+
+local WHITE = Color3.new(1, 1, 1)
+
+local function makePart(folder: Folder, name: string, size: Vector3, position: Vector3, color: Color3): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Position = position
+	p.Color = color
+	p.Material = Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Anchored = true
+	p.Parent = folder
+	return p
+end
+
+local function makeLabel(on: BasePart, width: number, height: number, above: number): TextLabel
+	local board = Instance.new("BillboardGui")
+	board.Size = UDim2.fromScale(width, height) -- scale here means studs
+	board.StudsOffsetWorldSpace = Vector3.new(0, above, 0)
+	board.MaxDistance = 90
+	board.Parent = on
+	local text = Instance.new("TextLabel")
+	text.Size = UDim2.fromScale(1, 1)
+	text.BackgroundTransparency = 1
+	text.Font = Enum.Font.FredokaOne
+	text.TextScaled = true
+	text.TextColor3 = WHITE
+	text.Parent = board
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 2
+	stroke.Color = Color3.fromRGB(90, 40, 70)
+	stroke.Parent = text
+	return text
+end
+
+function ShopBuilder.build(slot: number): Built
+	local origin = Shop.origin(slot)
+	local folder = Instance.new("Folder")
+	folder.Name = "Shop" .. slot
+	local w, d = Shop.Width, Shop.Depth
+
+	local floor = makePart(folder, "Floor", Vector3.new(w, 2, d), origin + Vector3.new(0, -1, 0), WHITE)
+	-- The street joins neighbouring shops, so players can visit each other.
+	local street = Color3.fromRGB(150, 145, 165)
+	makePart(folder, "Street", Vector3.new(Shop.Spacing, 2, 16), origin + Vector3.new(0, -1, d / 2 + 8), street)
+
+	local walls = {
+		makePart(folder, "Back", Vector3.new(w, 12, 1), origin + Vector3.new(0, 6, -d / 2), WHITE),
+		makePart(folder, "Left", Vector3.new(1, 5, d), origin + Vector3.new(-w / 2, 2.5, 0), WHITE),
+		makePart(folder, "Right", Vector3.new(1, 5, d), origin + Vector3.new(w / 2, 2.5, 0), WHITE),
+	}
+	local sign = makeLabel(walls[1], 40, 6, 9)
+
+	makePart(
+		folder,
+		"Counter",
+		Vector3.new(Shop.CounterWidth, 3, 2),
+		origin + Vector3.new(0, 1.5, Shop.CounterZ + 1),
+		Color3.fromRGB(190, 130, 90)
+	)
+
+	local spawnPad = Instance.new("SpawnLocation")
+	spawnPad.Name = "Spawn"
+	spawnPad.Size = Vector3.new(6, 0.2, 6)
+	spawnPad.Position = origin + Vector3.new(Shop.Spawn.X, 0, Shop.Spawn.Z)
+	spawnPad.Transparency = 1
+	spawnPad.CanCollide = false
+	spawnPad.Anchored = true
+	spawnPad.Neutral = true
+	spawnPad.Duration = 0 -- no spawn shield
+	spawnPad.Parent = folder
+
+	local pads = {}
+	for name, at in Shop.Pads do
+		local size = Vector3.new(Shop.PadSize, 0.3, Shop.PadSize)
+		local pad = makePart(folder, name, size, origin + at, WHITE)
+		pad.CanCollide = false
+		pads[name] = { part = pad, text = makeLabel(pad, 9, 3.4, 4.5) }
+	end
+
+	folder.Parent = workspace
+	return {
+		folder = folder,
+		spawn = spawnPad,
+		floor = floor,
+		walls = walls,
+		ovens = {},
+		sign = sign,
+		pads = pads,
+	}
+end
+
+-- Call after anything is bought. Pads carry their price in a "Cost" attribute,
+-- which the player's device uses to colour them green or grey.
+function ShopBuilder.refresh(built: Built, slot: number, owner: string, levels: Economy.Levels, branches: number)
+	local origin = Shop.origin(slot)
+	local theme = Shop.theme(branches)
+	built.floor.Color = theme.floor
+	for _, wall in built.walls do
+		wall.Color = theme.wall
+	end
+	built.sign.Text = `{owner}'s cakes: {theme.name}`
+
+	for i = 1, Economy.ovens(levels) do
+		if not built.ovens[i] then
+			local at = origin + Vector3.new(Shop.OvenX[i], 0, Shop.OvenZ)
+			local oven = makePart(built.folder, "OvenBody", Vector3.new(7, 7, 5), at + Vector3.new(0, 3.5, 0), theme.wall)
+			makePart(
+				built.folder,
+				"OvenDoor",
+				Vector3.new(4.5, 3, 0.4),
+				at + Vector3.new(0, 4, 2.6),
+				Color3.fromRGB(255, 170, 60)
+			).Material = Enum.Material.Neon
+			makePart(
+				built.folder,
+				"Tray",
+				Vector3.new(4.5, 1.5, 2.5),
+				at + Vector3.new(0, 0.75, Shop.TrayZ - Shop.OvenZ),
+				Color3.fromRGB(225, 225, 235)
+			)
+			built.ovens[i] = oven
+		end
+	end
+
+	for name, pad in built.pads do
+		local cost: number?
+		if name == "Branch" then
+			cost = Economy.branchCost(branches)
+			pad.text.Text = `New branch\n${Economy.format(cost :: number)}: earn 2x forever, upgrades restart`
+		elseif name == "Delivery" then
+			cost = 0
+			pad.text.Text = "Special delivery\nBig pay, wild road!"
+		else
+			local level = levels[name]
+			cost = Economy.cost(name, level)
+			local title = Economy.Upgrades[name].title
+			pad.text.Text = if cost then `{title} {level + 1}\n${Economy.format(cost)}` else `{title}\nMAX`
+		end
+		pad.part:SetAttribute("Cost", cost or -1)
+	end
+end
+
+-- Ovens are rebuilt when a new branch opens with fewer of them.
+-- (The upgrade pad is the part named "Oven", so it must not match here.)
+function ShopBuilder.clearOvens(built: Built)
+	for _, child in built.folder:GetChildren() do
+		if child.Name == "OvenBody" or child.Name == "OvenDoor" or child.Name == "Tray" then
+			child:Destroy()
+		end
+	end
+	table.clear(built.ovens)
+end
+
+return ShopBuilder
+]]></string>
+        </Properties>
+      </Item>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="9">
+  <Item class="StarterPlayer" referent="14">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="10">
+    <Item class="StarterPlayerScripts" referent="15">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="Folder" referent="11">
+      <Item class="Folder" referent="16">
         <Properties>
           <string name="Name">Client</string>
         </Properties>
-        <Item class="ModuleScript" referent="12">
+        <Item class="ModuleScript" referent="17">
           <Properties>
             <string name="Name">CakeView</string>
             <string name="Source"><![CDATA[--!strict
@@ -682,13 +1517,76 @@ return CakeView
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="13">
+        <Item class="ModuleScript" referent="18">
+          <Properties>
+            <string name="Name">CourseView</string>
+            <string name="Source"><![CDATA[--!strict
+-- Draws the moving pieces of the delivery course.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Course = require(ReplicatedStorage.Shared.Course)
+local CakeView = require(script.Parent.CakeView)
+
+local CourseView = {}
+
+local folder = Instance.new("Folder")
+folder.Name = "MovingPieces"
+folder.Parent = workspace
+
+local candyRed = Color3.fromRGB(235, 80, 100)
+local cookie = Color3.fromRGB(200, 140, 85)
+local beamHeight = Course.ObstacleTop - 1
+
+local spinners: { Part } = {}
+for i, s in Course.Spinners do
+	local size = Vector3.new(s.length, beamHeight, Course.SpinnerThickness)
+	spinners[i] = CakeView.makePart(Enum.PartType.Block, size, candyRed, folder)
+end
+
+local sliders: { Part } = {}
+for i, s in Course.Sliders do
+	local size = Vector3.new(s.width, Course.ObstacleTop, Course.SliderDepth)
+	sliders[i] = CakeView.makePart(Enum.PartType.Block, size, cookie, folder)
+end
+
+local pickups: { Part } = {}
+for i in Course.Pickups do
+	local size = Vector3.new(1.1, 3.4, 3.4)
+	pickups[i] = CakeView.makePart(Enum.PartType.Cylinder, size, CakeView.flavour(i + 1), folder)
+end
+
+function CourseView.update(now: number)
+	for i, s in Course.Spinners do
+		-- World Z is -d, so turning by +angle here matches Course.hit.
+		spinners[i].CFrame = CFrame.new(s.x, 1 + beamHeight / 2, -s.d)
+			* CFrame.Angles(0, Course.spinnerAngle(s, now), 0)
+	end
+	for i, s in Course.Sliders do
+		sliders[i].CFrame = CFrame.new(Course.sliderX(s, now), Course.ObstacleTop / 2, -s.d)
+	end
+	local taken = Players.LocalPlayer:GetAttribute("Taken") :: number? or 0
+	for i, p in Course.Pickups do
+		local gone = bit32.band(taken, bit32.lshift(1, i - 1)) ~= 0
+		pickups[i].Transparency = if gone then 1 else 0
+		local bob = 3 + math.sin(now * 3 + i) * 0.5
+		pickups[i].CFrame = CFrame.new(p.x, bob, -p.d) * CFrame.Angles(0, (now * 2) % (2 * math.pi), math.rad(75))
+	end
+end
+
+return CourseView
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="19">
           <Properties>
             <string name="Name">Hud</string>
             <string name="Source"><![CDATA[--!strict
--- The on-screen text and the wobble bar.
+-- The on-screen text: cash, hint, wobble bar and big messages.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Economy = require(ReplicatedStorage.Shared.Economy)
 
 local Hud = {}
 
@@ -696,16 +1594,16 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "CakeHud"
 gui.ResetOnSpawn = false
 
-local function label(name: string, y: number, height: number): TextLabel
+local function label(name: string, y: number, height: number, color: Color3): TextLabel
 	local l = Instance.new("TextLabel")
 	l.Name = name
 	l.AnchorPoint = Vector2.new(0.5, 0)
 	l.Position = UDim2.fromScale(0.5, y)
-	l.Size = UDim2.fromScale(0.8, height)
+	l.Size = UDim2.fromScale(0.7, height)
 	l.BackgroundTransparency = 1
 	l.Font = Enum.Font.FredokaOne
 	l.TextScaled = true
-	l.TextColor3 = Color3.new(1, 1, 1)
+	l.TextColor3 = color
 	l.Text = ""
 	l.Parent = gui
 	local stroke = Instance.new("UIStroke")
@@ -715,16 +1613,21 @@ local function label(name: string, y: number, height: number): TextLabel
 	return l
 end
 
-local value = label("Value", 0.02, 0.06)
-local message = label("Message", 0.17, 0.1)
+local WHITE = Color3.new(1, 1, 1)
+local GREEN = Color3.fromRGB(150, 240, 150)
+local cash = label("Cash", 0.01, 0.075, GREEN)
+local hint = label("Hint", 0.09, 0.04, WHITE)
+local message = label("Message", 0.18, 0.09, WHITE)
+local gain = label("Gain", 0.28, 0.06, GREEN)
 
 local bar = Instance.new("Frame")
 bar.Name = "Wobble"
 bar.AnchorPoint = Vector2.new(0.5, 0)
-bar.Position = UDim2.fromScale(0.5, 0.1)
-bar.Size = UDim2.fromScale(0.3, 0.03)
+bar.Position = UDim2.fromScale(0.5, 0.14)
+bar.Size = UDim2.fromScale(0.3, 0.025)
 bar.BackgroundColor3 = Color3.fromRGB(110, 50, 80)
 bar.BorderSizePixel = 0
+bar.Visible = false
 bar.Parent = gui
 
 local fill = Instance.new("Frame")
@@ -743,12 +1646,18 @@ gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 local SAFE = Color3.fromRGB(120, 220, 150)
 local PANIC = Color3.fromRGB(255, 70, 80)
 
-function Hud.setCake(layers: number, coins: number)
-	value.Text = `{layers} {if layers == 1 then "layer" else "layers"} = {coins} coins`
+function Hud.setCash(amount: number)
+	cash.Text = "$" .. Economy.format(amount)
 end
 
-function Hud.setDanger(danger: number)
-	local d = math.clamp(danger, 0, 1)
+function Hud.setHint(text: string)
+	hint.Text = text
+end
+
+-- nil hides the bar, for when no cake is being carried.
+function Hud.setDanger(danger: number?)
+	bar.Visible = danger ~= nil
+	local d = math.clamp(danger or 0, 0, 1)
 	fill.Size = UDim2.fromScale(d, 1)
 	fill.BackgroundColor3 = SAFE:Lerp(PANIC, d)
 end
@@ -765,15 +1674,30 @@ function Hud.say(text: string, seconds: number)
 	end)
 end
 
+-- Quick sales add up into one growing number.
+local gainId, gainTotal = 0, 0
+function Hud.gain(amount: number)
+	gainId += 1
+	local id = gainId
+	gainTotal += amount
+	gain.Text = "+$" .. Economy.format(gainTotal)
+	task.delay(0.9, function()
+		if gainId == id then
+			gainTotal = 0
+			gain.Text = ""
+		end
+	end)
+end
+
 return Hud
 ]]></string>
           </Properties>
         </Item>
-        <Item class="LocalScript" referent="14">
+        <Item class="LocalScript" referent="20">
           <Properties>
             <string name="Name">Main</string>
             <string name="Source"><![CDATA[--!strict
--- Runs on each player's device: moving obstacles, cakes, wobble and hits.
+-- Runs on each player's device: cakes on heads, wobble, hits, pads and hints.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -786,30 +1710,36 @@ end
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Course = require(ReplicatedStorage.Shared.Course)
+local Shop = require(ReplicatedStorage.Shared.Shop)
 local Wobble = require(ReplicatedStorage.Shared.Wobble)
 local CakeView = require(script.Parent.CakeView)
+local CourseView = require(script.Parent.CourseView)
 local Hud = require(script.Parent.Hud)
+local ShopView = require(script.Parent.ShopView)
 
 local tippedEvent = ReplicatedStorage:WaitForChild("Tipped") :: RemoteEvent
-local resultEvent = ReplicatedStorage:WaitForChild("Result") :: RemoteEvent
+local noticeEvent = ReplicatedStorage:WaitForChild("Notice") :: RemoteEvent
 local localPlayer = Players.LocalPlayer
 
 type Cake = {
 	view: CakeView.CakeView,
 	wobble: Wobble.State,
-	runId: number,
 	layers: number,
-	calmUntil: number, -- ignore speed changes until this time (after teleports)
-	splatted: boolean,
+	splats: number, -- last splat count seen from the server
+	tippedAt: number?, -- we saw it tip and are waiting for the server
+	calmUntil: number, -- ignore speed changes until this time
 	velocity: Vector3,
+	position: Vector3,
 }
 
 local cakes: { [Player]: Cake } = {}
+local shops: { [Player]: ShopView.ShopView } = {}
 local nextHitAt = 0
 local nearMiss = false
 
-local function play(id: string)
-	if id ~= "" then
+local function play(name: string)
+	local id = (Config.Sounds :: { [string]: string })[name]
+	if id and id ~= "" then
 		local sound = Instance.new("Sound")
 		sound.SoundId = id
 		sound.PlayOnRemove = true
@@ -818,70 +1748,14 @@ local function play(id: string)
 	end
 end
 
----------------------------------------------------------------- moving pieces
-
-local props = Instance.new("Folder")
-props.Name = "MovingPieces"
-props.Parent = workspace
-
-local candyRed = Color3.fromRGB(235, 80, 100)
-local cookie = Color3.fromRGB(200, 140, 85)
-local beamHeight = Course.ObstacleTop - 1
-
-local spinnerParts: { Part } = {}
-for i, s in Course.Spinners do
-	local size = Vector3.new(s.length, beamHeight, Course.SpinnerThickness)
-	spinnerParts[i] = CakeView.makePart(Enum.PartType.Block, size, candyRed, props)
-end
-
-local sliderParts: { Part } = {}
-for i, s in Course.Sliders do
-	local size = Vector3.new(s.width, Course.ObstacleTop, Course.SliderDepth)
-	sliderParts[i] = CakeView.makePart(Enum.PartType.Block, size, cookie, props)
-end
-
-local pickupParts: { Part } = {}
-for i in Course.Pickups do
-	pickupParts[i] = CakeView.makePart(Enum.PartType.Cylinder, Vector3.new(1.1, 3.4, 3.4), CakeView.flavour(i + 1), props)
-end
-
-local function moveProps(now: number)
-	for i, s in Course.Spinners do
-		-- World Z is -d, so turning by +angle here matches Course.hit.
-		spinnerParts[i].CFrame = CFrame.new(s.x, 1 + beamHeight / 2, -s.d)
-			* CFrame.Angles(0, Course.spinnerAngle(s, now), 0)
-	end
-	for i, s in Course.Sliders do
-		sliderParts[i].CFrame = CFrame.new(Course.sliderX(s, now), Course.ObstacleTop / 2, -s.d)
-	end
-	local taken = localPlayer:GetAttribute("Taken") :: number? or 0
-	for i, p in Course.Pickups do
-		local gone = bit32.band(taken, bit32.lshift(1, i - 1)) ~= 0
-		pickupParts[i].Transparency = if gone then 1 else 0
-		local bob = 3 + math.sin(now * 3 + i) * 0.5
-		pickupParts[i].CFrame = CFrame.new(p.x, bob, -p.d)
-			* CFrame.Angles(0, (now * 2) % (2 * math.pi), math.rad(75))
-	end
-end
-
----------------------------------------------------------------- cakes
+---------------------------------------------------------------- cakes on heads
 
 local function splat(cake: Cake)
-	cake.splatted = true
 	local fall = Vector3.new(cake.wobble.x, 0, cake.wobble.z)
 	cake.view:splat(if fall.Magnitude > 0.01 then fall.Unit else Vector3.zero)
-	play(Config.Sounds.Splat)
-end
-
-local function newRun(player: Player, cake: Cake, runId: number, now: number)
-	cake.runId = runId
-	cake.layers = 0
-	cake.splatted = false
 	cake.wobble = Wobble.new()
-	cake.calmUntil = now + 0.5
-	if player == localPlayer then
-		nearMiss = false
-	end
+	cake.layers = 0
+	play("Splat")
 end
 
 local function checkHit(root: BasePart, cake: Cake, feel: Wobble.Feel, now: number)
@@ -899,15 +1773,15 @@ local function checkHit(root: BasePart, cake: Cake, feel: Wobble.Feel, now: numb
 	end
 end
 
-local function updateLocal(cake: Cake, feel: Wobble.Feel)
-	Hud.setCake(cake.layers, Config.payout(cake.layers))
+local function checkTip(cake: Cake, feel: Wobble.Feel, now: number)
 	local danger = Wobble.danger(cake.wobble, feel)
 	Hud.setDanger(danger)
 	if Wobble.lean(cake.wobble) >= 1 then
 		splat(cake)
-		Hud.setDanger(1)
+		cake.tippedAt = now
+		nearMiss = false
 		Hud.say("SPLAT!", 1)
-		tippedEvent:FireServer(cake.runId)
+		tippedEvent:FireServer(cake.splats)
 	elseif danger > 0.8 then
 		nearMiss = true
 	elseif nearMiss and danger < 0.4 then
@@ -920,50 +1794,64 @@ local function updateCake(player: Player, now: number, dt: number)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local head = character and character:FindFirstChild("Head") :: BasePart?
-	local runId = player:GetAttribute("RunId") :: number?
-	local state = player:GetAttribute("State") :: string?
-	if not root or not head or not runId then
+	local splats = player:GetAttribute("Splats") :: number?
+	if not root or not head or not splats then
 		return
 	end
-
+	local isLocal = player == localPlayer
+	local layers = player:GetAttribute("Layers") :: number? or 0
 	local cake = cakes[player]
 	if not cake then
-		cake = {
+		local new: Cake = {
 			view = CakeView.new(),
 			wobble = Wobble.new(),
-			runId = 0,
 			layers = 0,
+			splats = splats,
+			tippedAt = nil,
 			calmUntil = 0,
-			splatted = false,
 			velocity = Vector3.zero,
+			position = root.Position,
 		}
-		cakes[player] = cake
-	end
-	if cake.runId ~= runId then
-		newRun(player, cake, runId, now)
-	end
-	if cake.splatted then
-		return
-	end
-	if state == "Splat" then
-		splat(cake) -- fell off, or another player's cake tipped
-		if player == localPlayer then
-			Hud.say("SPLAT!", 1)
-		end
-		return
+		new.view:setLayers(0)
+		cakes[player] = new
+		cake = new
 	end
 
-	local layers = player:GetAttribute("Layers") :: number? or 1
+	if cake.splats ~= splats then
+		cake.splats = splats
+		if not cake.tippedAt then -- fell off, or someone else's cake tipped
+			splat(cake)
+			if isLocal then
+				Hud.say("SPLAT!", 1)
+			end
+		end
+		cake.tippedAt = nil
+	end
+	-- After a tip, keep the head empty until the server agrees.
+	if cake.tippedAt then
+		if layers == 0 or now - cake.tippedAt > 2.5 then
+			cake.tippedAt = nil
+		else
+			layers = 0
+		end
+	end
+
 	if layers ~= cake.layers then
-		if player == localPlayer and layers > cake.layers and cake.layers > 0 then
-			Hud.say("+1 LAYER!", 0.8)
-			play(Config.Sounds.Pickup)
+		if isLocal and layers > cake.layers then
+			play("Pickup")
 		end
 		cake.layers = layers
 		cake.view:setLayers(layers)
 	end
 
-	local feel = Wobble.feel(layers)
+	-- A big jump in position is a teleport, not a sprint.
+	if (root.Position - cake.position).Magnitude > 25 then
+		cake.wobble = Wobble.new()
+		cake.calmUntil = now + 0.5
+	end
+	cake.position = root.Position
+
+	local feel = Wobble.feel(math.max(layers, 1), player:GetAttribute("Steady") :: number?)
 	local velocity = root.AssemblyLinearVelocity
 	local change = velocity - cake.velocity
 	if now >= cake.calmUntil then
@@ -976,9 +1864,16 @@ local function updateCake(player: Player, now: number, dt: number)
 		end
 	end
 	cake.velocity = velocity
-
-	if player == localPlayer and state == "Running" then
+	if isLocal then
 		checkHit(root, cake, feel, now)
+	end
+
+	if layers == 0 then
+		cake.wobble = Wobble.new()
+		if isLocal then
+			Hud.setDanger(nil)
+		end
+		return
 	end
 	Wobble.step(cake.wobble, feel, dt)
 
@@ -986,41 +1881,309 @@ local function updateCake(player: Player, now: number, dt: number)
 	local show = if lean > 1 then 1 / lean else 1
 	local base = head.Position + Vector3.new(0, head.Size.Y / 2 + 0.1, 0)
 	cake.view:pose(base, cake.wobble.x * show, cake.wobble.z * show)
-
-	if player == localPlayer and state == "Running" then
-		updateLocal(cake, feel)
+	if isLocal then
+		checkTip(cake, feel, now)
 	end
 end
 
+---------------------------------------------------------------- pads and hints
+
+local PAD_READY = Color3.fromRGB(110, 225, 120)
+local PAD_WAIT = Color3.fromRGB(165, 160, 170)
+local PAD_MAX = Color3.fromRGB(255, 205, 60)
+local PAD_DELIVERY = Color3.fromRGB(150, 120, 240)
+
+-- Colours our own pads. Returns true if something can be bought right now.
+local function colourPads(cash: number): boolean
+	local slot = localPlayer:GetAttribute("Slot") :: number?
+	local folder = slot and workspace:FindFirstChild("Shop" .. slot)
+	local canBuy = false
+	if folder then
+		for name in Shop.Pads do
+			local pad = folder:FindFirstChild(name) :: Part?
+			local cost = pad and pad:GetAttribute("Cost") :: number?
+			if pad and cost then
+				if name == "Delivery" then
+					pad.Color = PAD_DELIVERY
+				elseif cost < 0 then
+					pad.Color = PAD_MAX
+				elseif cash >= cost then
+					pad.Color = PAD_READY
+					canBuy = true
+				else
+					pad.Color = PAD_WAIT
+				end
+			end
+		end
+	end
+	return canBuy
+end
+
+local function updateHint(cash: number)
+	local layers = localPlayer:GetAttribute("Layers") :: number? or 0
+	local carry = localPlayer:GetAttribute("Carry") :: number? or 0
+	local canBuy = colourPads(cash)
+	if localPlayer:GetAttribute("Delivering") then
+		Hud.setHint(`{layers} layers. Taller cakes pay much more!`)
+	elseif layers > 0 then
+		Hud.setHint(`{layers}/{carry} cakes. Take them to the counter, don't drop them!`)
+	elseif canBuy then
+		Hud.setHint("Stand on a green pad to upgrade!")
+	else
+		Hud.setHint("Walk up to an oven to take cakes")
+	end
+end
+
+---------------------------------------------------------------- every frame
+
+local lastCash: number? = nil
+local nextSlowUpdate = 0
+
 RunService.RenderStepped:Connect(function(dt)
 	local now = workspace:GetServerTimeNow()
-	moveProps(now)
+	CourseView.update(now)
 	for _, player in Players:GetPlayers() do
-		updateCake(player, now, dt)
+		local slot = player:GetAttribute("Slot") :: number?
+		if slot then
+			local shop = shops[player]
+			if not shop then
+				shop = ShopView.new(slot)
+				shops[player] = shop
+			end
+			shop:update(player, now, dt)
+			updateCake(player, now, dt)
+		end
+	end
+
+	local cash = localPlayer:GetAttribute("Cash") :: number?
+	if cash and cash ~= lastCash then
+		Hud.setCash(cash)
+		if lastCash and cash > lastCash then
+			Hud.gain(cash - lastCash)
+			play("Cash")
+		end
+		lastCash = cash
+	end
+	if cash and now >= nextSlowUpdate then
+		nextSlowUpdate = now + 0.2
+		updateHint(cash)
 	end
 end)
 
 Players.PlayerRemoving:Connect(function(player)
-	local cake = cakes[player]
-	if cake then
-		cake.view:destroy()
+	if cakes[player] then
+		cakes[player].view:destroy()
 		cakes[player] = nil
+	end
+	if shops[player] then
+		shops[player]:destroy()
+		shops[player] = nil
 	end
 end)
 
-resultEvent.OnClientEvent:Connect(function(coins: number, _layers: number)
-	Hud.say(`DELIVERED! +{coins}`, 1.5)
-	play(Config.Sounds.Finish)
+noticeEvent.OnClientEvent:Connect(function(text: string, seconds: number, sound: string?)
+	Hud.say(text, seconds)
+	if sound then
+		play(sound)
+	end
 end)
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="21">
+          <Properties>
+            <string name="Name">ShopView</string>
+            <string name="Source"><![CDATA[--!strict
+-- Draws what moves inside one shop: cakes on trays, customers and robots.
+-- The server only sends short texts ("Stock" and "Queue"), so this stays light.
 
-Hud.say("Don't drop the cake!", 4)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Queue = require(ReplicatedStorage.Shared.Queue)
+local Shop = require(ReplicatedStorage.Shared.Shop)
+local CakeView = require(script.Parent.CakeView)
+
+local ShopView = {}
+ShopView.__index = ShopView
+
+local SHIRTS = {
+	Color3.fromRGB(120, 170, 240),
+	Color3.fromRGB(245, 140, 110),
+	Color3.fromRGB(130, 205, 140),
+	Color3.fromRGB(190, 140, 230),
+	Color3.fromRGB(250, 160, 200),
+}
+local SKINS = { Color3.fromRGB(255, 220, 190), Color3.fromRGB(205, 150, 110), Color3.fromRGB(125, 85, 60) }
+local GOLD = Color3.fromRGB(255, 205, 60)
+
+type Customer = { body: Part, head: Part, text: TextLabel, at: Vector3 }
+type Robot = { body: Part, cake: Part }
+type Fields = {
+	origin: Vector3,
+	folder: Folder,
+	trays: { CakeView.CakeView },
+	stockText: string,
+	queueText: string,
+	served: number,
+	customers: { [number]: Customer },
+	robots: { Robot },
+}
+export type ShopView = typeof(setmetatable({} :: Fields, ShopView))
+
+function ShopView.new(slot: number): ShopView
+	local folder = Instance.new("Folder")
+	folder.Name = "ShopMovers" .. slot
+	folder.Parent = workspace
+	return setmetatable({
+		origin = Shop.origin(slot),
+		folder = folder,
+		trays = {},
+		stockText = "",
+		queueText = "",
+		served = 0,
+		customers = {},
+		robots = {},
+	}, ShopView)
+end
+
+local function newCustomer(self: ShopView, id: number, vip: boolean): Customer
+	local shirt = if vip then GOLD else SHIRTS[id % #SHIRTS + 1]
+	local body = CakeView.makePart(Enum.PartType.Block, Vector3.new(2.4, 3.6, 1.6), shirt, self.folder)
+	local head = CakeView.makePart(Enum.PartType.Ball, Vector3.one * 2, SKINS[id % #SKINS + 1], self.folder)
+	local board = Instance.new("BillboardGui")
+	board.Size = UDim2.fromScale(4, 2.2)
+	board.StudsOffsetWorldSpace = Vector3.new(0, 2.4, 0)
+	board.MaxDistance = 90
+	board.Parent = head
+	local text = Instance.new("TextLabel")
+	text.Size = UDim2.fromScale(1, 1)
+	text.BackgroundTransparency = 1
+	text.Font = Enum.Font.FredokaOne
+	text.TextScaled = true
+	text.TextColor3 = if vip then GOLD else Color3.new(1, 1, 1)
+	text.Parent = board
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 2
+	stroke.Color = Color3.fromRGB(90, 40, 70)
+	stroke.Parent = text
+	-- New customers walk in from the street.
+	return { body = body, head = head, text = text, at = self.origin + Vector3.new(0, 0, 42) }
+end
+
+local function removeCustomer(self: ShopView, id: number)
+	local customer = self.customers[id]
+	if customer then
+		customer.body:Destroy()
+		customer.head:Destroy()
+		self.customers[id] = nil
+	end
+end
+
+local function readStock(self: ShopView, text: string)
+	self.stockText = text
+	local counts = string.split(text, ",")
+	while #self.trays > #counts do
+		(table.remove(self.trays) :: CakeView.CakeView):destroy()
+	end
+	for i, count in counts do
+		if not self.trays[i] then
+			self.trays[i] = CakeView.new()
+		end
+		self.trays[i]:setLayers(tonumber(count) or 0)
+		self.trays[i]:pose(self.origin + Vector3.new(Shop.OvenX[i], 1.5, Shop.TrayZ), 0, 0)
+	end
+end
+
+local function readQueue(self: ShopView, text: string)
+	self.queueText = text
+	local served, line = Queue.decode(text)
+	if served < self.served then -- a new branch opened, so the line restarted
+		for id in table.clone(self.customers) do
+			removeCustomer(self, id)
+		end
+	end
+	self.served = served
+	for id in table.clone(self.customers) do
+		if id <= served then
+			removeCustomer(self, id)
+		end
+	end
+	for place, order in line do
+		local id = served + place
+		local customer = self.customers[id]
+		if not customer then
+			customer = newCustomer(self, id, order.vip)
+			self.customers[id] = customer
+		end
+		customer.text.Text = if order.vip then `VIP x{order.left}` else `x{order.left}`
+	end
+end
+
+function ShopView.update(self: ShopView, player: Player, now: number, dt: number)
+	local stock = player:GetAttribute("Stock") :: string?
+	if stock and stock ~= self.stockText then
+		readStock(self, stock)
+	end
+	local queue = player:GetAttribute("Queue") :: string?
+	if queue and queue ~= self.queueText then
+		readQueue(self, queue)
+	end
+
+	local follow = 1 - math.exp(-6 * dt)
+	for id, customer in self.customers do
+		local goal = self.origin + Vector3.new(0, 0, Shop.CustomerZ[id - self.served] or 42)
+		customer.at = customer.at:Lerp(goal, follow)
+		local walking = (goal - customer.at).Magnitude > 0.3
+		local hop = if walking then math.abs(math.sin(now * 12 + id)) * 0.6 else 0
+		customer.body.CFrame = CFrame.new(customer.at + Vector3.new(0, 1.8 + hop, 0))
+		customer.head.CFrame = CFrame.new(customer.at + Vector3.new(0, 4.5 + hop, 0))
+	end
+
+	local helpers = player:GetAttribute("Helpers") :: number? or 0
+	while #self.robots > helpers do
+		local robot = table.remove(self.robots) :: Robot
+		robot.body:Destroy()
+		robot.cake:Destroy()
+	end
+	while #self.robots < helpers do
+		local grey = Color3.fromRGB(170, 200, 225)
+		table.insert(self.robots, {
+			body = CakeView.makePart(Enum.PartType.Block, Vector3.new(1.8, 2, 1.8), grey, self.folder),
+			cake = CakeView.makePart(
+				Enum.PartType.Cylinder,
+				Vector3.new(0.9, 2, 2),
+				CakeView.flavour(#self.robots + 1),
+				self.folder
+			),
+		})
+	end
+	for i, robot in self.robots do
+		-- Drives between the ovens and the counter, carrying a cake one way.
+		local phase = (now * 0.35 + i / #self.robots) % 1
+		local toCounter = phase < 0.5
+		local along = if toCounter then phase * 2 else 2 - phase * 2
+		local x = (i - (#self.robots + 1) / 2) * 2.4
+		local z = Shop.TrayZ + 3 + (Shop.CounterZ - 1.5 - Shop.TrayZ - 3) * along
+		robot.body.CFrame = CFrame.new(self.origin + Vector3.new(x, 1, z))
+		robot.cake.CFrame = CFrame.new(self.origin + Vector3.new(x, 2.5, z)) * CFrame.Angles(0, 0, math.pi / 2)
+		robot.cake.Transparency = if toCounter then 0 else 1
+	end
+end
+
+function ShopView.destroy(self: ShopView)
+	for _, tray in self.trays do
+		tray:destroy()
+	end
+	self.folder:Destroy()
+end
+
+return ShopView
 ]]></string>
           </Properties>
         </Item>
       </Item>
     </Item>
   </Item>
-  <Item class="Workspace" referent="15">
+  <Item class="Workspace" referent="22">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="NeedsPivotMigration">false</bool>

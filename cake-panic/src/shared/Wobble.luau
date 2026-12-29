@@ -18,7 +18,8 @@ function Wobble.new(): State
 	return { x = 0, z = 0, vx = 0, vz = 0 }
 end
 
-function Wobble.feel(layers: number): Feel
+-- steady comes from the Steady hands upgrade: 1 = normal, lower = less wobble.
+function Wobble.feel(layers: number, steady: number?): Feel
 	local w = Config.Wobble
 	local t = math.clamp((layers - 1) / (Config.MaxLayers - 1), 0, 1)
 	local swing = w.SmallSwing + (w.TallSwing - w.SmallSwing) * t
@@ -26,7 +27,7 @@ function Wobble.feel(layers: number): Feel
 	local kick = w.SmallKick + (w.TallKick - w.SmallKick) * t
 	-- Makes the biggest lean after one kick equal exactly kick * speed change.
 	local undamp = math.exp(calm / math.sqrt(1 - calm * calm) * math.acos(calm))
-	return { swing = swing, calm = calm, impulse = kick * swing * undamp }
+	return { swing = swing, calm = calm, impulse = kick * swing * undamp * (steady or 1) }
 end
 
 -- dx, dz = how much the player's speed just changed, in studs per second.

@@ -1,5 +1,5 @@
 --!strict
--- Runs on each player's device: moving obstacles, cakes, wobble and hits.
+-- Runs on each player's device: cakes on heads, wobble, hits, pads and hints.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -12,30 +12,36 @@ end
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Course = require(ReplicatedStorage.Shared.Course)
+local Shop = require(ReplicatedStorage.Shared.Shop)
 local Wobble = require(ReplicatedStorage.Shared.Wobble)
 local CakeView = require(script.Parent.CakeView)
+local CourseView = require(script.Parent.CourseView)
 local Hud = require(script.Parent.Hud)
+local ShopView = require(script.Parent.ShopView)
 
 local tippedEvent = ReplicatedStorage:WaitForChild("Tipped") :: RemoteEvent
-local resultEvent = ReplicatedStorage:WaitForChild("Result") :: RemoteEvent
+local noticeEvent = ReplicatedStorage:WaitForChild("Notice") :: RemoteEvent
 local localPlayer = Players.LocalPlayer
 
 type Cake = {
 	view: CakeView.CakeView,
 	wobble: Wobble.State,
-	runId: number,
 	layers: number,
-	calmUntil: number, -- ignore speed changes until this time (after teleports)
-	splatted: boolean,
+	splats: number, -- last splat count seen from the server
+	tippedAt: number?, -- we saw it tip and are waiting for the server
+	calmUntil: number, -- ignore speed changes until this time
 	velocity: Vector3,
+	position: Vector3,
 }
 
 local cakes: { [Player]: Cake } = {}
+local shops: { [Player]: ShopView.ShopView } = {}
 local nextHitAt = 0
 local nearMiss = false
 
-local function play(id: string)
-	if id ~= "" then
+local function play(name: string)
+	local id = (Config.Sounds :: { [string]: string })[name]
+	if id and id ~= "" then
 		local sound = Instance.new("Sound")
 		sound.SoundId = id
 		sound.PlayOnRemove = true
@@ -44,70 +50,14 @@ local function play(id: string)
 	end
 end
 
----------------------------------------------------------------- moving pieces
-
-local props = Instance.new("Folder")
-props.Name = "MovingPieces"
-props.Parent = workspace
-
-local candyRed = Color3.fromRGB(235, 80, 100)
-local cookie = Color3.fromRGB(200, 140, 85)
-local beamHeight = Course.ObstacleTop - 1
-
-local spinnerParts: { Part } = {}
-for i, s in Course.Spinners do
-	local size = Vector3.new(s.length, beamHeight, Course.SpinnerThickness)
-	spinnerParts[i] = CakeView.makePart(Enum.PartType.Block, size, candyRed, props)
-end
-
-local sliderParts: { Part } = {}
-for i, s in Course.Sliders do
-	local size = Vector3.new(s.width, Course.ObstacleTop, Course.SliderDepth)
-	sliderParts[i] = CakeView.makePart(Enum.PartType.Block, size, cookie, props)
-end
-
-local pickupParts: { Part } = {}
-for i in Course.Pickups do
-	pickupParts[i] = CakeView.makePart(Enum.PartType.Cylinder, Vector3.new(1.1, 3.4, 3.4), CakeView.flavour(i + 1), props)
-end
-
-local function moveProps(now: number)
-	for i, s in Course.Spinners do
-		-- World Z is -d, so turning by +angle here matches Course.hit.
-		spinnerParts[i].CFrame = CFrame.new(s.x, 1 + beamHeight / 2, -s.d)
-			* CFrame.Angles(0, Course.spinnerAngle(s, now), 0)
-	end
-	for i, s in Course.Sliders do
-		sliderParts[i].CFrame = CFrame.new(Course.sliderX(s, now), Course.ObstacleTop / 2, -s.d)
-	end
-	local taken = localPlayer:GetAttribute("Taken") :: number? or 0
-	for i, p in Course.Pickups do
-		local gone = bit32.band(taken, bit32.lshift(1, i - 1)) ~= 0
-		pickupParts[i].Transparency = if gone then 1 else 0
-		local bob = 3 + math.sin(now * 3 + i) * 0.5
-		pickupParts[i].CFrame = CFrame.new(p.x, bob, -p.d)
-			* CFrame.Angles(0, (now * 2) % (2 * math.pi), math.rad(75))
-	end
-end
-
----------------------------------------------------------------- cakes
+---------------------------------------------------------------- cakes on heads
 
 local function splat(cake: Cake)
-	cake.splatted = true
 	local fall = Vector3.new(cake.wobble.x, 0, cake.wobble.z)
 	cake.view:splat(if fall.Magnitude > 0.01 then fall.Unit else Vector3.zero)
-	play(Config.Sounds.Splat)
-end
-
-local function newRun(player: Player, cake: Cake, runId: number, now: number)
-	cake.runId = runId
-	cake.layers = 0
-	cake.splatted = false
 	cake.wobble = Wobble.new()
-	cake.calmUntil = now + 0.5
-	if player == localPlayer then
-		nearMiss = false
-	end
+	cake.layers = 0
+	play("Splat")
 end
 
 local function checkHit(root: BasePart, cake: Cake, feel: Wobble.Feel, now: number)
@@ -125,15 +75,15 @@ local function checkHit(root: BasePart, cake: Cake, feel: Wobble.Feel, now: numb
 	end
 end
 
-local function updateLocal(cake: Cake, feel: Wobble.Feel)
-	Hud.setCake(cake.layers, Config.payout(cake.layers))
+local function checkTip(cake: Cake, feel: Wobble.Feel, now: number)
 	local danger = Wobble.danger(cake.wobble, feel)
 	Hud.setDanger(danger)
 	if Wobble.lean(cake.wobble) >= 1 then
 		splat(cake)
-		Hud.setDanger(1)
+		cake.tippedAt = now
+		nearMiss = false
 		Hud.say("SPLAT!", 1)
-		tippedEvent:FireServer(cake.runId)
+		tippedEvent:FireServer(cake.splats)
 	elseif danger > 0.8 then
 		nearMiss = true
 	elseif nearMiss and danger < 0.4 then
@@ -146,50 +96,64 @@ local function updateCake(player: Player, now: number, dt: number)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local head = character and character:FindFirstChild("Head") :: BasePart?
-	local runId = player:GetAttribute("RunId") :: number?
-	local state = player:GetAttribute("State") :: string?
-	if not root or not head or not runId then
+	local splats = player:GetAttribute("Splats") :: number?
+	if not root or not head or not splats then
 		return
 	end
-
+	local isLocal = player == localPlayer
+	local layers = player:GetAttribute("Layers") :: number? or 0
 	local cake = cakes[player]
 	if not cake then
-		cake = {
+		local new: Cake = {
 			view = CakeView.new(),
 			wobble = Wobble.new(),
-			runId = 0,
 			layers = 0,
+			splats = splats,
+			tippedAt = nil,
 			calmUntil = 0,
-			splatted = false,
 			velocity = Vector3.zero,
+			position = root.Position,
 		}
-		cakes[player] = cake
-	end
-	if cake.runId ~= runId then
-		newRun(player, cake, runId, now)
-	end
-	if cake.splatted then
-		return
-	end
-	if state == "Splat" then
-		splat(cake) -- fell off, or another player's cake tipped
-		if player == localPlayer then
-			Hud.say("SPLAT!", 1)
-		end
-		return
+		new.view:setLayers(0)
+		cakes[player] = new
+		cake = new
 	end
 
-	local layers = player:GetAttribute("Layers") :: number? or 1
+	if cake.splats ~= splats then
+		cake.splats = splats
+		if not cake.tippedAt then -- fell off, or someone else's cake tipped
+			splat(cake)
+			if isLocal then
+				Hud.say("SPLAT!", 1)
+			end
+		end
+		cake.tippedAt = nil
+	end
+	-- After a tip, keep the head empty until the server agrees.
+	if cake.tippedAt then
+		if layers == 0 or now - cake.tippedAt > 2.5 then
+			cake.tippedAt = nil
+		else
+			layers = 0
+		end
+	end
+
 	if layers ~= cake.layers then
-		if player == localPlayer and layers > cake.layers and cake.layers > 0 then
-			Hud.say("+1 LAYER!", 0.8)
-			play(Config.Sounds.Pickup)
+		if isLocal and layers > cake.layers then
+			play("Pickup")
 		end
 		cake.layers = layers
 		cake.view:setLayers(layers)
 	end
 
-	local feel = Wobble.feel(layers)
+	-- A big jump in position is a teleport, not a sprint.
+	if (root.Position - cake.position).Magnitude > 25 then
+		cake.wobble = Wobble.new()
+		cake.calmUntil = now + 0.5
+	end
+	cake.position = root.Position
+
+	local feel = Wobble.feel(math.max(layers, 1), player:GetAttribute("Steady") :: number?)
 	local velocity = root.AssemblyLinearVelocity
 	local change = velocity - cake.velocity
 	if now >= cake.calmUntil then
@@ -202,9 +166,16 @@ local function updateCake(player: Player, now: number, dt: number)
 		end
 	end
 	cake.velocity = velocity
-
-	if player == localPlayer and state == "Running" then
+	if isLocal then
 		checkHit(root, cake, feel, now)
+	end
+
+	if layers == 0 then
+		cake.wobble = Wobble.new()
+		if isLocal then
+			Hud.setDanger(nil)
+		end
+		return
 	end
 	Wobble.step(cake.wobble, feel, dt)
 
@@ -212,31 +183,109 @@ local function updateCake(player: Player, now: number, dt: number)
 	local show = if lean > 1 then 1 / lean else 1
 	local base = head.Position + Vector3.new(0, head.Size.Y / 2 + 0.1, 0)
 	cake.view:pose(base, cake.wobble.x * show, cake.wobble.z * show)
-
-	if player == localPlayer and state == "Running" then
-		updateLocal(cake, feel)
+	if isLocal then
+		checkTip(cake, feel, now)
 	end
 end
 
+---------------------------------------------------------------- pads and hints
+
+local PAD_READY = Color3.fromRGB(110, 225, 120)
+local PAD_WAIT = Color3.fromRGB(165, 160, 170)
+local PAD_MAX = Color3.fromRGB(255, 205, 60)
+local PAD_DELIVERY = Color3.fromRGB(150, 120, 240)
+
+-- Colours our own pads. Returns true if something can be bought right now.
+local function colourPads(cash: number): boolean
+	local slot = localPlayer:GetAttribute("Slot") :: number?
+	local folder = slot and workspace:FindFirstChild("Shop" .. slot)
+	local canBuy = false
+	if folder then
+		for name in Shop.Pads do
+			local pad = folder:FindFirstChild(name) :: Part?
+			local cost = pad and pad:GetAttribute("Cost") :: number?
+			if pad and cost then
+				if name == "Delivery" then
+					pad.Color = PAD_DELIVERY
+				elseif cost < 0 then
+					pad.Color = PAD_MAX
+				elseif cash >= cost then
+					pad.Color = PAD_READY
+					canBuy = true
+				else
+					pad.Color = PAD_WAIT
+				end
+			end
+		end
+	end
+	return canBuy
+end
+
+local function updateHint(cash: number)
+	local layers = localPlayer:GetAttribute("Layers") :: number? or 0
+	local carry = localPlayer:GetAttribute("Carry") :: number? or 0
+	local canBuy = colourPads(cash)
+	if localPlayer:GetAttribute("Delivering") then
+		Hud.setHint(`{layers} layers. Taller cakes pay much more!`)
+	elseif layers > 0 then
+		Hud.setHint(`{layers}/{carry} cakes. Take them to the counter, don't drop them!`)
+	elseif canBuy then
+		Hud.setHint("Stand on a green pad to upgrade!")
+	else
+		Hud.setHint("Walk up to an oven to take cakes")
+	end
+end
+
+---------------------------------------------------------------- every frame
+
+local lastCash: number? = nil
+local nextSlowUpdate = 0
+
 RunService.RenderStepped:Connect(function(dt)
 	local now = workspace:GetServerTimeNow()
-	moveProps(now)
+	CourseView.update(now)
 	for _, player in Players:GetPlayers() do
-		updateCake(player, now, dt)
+		local slot = player:GetAttribute("Slot") :: number?
+		if slot then
+			local shop = shops[player]
+			if not shop then
+				shop = ShopView.new(slot)
+				shops[player] = shop
+			end
+			shop:update(player, now, dt)
+			updateCake(player, now, dt)
+		end
+	end
+
+	local cash = localPlayer:GetAttribute("Cash") :: number?
+	if cash and cash ~= lastCash then
+		Hud.setCash(cash)
+		if lastCash and cash > lastCash then
+			Hud.gain(cash - lastCash)
+			play("Cash")
+		end
+		lastCash = cash
+	end
+	if cash and now >= nextSlowUpdate then
+		nextSlowUpdate = now + 0.2
+		updateHint(cash)
 	end
 end)
 
 Players.PlayerRemoving:Connect(function(player)
-	local cake = cakes[player]
-	if cake then
-		cake.view:destroy()
+	if cakes[player] then
+		cakes[player].view:destroy()
 		cakes[player] = nil
+	end
+	if shops[player] then
+		shops[player]:destroy()
+		shops[player] = nil
 	end
 end)
 
-resultEvent.OnClientEvent:Connect(function(coins: number, _layers: number)
-	Hud.say(`DELIVERED! +{coins}`, 1.5)
-	play(Config.Sounds.Finish)
+noticeEvent.OnClientEvent:Connect(function(text: string, seconds: number, sound: string?)
+	Hud.say(text, seconds)
+	if sound then
+		play(sound)
+	end
 end)
-
-Hud.say("Don't drop the cake!", 4)

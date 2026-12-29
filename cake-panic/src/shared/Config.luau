@@ -3,17 +3,24 @@
 -- Change one number at a time, press Play, and feel the difference.
 
 local Config = {
-	WalkSpeed = 16,
 	MaxLayers = 10,
 
-	-- Coins for delivering n layers = CoinStep * (1 + 2 + ... + n).
-	-- 1 layer = 5, 5 layers = 75, 10 layers = 275.
-	CoinStep = 5,
+	-- In the shop
+	TakeSeconds = 0.15, -- time to take one cake off a tray
+	SellSeconds = 0.12, -- time to sell one cake
+	SplatSeconds = 0.9, -- pause after a splat before you can take cakes again
+	BuySeconds = 0.5, -- stand on a pad this long to buy
+	BuyAgainSeconds = 0.35, -- keep standing to buy the next level
+	DeliverySeconds = 1, -- stand on the delivery pad this long to start
+	BranchSeconds = 3, -- stand on the branch pad this long (it resets upgrades)
 
-	SplatSeconds = 1.1, -- pause after a splat before the next run
-	FinishSeconds = 1.6, -- pause after a delivery before the next run
+	-- On the special delivery course
+	DeliveryCooldown = 45,
+	ReturnSeconds = 1.6, -- pause before going back to the shop
 	FallY = -12, -- falling below this height counts as a splat
 	PickupRadius = 4,
+
+	SaveEverySeconds = 120,
 
 	-- How the cake feels. "Small" is a 1-layer cake, "Tall" is a full one.
 	Wobble = {
@@ -39,12 +46,9 @@ local Config = {
 	Sounds = {
 		Pickup = "",
 		Splat = "",
+		Cash = "",
 		Finish = "",
 	},
 }
-
-function Config.payout(layers: number): number
-	return Config.CoinStep * layers * (layers + 1) / 2
-end
 
 return Config

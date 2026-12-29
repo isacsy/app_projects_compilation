@@ -1,5 +1,5 @@
 --!strict
--- Builds the parts of the course that never move: floors, walls, start, finish.
+-- Builds the parts of the delivery course that never move: floors, walls, start, finish.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
@@ -48,17 +48,7 @@ function CourseBuilder.build()
 		)
 	end
 
-	local spawnPad = Instance.new("SpawnLocation")
-	spawnPad.Name = "Start"
-	spawnPad.Size = Vector3.new(20, 0.4, 10)
-	spawnPad.Position = Vector3.new(0, 0, -Course.StartD)
-	spawnPad.Color = Color3.fromRGB(255, 255, 255)
-	spawnPad.Material = Enum.Material.SmoothPlastic
-	spawnPad.TopSurface = Enum.SurfaceType.Smooth
-	spawnPad.Anchored = true
-	spawnPad.Neutral = true
-	spawnPad.Duration = 0 -- no spawn shield
-	spawnPad.Parent = folder
+	part("Start", Vector3.new(20, 0.4, 10), Vector3.new(0, 0, -Course.StartD), Color3.new(1, 1, 1))
 
 	-- Finish arch and checkered line
 	local gold = Color3.fromRGB(255, 200, 70)
